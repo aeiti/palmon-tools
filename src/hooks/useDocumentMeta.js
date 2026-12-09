@@ -14,10 +14,10 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const SITE_NAME = 'Palmon Tools';
-const SITE_ORIGIN = 'https://aeiti.github.io';
+const SITE_ORIGIN = 'https://palmon.aeiti.dev';
 
-// vite.config.js base is '/palmon-tools/'. Strip the trailing slash so we
-// can concatenate with a router pathname (which always starts with '/').
+// vite.config.js base is '/tools/'. Strip the trailing slash so we can
+// concatenate with a router pathname (which always starts with '/').
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Build a `<title>` that includes the site name as a suffix, unless the

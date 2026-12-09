@@ -1,0 +1,6 @@
+# Palmon Tools is a static, fully public fan-site. Crawl freely.
+# Served at the subdomain root; the app itself lives under /tools/.
+User-agent: *
+Allow: /
+
+Sitemap: https://palmon.aeiti.dev/tools/sitemap.xml

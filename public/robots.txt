@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aeiti.github.io/palmon-tools/sitemap.xml
+Sitemap: https://palmon.aeiti.dev/tools/sitemap.xml
