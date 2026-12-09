@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import ErrorBoundary from './ErrorBoundary.jsx';
+import MovedBanner from './MovedBanner.jsx';
 import { ROUTES } from '../../routes.js';
 import { SECTIONS, childrenOf, toolsInSection } from '../../tools.js';
 
@@ -166,6 +167,7 @@ export default function Layout() {
   const { pathname } = useLocation();
   return (
     <div className="min-h-screen text-slate-100">
+      <MovedBanner />
       <header className="sticky top-0 z-20 border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-3">
           <NavLink

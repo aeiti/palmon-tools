@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Palmon Tools — data transfer</title>
+  </head>
+  <body>
+    <!--
+      One-time data-transfer bridge for the move off aeiti.github.io.
+
+      palmon.aeiti.dev loads this page in a hidden iframe on a user's first
+      visit. Because localStorage is origin-scoped, the new site can't read
+      the data saved here directly — this page reads it and hands it over by
+      postMessage, targeted ONLY at the new origin so nothing leaks elsewhere.
+      Served from the old origin's frozen build; safe no-op anywhere else.
+    -->
+    <script>
+      (function () {
+        var STORAGE_KEY = 'palmon-tools:v1';
+        var NEW_ORIGIN = 'https://palmon.aeiti.dev';
+        var MSG = 'palmon-tools:migration';
+        var REQ = 'palmon-tools:migration-request';
+
+        function send() {
+          var raw = null;
+          try {
+            raw = localStorage.getItem(STORAGE_KEY);
+          } catch (e) {
+            /* storage blocked (private mode) — report nothing to transfer */
+          }
+          try {
+            parent.postMessage({ type: MSG, data: raw }, NEW_ORIGIN);
+          } catch (e) {
+            /* no parent / blocked — nothing we can do */
+          }
+        }
+
+        // Respond to an explicit request from the new origin, and also send
+        // once on load so a listener that attached before this frame rendered
+        // still receives the payload.
+        window.addEventListener('message', function (e) {
+          if (e.origin === NEW_ORIGIN && e.data && e.data.type === REQ) send();
+        });
+        send();
+      })();
+    </script>
+  </body>
+</html>
