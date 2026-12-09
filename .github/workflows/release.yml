@@ -88,4 +88,8 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # wrangler-action defaults to wrangler 3.90, which rejects an
+          # assets-only Worker ("Missing entry-point"). v4 supports deploying
+          # static assets with no main script.
+          wranglerVersion: '4.42.0'
           command: deploy
