@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { LEGACY_ORIGIN } from '../../lib/migration.js';
+import { LEGACY_ORIGIN, NEW_URL, newUrlWithMigration } from '../../lib/migration.js';
 
-// Shown only on the old GitHub Pages origin, pointing users at the new home.
-// The move transfers saved data automatically (see lib/migration.js); this
-// banner is the human-visible signpost and the manual-export backstop.
-const NEW_URL = 'https://palmon.aeiti.dev/tools/';
+// Shown only on the old GitHub Pages origin. The move is a one-click handoff:
+// the link carries this origin's saved data to the new site in the URL fragment
+// (see lib/migration.js), which the new site imports on arrival. Manual Backup
+// export/import is the backstop.
 const DISMISS_KEY = 'palmon-tools:moved-banner-dismissed';
 
 function onLegacyOrigin() {
@@ -39,6 +39,13 @@ export default function MovedBanner() {
     setShow(false);
   };
 
+  // Build the data-carrying URL at click time so it reflects the latest saved
+  // state, not whatever existed when the banner first rendered.
+  const go = (e) => {
+    e.preventDefault();
+    window.location.href = newUrlWithMigration();
+  };
+
   return (
     <div className="border-b border-amber-500/40 bg-amber-500/10 text-amber-100">
       <div className="mx-auto flex max-w-3xl items-start gap-3 px-4 py-2 text-sm">
@@ -46,13 +53,14 @@ export default function MovedBanner() {
           Palmon Tools has moved to{' '}
           <a
             href={NEW_URL}
+            onClick={go}
             className="font-semibold underline underline-offset-2 hover:text-white"
           >
             palmon.aeiti.dev/tools
           </a>
-          . Your saved data transfers automatically the first time you open the
-          new site. If anything is missing, export a backup from the Dashboard
-          here and import it there.
+          . Open the new site from this link to bring your saved data across. If
+          anything is missing, export a backup from the Dashboard here and import
+          it there.
         </p>
         <button
           type="button"

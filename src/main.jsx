@@ -2,17 +2,15 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
-import { maybeMigrateFromLegacyOrigin } from './lib/migration.js'
+import { consumeMigrationHash } from './lib/migration.js'
 
-function render() {
-  createRoot(document.getElementById('root')).render(
-    <StrictMode>
-      <App />
-    </StrictMode>,
-  )
-}
+// If we arrived from the old site's "we've moved" link, import the saved data
+// it handed over in the URL fragment before rendering, so useProfiles picks it
+// up on mount. Synchronous no-op when there's no payload.
+consumeMigrationHash()
 
-// On the new origin's first visit, pull saved data from the old origin before
-// rendering so useProfiles picks it up on mount. A no-op everywhere else, and
-// it always resolves — render happens regardless of the outcome.
-maybeMigrateFromLegacyOrigin().then(render, render)
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
