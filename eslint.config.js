@@ -5,10 +5,10 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  // `dist/` is the production build output; `.vite/` is Vite's dev-time
-  // dependency pre-bundle cache. Both contain transpiled vendor code we
-  // don't own and shouldn't lint.
-  globalIgnores(['dist', '.vite']),
+  // `dist/` (and `dist-legacy/`, the old-origin Pages build) are production
+  // build output; `.vite/` is Vite's dev-time dependency pre-bundle cache. All
+  // contain transpiled vendor code we don't own and shouldn't lint.
+  globalIgnores(['dist', 'dist-legacy', '.vite']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [

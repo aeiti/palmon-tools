@@ -14,10 +14,13 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 const SITE_NAME = 'Palmon Tools';
-const SITE_ORIGIN = 'https://palmon.aeiti.dev';
+// Default to the new origin; the legacy GitHub Pages build overrides this with
+// VITE_SITE_ORIGIN so canonical/og URLs on the old origin stay self-consistent.
+const SITE_ORIGIN = import.meta.env.VITE_SITE_ORIGIN || 'https://palmon.aeiti.dev';
 
-// vite.config.js base is '/tools/'. Strip the trailing slash so we can
-// concatenate with a router pathname (which always starts with '/').
+// BASE_PATH comes from the Vite base ('/tools/' new, '/palmon-tools/' legacy).
+// Strip the trailing slash so we can concatenate with a router pathname (which
+// always starts with '/').
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 // Build a `<title>` that includes the site name as a suffix, unless the
