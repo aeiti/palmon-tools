@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 # When a push to main lands while a release run is in progress (or
 # queued), cancel the older runs and start fresh. The newer commit's
@@ -93,3 +95,29 @@ jobs:
           # static assets with no main script.
           wranglerVersion: '4.42.0'
           command: deploy
+
+      # The old GitHub Pages origin (aeiti.github.io/palmon-tools/) stays live
+      # during the migration grace period so its "we've moved" banner can hand
+      # saved data to the new site. Rebuild it with the legacy base/origin and
+      # deploy to Pages alongside Cloudflare. Remove this once the old origin is
+      # retired.
+      - name: Build legacy GitHub Pages site
+        env:
+          VITE_APP_VERSION: ${{ steps.version.outputs.version }}
+          REACT_APP_VERSION: ${{ steps.version.outputs.version }}
+        run: npm run build:legacy
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist-legacy
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

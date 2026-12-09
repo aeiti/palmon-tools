@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && cp -R root-static/. dist/",
+    "build:legacy": "VITE_BASE=/palmon-tools/ VITE_OUT_DIR=dist-legacy VITE_SITE_ORIGIN=https://aeiti.github.io vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
