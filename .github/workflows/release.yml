@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 # When a push to main lands while a release run is in progress (or
 # queued), cancel the older runs and start fresh. The newer commit's
@@ -81,17 +79,13 @@ jobs:
             --generate-notes \
             "palmon-tools-${TAG}.tar.gz"
 
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      # Deploy the version-stamped build (VITE_APP_VERSION above) straight to
+      # Cloudflare Workers via wrangler.jsonc, so the footer version pill and
+      # CalVer release stay intact. Needs repo secrets CLOUDFLARE_API_TOKEN
+      # (Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID.
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

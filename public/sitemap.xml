@@ -5,19 +5,19 @@
   generator isn't worth the complexity yet.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aeiti.github.io/palmon-tools/</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/about</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/buildings</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/camp-mastery</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/inventory</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/inventory/equipment</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/inventory/other</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/inventory/resources</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/inventory/speedups</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/mounts</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/notes</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/planner</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/roster</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/squads</loc></url>
-  <url><loc>https://aeiti.github.io/palmon-tools/traits</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/about</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/buildings</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/camp-mastery</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/inventory</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/inventory/equipment</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/inventory/other</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/inventory/resources</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/inventory/speedups</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/mounts</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/notes</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/planner</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/roster</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/squads</loc></url>
+  <url><loc>https://palmon.aeiti.dev/tools/traits</loc></url>
 </urlset>
