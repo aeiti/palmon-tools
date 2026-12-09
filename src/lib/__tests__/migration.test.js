@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { migrationStateFromLegacyRaw } from '../migration.js';
+import {
+  migratePayloadFromHash,
+  migrationStateFromLegacyRaw,
+} from '../migration.js';
 import { buildExport } from '../storage.js';
 
 const validState = {
@@ -41,5 +44,38 @@ describe('migrationStateFromLegacyRaw', () => {
     );
     expect(out).not.toBeNull();
     expect(JSON.parse(out)).toEqual(validState);
+  });
+});
+
+describe('migratePayloadFromHash', () => {
+  it('returns null when there is no migrate param', () => {
+    expect(migratePayloadFromHash('')).toBeNull();
+    expect(migratePayloadFromHash('#')).toBeNull();
+    expect(migratePayloadFromHash('#/roster')).toBeNull();
+    expect(migratePayloadFromHash(null)).toBeNull();
+  });
+
+  it('decodes the migrate param from the hash', () => {
+    expect(migratePayloadFromHash('#migrate=hello')).toBe('hello');
+    expect(migratePayloadFromHash('#migrate=%7B%22a%22%3A1%7D')).toBe(
+      '{"a":1}',
+    );
+  });
+
+  it('finds migrate even when it is not the first param', () => {
+    expect(migratePayloadFromHash('#foo=1&migrate=bar')).toBe('bar');
+  });
+
+  it('returns null on an undecodable payload', () => {
+    expect(migratePayloadFromHash('#migrate=%zz')).toBeNull();
+  });
+
+  it('round-trips a real state through encodeURIComponent', () => {
+    const raw = JSON.stringify(validState);
+    const hash = `#migrate=${encodeURIComponent(raw)}`;
+    expect(migratePayloadFromHash(hash)).toBe(raw);
+    expect(JSON.parse(migrationStateFromLegacyRaw(migratePayloadFromHash(hash)))).toEqual(
+      validState,
+    );
   });
 });
