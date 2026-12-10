@@ -5,7 +5,7 @@ import {
 
 const REPO_URL = 'https://github.com/aeiti/palmon-tools';
 const ISSUES_URL = `${REPO_URL}/issues`;
-const BMC_URL = 'https://www.buymeacoffee.com/palmontools';
+const BMC_URL = 'https://buymeacoffee.com/aeiti';
 
 export default function About() {
   useDocumentMeta({
@@ -23,10 +23,10 @@ export default function About() {
       <section className="flex flex-col gap-2">
         <h2 className="h-section">What this is</h2>
         <p>
-          Palmon Tools is a small collection of calculators and trackers for
-          players of <em>Palmon: Survival</em>. The goal is fast, no-login
-          utilities you can pull up mid-game on your phone — starting with a
-          speedup inventory + target-time checker, with more tools planned.
+          I build Palmon Tools, a free set of calculators and inventory
+          trackers for <em>Palmon: Survival</em>, in my spare time, for fun
+          and to help the community. No ads, no logins, just tools you can
+          pull up mid-game on your phone.
         </p>
         <p>
           Everything you enter is saved locally in your browser. Nothing is
@@ -37,16 +37,16 @@ export default function About() {
       <section className="flex flex-col gap-2">
         <h2 className="h-section">Support</h2>
         <p>
-          Palmon Tools is free and ad-free. If it's saved you some time,{' '}
+          If these tools have saved you some time, a{' '}
           <a
             href={BMC_URL}
             target="_blank"
             rel="noreferrer"
             className="link-inline"
           >
-            buy me a bundle
+            coffee or a bundle
           </a>{' '}
-          — it goes a long way toward fueling more updates.
+          helps fuel the next one.
         </p>
       </section>
 
