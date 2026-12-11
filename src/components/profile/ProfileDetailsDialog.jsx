@@ -36,17 +36,17 @@ function ProfileDetailsForm({ profile, onCancel, onSave }) {
       className="dialog"
       onClick={(e) => e.stopPropagation()}
     >
-      <h2 className="text-lg font-semibold text-slate-100">
+      <h2 className="text-lg font-semibold text-fg">
         Edit profile details
       </h2>
-      <p className="mt-1 text-sm text-slate-400">
+      <p className="mt-1 text-sm text-muted">
         Saved locally to this browser.
       </p>
 
       <div className="mt-4 flex flex-col gap-3">
         {FIELDS.map(({ key, label, placeholder, inputMode }) => (
           <label key={key} className="flex flex-col gap-1 text-sm">
-            <span className="text-slate-300">{label}</span>
+            <span className="text-fg/80">{label}</span>
             <input
               type="text"
               inputMode={inputMode}

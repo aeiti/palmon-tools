@@ -137,13 +137,13 @@ export default function StepTimeline({ rows, basisAt, rateKey }) {
       </svg>
       {hd && (
         <Tooltip x={x(hd.t)} y={AXIS_Y + 8} width={width}>
-          <div className="font-medium text-slate-100">{hd.row.step.label}</div>
-          <div className="text-slate-300">
+          <div className="font-medium text-fg">{hd.row.step.label}</div>
+          <div className="text-fg/80">
             {formatDay(hd.t)} · {formatDays(hd.hours)}
           </div>
         </Tooltip>
       )}
-      <p className="mt-1 text-xs text-slate-500">
+      <p className="mt-1 text-xs text-muted">
         M1–M5 mark Mastery ranks 31–35. At the{' '}
         {rateKey === 'average' ? 'measured' : 'planning'} rate.
       </p>

@@ -38,7 +38,7 @@ export default function StepperInput({
         // Height is the caller's choice (h-7 / h-8 / etc.) so the stepper
         // can fit snugly into different row layouts without per-call
         // overrides fighting a default. Everything else stays put.
-        'flex items-stretch overflow-hidden rounded-md bg-slate-800 ring-1 ring-slate-700 transition-shadow focus-within:ring-2 focus-within:ring-indigo-400',
+        'flex items-stretch overflow-hidden rounded-md bg-surface ring-1 ring-line transition-shadow focus-within:ring-2 focus-within:ring-accent',
         className || '',
       ]
         .filter(Boolean)
@@ -49,7 +49,7 @@ export default function StepperInput({
         aria-label={ariaLabel ? `Decrease ${ariaLabel}` : 'Decrease'}
         onClick={decrement}
         disabled={!canDecrement}
-        className="flex w-6 shrink-0 items-center justify-center text-slate-400 transition-colors hover:bg-slate-700 hover:text-slate-100 disabled:cursor-not-allowed disabled:text-slate-700 disabled:hover:bg-transparent"
+        className="flex w-6 shrink-0 items-center justify-center text-muted transition-colors hover:bg-line hover:text-fg disabled:cursor-not-allowed disabled:text-line disabled:hover:bg-transparent"
       >
         <span aria-hidden="true" className="text-base leading-none">
           −
@@ -59,14 +59,14 @@ export default function StepperInput({
         value={value}
         onChange={onChange}
         ariaLabel={ariaLabel}
-        className="min-w-0 flex-1 bg-transparent px-1 text-center tabular-nums text-sm leading-none text-slate-100 focus:outline-none"
+        className="min-w-0 flex-1 bg-transparent px-1 text-center tabular-nums text-sm leading-none text-fg focus:outline-none"
         {...rest}
       />
       <button
         type="button"
         aria-label={ariaLabel ? `Increase ${ariaLabel}` : 'Increase'}
         onClick={increment}
-        className="flex w-6 shrink-0 items-center justify-center text-slate-400 transition-colors hover:bg-slate-700 hover:text-slate-100"
+        className="flex w-6 shrink-0 items-center justify-center text-muted transition-colors hover:bg-line hover:text-fg"
       >
         <span aria-hidden="true" className="text-base leading-none">
           +

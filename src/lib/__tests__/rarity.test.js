@@ -28,12 +28,12 @@ describe('rarityBadgeClass', () => {
       'bg-emerald-500/15 text-emerald-300 ring-emerald-500/30',
     );
     expect(rarityBadgeClass('N')).toBe(
-      'bg-slate-500/15 text-slate-300 ring-slate-500/30',
+      'bg-muted/15 text-fg/80 ring-muted/30',
     );
   });
 
   it('returns a slate fallback for unknown tiers', () => {
-    const fallback = 'bg-slate-700 text-slate-300 ring-slate-500/30';
+    const fallback = 'bg-line text-fg/80 ring-muted/30';
     expect(rarityBadgeClass('XR')).toBe(fallback);
     expect(rarityBadgeClass('')).toBe(fallback);
     expect(rarityBadgeClass(null)).toBe(fallback);
@@ -41,7 +41,7 @@ describe('rarityBadgeClass', () => {
   });
 
   it('is case-sensitive (canonical keys are uppercase)', () => {
-    const fallback = 'bg-slate-700 text-slate-300 ring-slate-500/30';
+    const fallback = 'bg-line text-fg/80 ring-muted/30';
     expect(rarityBadgeClass('ur')).toBe(fallback);
     expect(rarityBadgeClass('ssr')).toBe(fallback);
   });
@@ -53,12 +53,12 @@ describe('rarityTextClass', () => {
     expect(rarityTextClass('SSR')).toBe('text-purple-300');
     expect(rarityTextClass('SR')).toBe('text-sky-300');
     expect(rarityTextClass('R')).toBe('text-emerald-300');
-    expect(rarityTextClass('N')).toBe('text-slate-300');
+    expect(rarityTextClass('N')).toBe('text-fg/80');
   });
 
   it('returns a slate fallback for unknown tiers', () => {
-    expect(rarityTextClass('XR')).toBe('text-slate-300');
-    expect(rarityTextClass(null)).toBe('text-slate-300');
+    expect(rarityTextClass('XR')).toBe('text-fg/80');
+    expect(rarityTextClass(null)).toBe('text-fg/80');
   });
 });
 

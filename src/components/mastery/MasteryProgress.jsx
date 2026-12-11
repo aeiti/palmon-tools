@@ -26,19 +26,19 @@ export default function MasteryProgress({ row, basis, pool, rates, rateKey }) {
         return (
           <div key={r} className="flex flex-col gap-1.5">
             <div className="flex items-baseline justify-between gap-2 text-sm">
-              <span className="inline-flex items-center gap-1.5 font-medium text-slate-200">
+              <span className="inline-flex items-center gap-1.5 font-medium text-fg">
                 <Swatch resource={r} />
                 {RESOURCE_LABEL[r]}
               </span>
               <span
-                className="tabular-nums text-slate-300"
+                className="tabular-nums text-fg/80"
                 title={`Stock ${formatCompactFull(have)} · chests ${formatCompactFull(Math.round(pool.fixed[r]))} · cost ${formatCompactFull(cost)}`}
               >
                 {formatCompact(have)}{' '}
-                <span className="text-slate-500">/ {formatCompact(cost)}</span>
+                <span className="text-muted">/ {formatCompact(cost)}</span>
               </span>
             </div>
-            <div className="relative h-2.5 overflow-hidden rounded-full bg-slate-900 ring-1 ring-slate-700">
+            <div className="relative h-2.5 overflow-hidden rounded-full bg-page ring-1 ring-line">
               <div
                 className="absolute inset-y-0 left-0 rounded-full"
                 style={{
@@ -52,7 +52,7 @@ export default function MasteryProgress({ row, basis, pool, rates, rateKey }) {
                 style={{ width: `${pctStock}%`, background: SERIES_COLOR[r] }}
               />
             </div>
-            <div className="flex justify-between text-xs tabular-nums text-slate-500">
+            <div className="flex justify-between text-xs tabular-nums text-muted">
               <span>
                 {rate != null ? `${formatCompact(rate)}/h` : 'no rate yet'}
                 {rates.recent && rateKey === 'average' && (
@@ -67,20 +67,20 @@ export default function MasteryProgress({ row, basis, pool, rates, rateKey }) {
         );
       })}
 
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-muted">
         Solid is stock; light adds unopened resource and Supply chests.
       </p>
 
       {choiceParts.length > 0 && (
-        <p className="rounded-md bg-slate-900/60 px-3 py-2 text-sm text-slate-300 ring-1 ring-slate-800">
-          <span className="text-slate-400">Open choice chests as </span>
+        <p className="rounded-md bg-page px-3 py-2 text-sm text-fg/80 ring-1 ring-line">
+          <span className="text-muted">Open choice chests as </span>
           {choiceParts
             .map(
               (r) =>
                 `${formatCompact(allocation[r])} ${RESOURCE_LABEL[r].toLowerCase()}`,
             )
             .join(' · ')}
-          <span className="text-slate-500"> — all three finish together</span>
+          <span className="text-muted"> — all three finish together</span>
         </p>
       )}
     </div>

@@ -248,7 +248,7 @@ export default function StockChart({ log, row, projection }) {
         </svg>
         {hp && (
           <Tooltip x={x(hp.t)} y={M.top} width={width}>
-            <div className="mb-1 font-medium text-slate-100">
+            <div className="mb-1 font-medium text-fg">
               {formatWhen(hp.t)}
             </div>
             {MASTERY_RESOURCES.map((r) => (

@@ -37,10 +37,10 @@ function PalmonRow({ palmon, allPalmons }) {
   return (
     <Link
       to={`/palmon#palmon-${palmon.id}`}
-      className="flex items-center justify-between gap-2 rounded-md bg-slate-800/60 px-3 py-2 ring-1 ring-slate-700 transition-all hover:bg-slate-800 hover:ring-indigo-400"
+      className="flex items-center justify-between gap-2 rounded-md bg-surface px-3 py-2 ring-1 ring-line transition-all hover:bg-surface hover:ring-accent"
     >
       <div className="flex min-w-0 items-center gap-2">
-        <span className="truncate text-sm font-medium text-slate-100">
+        <span className="truncate text-sm font-medium text-fg">
           {displayName}
         </span>
         {elementMeta && (
@@ -59,12 +59,12 @@ function PalmonRow({ palmon, allPalmons }) {
           <Badge cls={MYTHICAL_BADGE_CLASS} label="Mythical" />
         )}
       </div>
-      <div className="flex shrink-0 items-center gap-3 text-xs text-slate-400 tabular-nums">
+      <div className="flex shrink-0 items-center gap-3 text-xs text-muted tabular-nums">
         <span>
-          <span className="text-slate-500">Lv</span> {palmon.level || 0}
+          <span className="text-muted">Lv</span> {palmon.level || 0}
         </span>
         <span>
-          <span className="text-slate-500">★</span> {palmon.star}-
+          <span className="text-muted">★</span> {palmon.star}-
           {palmon.subStar}
         </span>
       </div>
@@ -92,7 +92,7 @@ function SquadCard({ squadNumber, palmons, hashTarget }) {
           className={`tabular-nums text-xs font-normal ${
             members.length >= MAX_PALMON_PER_SQUAD
               ? 'text-amber-300'
-              : 'text-slate-400'
+              : 'text-muted'
           }`}
         >
           {members.length} / {MAX_PALMON_PER_SQUAD}
@@ -100,7 +100,7 @@ function SquadCard({ squadNumber, palmons, hashTarget }) {
       </header>
       <div className="panel-body flex flex-col gap-1.5 px-3 py-3">
         {members.length === 0 ? (
-          <p className="text-center text-sm text-slate-500">
+          <p className="text-center text-sm text-muted">
             No Palmon assigned. Open{' '}
             <Link to={ROUTES.roster} className="link-inline">
               Roster
@@ -115,7 +115,7 @@ function SquadCard({ squadNumber, palmons, hashTarget }) {
             {Array.from({ length: emptySlots }, (_, i) => (
               <div
                 key={`empty-${i}`}
-                className="flex items-center justify-center rounded-md bg-slate-800/30 px-3 py-2 text-xs text-slate-600 ring-1 ring-dashed ring-slate-800"
+                className="flex items-center justify-center rounded-md bg-surface/50 px-3 py-2 text-xs text-muted/70 ring-1 ring-dashed ring-line"
               >
                 Empty slot
               </div>

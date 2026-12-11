@@ -16,8 +16,8 @@ function toggleClass(active) {
   return [
     'rounded px-2 py-0.5 text-xs font-medium transition-colors',
     active
-      ? 'bg-indigo-600 text-white'
-      : 'text-slate-300 hover:bg-slate-700 hover:text-white',
+      ? 'bg-accent text-accent-ink'
+      : 'text-muted hover:bg-page hover:text-fg',
   ].join(' ');
 }
 
@@ -25,7 +25,7 @@ function TotalView({ chests }) {
   return (
     <table className="w-full text-sm">
       <thead>
-        <tr className="text-slate-400">
+        <tr className="text-muted">
           <th className="py-1 pr-2 text-left font-medium"></th>
           {CHEST_TIERS.map((t) => (
             <th
@@ -39,8 +39,8 @@ function TotalView({ chests }) {
       </thead>
       <tbody>
         {CHEST_TYPES.map((type) => (
-          <tr key={type.key} className="border-t border-slate-800">
-            <td className="py-1.5 pr-2 font-medium text-slate-300">
+          <tr key={type.key} className="border-t border-line">
+            <td className="py-1.5 pr-2 font-medium text-fg/80">
               {type.label}
             </td>
             {CHEST_TIERS.map((tier) => {
@@ -51,13 +51,13 @@ function TotalView({ chests }) {
               return (
                 <td
                   key={tier.key}
-                  className="px-2 py-1.5 text-center tabular-nums text-slate-100"
+                  className="px-2 py-1.5 text-center tabular-nums text-fg"
                   title={supported ? formatCompactFull(count) : undefined}
                 >
                   {supported ? (
                     formatCompact(count)
                   ) : (
-                    <span className="text-slate-600">—</span>
+                    <span className="text-muted/70">—</span>
                   )}
                 </td>
               );
@@ -73,7 +73,7 @@ function ByResourceView({ chests }) {
   return (
     <table className="w-full text-sm">
       <thead>
-        <tr className="text-slate-400">
+        <tr className="text-muted">
           <th className="py-1 pr-2 text-left font-medium"></th>
           {CHEST_RESOURCES.map((r) => (
             <th
@@ -87,7 +87,7 @@ function ByResourceView({ chests }) {
       </thead>
       <tbody>
         {CHEST_TIERS.map((tier) => (
-          <tr key={tier.key} className="border-t border-slate-800">
+          <tr key={tier.key} className="border-t border-line">
             <td className={`py-1.5 pr-2 font-medium ${tier.accent}`}>
               {tier.label}
             </td>
@@ -96,7 +96,7 @@ function ByResourceView({ chests }) {
               return (
                 <td
                   key={resource.key}
-                  className="px-2 py-1.5 text-center tabular-nums text-slate-100"
+                  className="px-2 py-1.5 text-center tabular-nums text-fg"
                   title={formatCompactFull(count)}
                 >
                   {formatCompact(count)}
@@ -115,7 +115,7 @@ export default function ChestSummary({ chests }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-1 self-end rounded bg-slate-900/60 p-0.5 ring-1 ring-slate-700">
+      <div className="flex items-center gap-1 self-end rounded bg-page p-0.5 ring-1 ring-line">
         {VIEWS.map((v) => (
           <button
             key={v.key}

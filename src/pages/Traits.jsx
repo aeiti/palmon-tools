@@ -79,23 +79,23 @@ function GradeBucket({ grade, traits, category }) {
       <header className="panel-header flex items-center justify-between gap-3">
         <span className="flex items-center gap-2">
           <GradeBadge grade={grade} />
-          <span className="text-slate-300">{GRADE_BLURB[grade]}</span>
+          <span className="text-fg/80">{GRADE_BLURB[grade]}</span>
         </span>
-        <span className="text-xs text-slate-400 tabular-nums">
+        <span className="text-xs text-muted tabular-nums">
           {traits.length}
         </span>
       </header>
-      <ul className="panel-body divide-y divide-slate-800/80">
+      <ul className="panel-body divide-y divide-line">
         {traits.map((trait) => (
           <li
             key={`${category}-${grade}-${trait.slug}`}
             className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-3 py-2"
           >
-            <span className="text-sm font-semibold text-slate-100">
+            <span className="text-sm font-semibold text-fg">
               {trait.name}
             </span>
             <span
-              className={`text-sm ${grade === 'C' ? 'text-rose-300/90' : 'text-slate-300'}`}
+              className={`text-sm ${grade === 'C' ? 'text-rose-300/90' : 'text-fg/80'}`}
             >
               {trait.effect}
             </span>

@@ -18,9 +18,9 @@ export default function ConfirmDialog({
         className="dialog"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-lg font-semibold text-slate-100">{title}</h2>
+        <h2 className="text-lg font-semibold text-fg">{title}</h2>
         {message && (
-          <p className="mt-2 text-sm text-slate-300">{message}</p>
+          <p className="mt-2 text-sm text-fg/80">{message}</p>
         )}
         <div className="mt-5 flex justify-end gap-2">
           <button

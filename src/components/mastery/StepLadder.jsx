@@ -18,7 +18,7 @@ export default function StepLadder({ rows, basisAt, rateKey }) {
     <div>
       <table className="w-full text-xs sm:text-sm">
         <thead>
-          <tr className="text-left text-xs text-slate-400">
+          <tr className="text-left text-xs text-muted">
             <th className="py-1 pr-2 font-medium sm:pr-3">Step</th>
             {MASTERY_RESOURCES.map((r) => (
               <th key={r} className="py-1 pr-2 text-right font-medium sm:pr-3">
@@ -31,18 +31,18 @@ export default function StepLadder({ rows, basisAt, rateKey }) {
             <th className="py-1 text-right font-medium">When</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-slate-700/60">
+        <tbody className="divide-y divide-line">
           {shown.map((row) => {
             const hours = row.hours[rateKey];
             return (
               <tr key={row.step.key}>
-                <td className="py-1.5 pr-2 align-top text-slate-200 sm:pr-3">
+                <td className="py-1.5 pr-2 align-top text-fg sm:pr-3">
                   {row.step.label}
                 </td>
                 {MASTERY_RESOURCES.map((r) => (
                   <td
                     key={r}
-                    className="py-1.5 pr-2 text-right align-top tabular-nums text-slate-300 sm:pr-3"
+                    className="py-1.5 pr-2 text-right align-top tabular-nums text-fg/80 sm:pr-3"
                     title={`${RESOURCE_LABEL[r]} ${formatCompactFull(row.cumulative[r])}`}
                   >
                     {formatCompact(row.cumulative[r])}
@@ -50,14 +50,14 @@ export default function StepLadder({ rows, basisAt, rateKey }) {
                 ))}
                 <td className="py-1.5 text-right align-top tabular-nums">
                   {hours === null || hours === undefined ? (
-                    <span className="text-slate-600">—</span>
+                    <span className="text-muted/70">—</span>
                   ) : (
                     <>
-                      <span className="text-slate-200">
+                      <span className="text-fg">
                         {formatDays(hours)}
                       </span>
                       {Number.isFinite(hours) && hours > 0 && (
-                        <span className="block text-xs text-slate-500">
+                        <span className="block text-xs text-muted">
                           {formatDay(basisAt + hours * 3600_000)}
                         </span>
                       )}
@@ -70,7 +70,7 @@ export default function StepLadder({ rows, basisAt, rateKey }) {
         </tbody>
       </table>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-muted">
           Cumulative from the step you&apos;re saving for, at the{' '}
           {rateKey === 'average' ? 'measured' : 'planning'} rate, with every
           chest put toward mastery.

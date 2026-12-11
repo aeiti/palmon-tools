@@ -23,11 +23,11 @@ export default function Buildings() {
 
       <ProfilePicker />
 
-      <div className="toolbar justify-between text-sm text-slate-300">
+      <div className="toolbar justify-between text-sm text-fg/80">
         <div className="flex flex-wrap gap-x-4 gap-y-1">
           <span>
-            <span className="text-slate-400">Tracked:</span>{' '}
-            <span className="tabular-nums text-slate-100">
+            <span className="text-muted">Tracked:</span>{' '}
+            <span className="tabular-nums text-fg">
               {summary.filled} / {summary.total}
             </span>
           </span>

@@ -10,7 +10,7 @@ export default function SpeedupSummary({ inventory }) {
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="text-slate-400">
+          <tr className="text-muted">
             <th className="py-1 pr-2 text-left font-medium">Category</th>
             <th className="px-2 py-1 text-right font-medium">Owned</th>
             <th className="px-2 py-1 text-right font-medium">+ Universal</th>
@@ -21,16 +21,16 @@ export default function SpeedupSummary({ inventory }) {
             const own = categoryTotalMinutes(inventory[c.key]);
             const withU = categoryTotalWithUniversal(inventory, c.key);
             return (
-              <tr key={c.key} className="border-t border-slate-800">
-                <td className="py-1.5 pr-2 font-medium text-slate-300">
+              <tr key={c.key} className="border-t border-line">
+                <td className="py-1.5 pr-2 font-medium text-fg/80">
                   {c.label}
                 </td>
-                <td className="px-2 py-1.5 text-right tabular-nums text-slate-100">
+                <td className="px-2 py-1.5 text-right tabular-nums text-fg">
                   {formatDHM(own)}
                 </td>
-                <td className="px-2 py-1.5 text-right tabular-nums text-slate-100">
+                <td className="px-2 py-1.5 text-right tabular-nums text-fg">
                   {c.key === 'universal' ? (
-                    <span className="text-slate-500">—</span>
+                    <span className="text-muted">—</span>
                   ) : (
                     formatDHM(withU)
                   )}

@@ -9,7 +9,7 @@ export default function InventoryGrid({ inventory, onChange }) {
   return (
     <div className="panel overflow-x-auto">
       <table className="w-full text-sm">
-        <thead className="bg-slate-800/80 text-slate-300">
+        <thead className="bg-surface text-fg/80">
           <tr>
             <th className="px-3 py-2 text-left font-medium">Category</th>
             {DENOMINATIONS.map((d) => (
@@ -24,8 +24,8 @@ export default function InventoryGrid({ inventory, onChange }) {
         </thead>
         <tbody className="panel-body">
           {CATEGORIES.map((c) => (
-            <tr key={c.key} className="border-t border-slate-800">
-              <td className="px-3 py-2 font-medium text-slate-200">
+            <tr key={c.key} className="border-t border-line">
+              <td className="px-3 py-2 font-medium text-fg">
                 {c.label}
               </td>
               {DENOMINATIONS.map((d) => {
@@ -40,7 +40,7 @@ export default function InventoryGrid({ inventory, onChange }) {
                         ariaLabel={`${c.label} ${d.label} speedups`}
                       />
                     ) : (
-                      <div className="text-center text-slate-600">—</div>
+                      <div className="text-center text-muted/70">—</div>
                     )}
                   </td>
                 );

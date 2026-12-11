@@ -44,7 +44,7 @@ const TRAIT_NONE_OPTIONS = [{ value: '', label: '— None —' }];
 function NumberField({ label, value, max, onChange, ariaLabel }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
+      <span className="text-[10px] font-medium uppercase tracking-wide text-muted">
         {label}
       </span>
       <input
@@ -66,7 +66,7 @@ function NumberField({ label, value, max, onChange, ariaLabel }) {
 function TextField({ label, value, onChange, placeholder, ariaLabel }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
+      <span className="text-[10px] font-medium uppercase tracking-wide text-muted">
         {label}
       </span>
       <input
@@ -129,7 +129,7 @@ function PalmonCard({
 
   return (
     <div ref={cardRef} id={anchorId} className="panel">
-      <div className="flex items-stretch bg-slate-800/80 transition-colors hover:bg-slate-800">
+      <div className="flex items-stretch bg-surface transition-colors hover:bg-surface">
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
@@ -137,7 +137,7 @@ function PalmonCard({
           aria-expanded={expanded}
         >
           <div className="flex min-w-0 items-center gap-2">
-            <span className="truncate text-sm font-semibold text-slate-100">
+            <span className="truncate text-sm font-semibold text-fg">
               {displayName}
             </span>
             {species && <ElementBadge element={species.element} />}
@@ -145,12 +145,12 @@ function PalmonCard({
             {species?.mythical && <MythicalBadge />}
             {evolvedName && <EvolvedBadge name={evolvedName} />}
           </div>
-          <div className="flex shrink-0 items-center gap-3 text-xs text-slate-400 tabular-nums">
+          <div className="flex shrink-0 items-center gap-3 text-xs text-muted tabular-nums">
             <span>
-              <span className="text-slate-500">Lv</span> {palmon.level || 0}
+              <span className="text-muted">Lv</span> {palmon.level || 0}
             </span>
             <span>
-              <span className="text-slate-500">★</span> {palmon.star}-
+              <span className="text-muted">★</span> {palmon.star}-
               {palmon.subStar}
             </span>
           </div>
@@ -168,7 +168,7 @@ function PalmonCard({
           {palmon.squad && (
             <Link
               to={`/squads#squad-${palmon.squad}`}
-              className="rounded-md bg-indigo-500/15 px-1.5 py-0.5 text-indigo-300 ring-1 ring-indigo-500/30 transition-colors hover:bg-indigo-500/25"
+              className="rounded-md bg-accent/15 px-1.5 py-0.5 text-accent ring-1 ring-accent/30 transition-colors hover:bg-accent/25"
               aria-label={`Go to Squad ${palmon.squad}`}
             >
               Squad {palmon.squad}
@@ -223,7 +223,7 @@ function PalmonCard({
 
           <div>
             <div className="mb-2 flex items-baseline justify-between gap-2">
-              <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-muted">
                 Skills
               </h4>
               {species && (
@@ -259,7 +259,7 @@ function PalmonCard({
           </div>
 
           <div>
-            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
               Traits
             </h4>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -283,7 +283,7 @@ function PalmonCard({
           </div>
 
           <div>
-            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
+            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
               Equipment
             </h4>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -375,10 +375,10 @@ export default function Roster() {
 
       <ProfilePicker />
 
-      <div className="toolbar justify-between text-sm text-slate-300">
+      <div className="toolbar justify-between text-sm text-fg/80">
         <span>
-          <span className="text-slate-400">Roster:</span>{' '}
-          <span className="tabular-nums text-slate-100">{palmons.length}</span>
+          <span className="text-muted">Roster:</span>{' '}
+          <span className="tabular-nums text-fg">{palmons.length}</span>
         </span>
         <ResetButton
           onReset={resetActivePalmons}
@@ -388,7 +388,7 @@ export default function Roster() {
         />
       </div>
 
-      <div className="flex flex-wrap items-end gap-2 rounded-lg bg-slate-800/60 p-3 ring-1 ring-slate-700/80">
+      <div className="flex flex-wrap items-end gap-2 rounded-lg bg-surface p-3 ring-1 ring-line">
         <SelectField
           label="Add Palmon"
           value={pendingSpecies}
@@ -408,7 +408,7 @@ export default function Roster() {
       </div>
 
       {palmons.length === 0 ? (
-        <p className="rounded-lg bg-slate-800/40 p-6 text-center text-sm text-slate-400 ring-1 ring-slate-700/80">
+        <p className="rounded-lg bg-surface/50 p-6 text-center text-sm text-muted ring-1 ring-line">
           No Palmon yet. Pick a species above to add your first one.
         </p>
       ) : (

@@ -47,14 +47,14 @@ function formatTimestamp(iso) {
 function CategoryBadge({ category }) {
   const meta = CATEGORY_BY_KEY[category];
   if (!meta) return null;
-  return <span className="badge bg-slate-700 text-slate-300">{meta.label}</span>;
+  return <span className="badge bg-line text-fg/80">{meta.label}</span>;
 }
 
 function LinkChip({ link }) {
   const label = noteLinkLabel(link);
   if (!label) return null;
   return (
-    <span className="badge bg-indigo-500/15 text-indigo-300 ring-indigo-500/30">
+    <span className="badge bg-accent/15 text-accent ring-accent/30">
       → {label}
     </span>
   );
@@ -96,22 +96,22 @@ function NoteCard({ note, expanded, onToggle, onChange, onDelete }) {
       <button
         type="button"
         onClick={() => onToggle(note.id)}
-        className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left bg-slate-800/80 transition-colors hover:bg-slate-800"
+        className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left bg-surface transition-colors hover:bg-surface"
         aria-expanded={expanded}
       >
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <div className="flex min-w-0 items-center gap-2">
-            <span className="truncate text-sm font-semibold text-slate-100">
+            <span className="truncate text-sm font-semibold text-fg">
               {headerTitle}
             </span>
             <CategoryBadge category={note.category} />
             <LinkChip link={note.link} />
           </div>
           {!expanded && snippet && (
-            <span className="truncate text-xs text-slate-400">{snippet}</span>
+            <span className="truncate text-xs text-muted">{snippet}</span>
           )}
         </div>
-        <span className="shrink-0 text-xs text-slate-500 tabular-nums">
+        <span className="shrink-0 text-xs text-muted tabular-nums">
           {formatTimestamp(note.updatedAt)}
         </span>
       </button>
@@ -119,7 +119,7 @@ function NoteCard({ note, expanded, onToggle, onChange, onDelete }) {
       {expanded && (
         <div className="panel-body flex flex-col gap-3 px-3 py-3">
           <label className="flex flex-col gap-1">
-            <span className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
+            <span className="text-[10px] font-medium uppercase tracking-wide text-muted">
               Title
             </span>
             <input
@@ -155,7 +155,7 @@ function NoteCard({ note, expanded, onToggle, onChange, onDelete }) {
           </div>
 
           <label className="flex flex-col gap-1">
-            <span className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
+            <span className="text-[10px] font-medium uppercase tracking-wide text-muted">
               Body
             </span>
             <textarea
@@ -167,7 +167,7 @@ function NoteCard({ note, expanded, onToggle, onChange, onDelete }) {
             />
           </label>
 
-          <div className="flex items-center justify-between text-xs text-slate-500">
+          <div className="flex items-center justify-between text-xs text-muted">
             <span>
               Created {formatTimestamp(note.createdAt)}
               {note.updatedAt !== note.createdAt && (
@@ -227,10 +227,10 @@ export default function Notes() {
 
       <ProfilePicker />
 
-      <div className="toolbar justify-between text-sm text-slate-300">
+      <div className="toolbar justify-between text-sm text-fg/80">
         <span>
-          <span className="text-slate-400">Notes:</span>{' '}
-          <span className="tabular-nums text-slate-100">{notes.length}</span>
+          <span className="text-muted">Notes:</span>{' '}
+          <span className="tabular-nums text-fg">{notes.length}</span>
         </span>
         <ResetButton
           onReset={resetActiveNotes}
@@ -240,7 +240,7 @@ export default function Notes() {
         />
       </div>
 
-      <div className="flex flex-wrap items-end gap-2 rounded-lg bg-slate-800/60 p-3 ring-1 ring-slate-700/80">
+      <div className="flex flex-wrap items-end gap-2 rounded-lg bg-surface p-3 ring-1 ring-line">
         <button
           type="button"
           onClick={handleAdd}
@@ -258,7 +258,7 @@ export default function Notes() {
       </div>
 
       {filtered.length === 0 ? (
-        <p className="rounded-lg bg-slate-800/40 p-6 text-center text-sm text-slate-400 ring-1 ring-slate-700/80">
+        <p className="rounded-lg bg-surface/50 p-6 text-center text-sm text-muted ring-1 ring-line">
           {notes.length === 0
             ? 'No notes yet. Click "Add note" to start one.'
             : 'No notes in this category.'}

@@ -16,19 +16,19 @@ export default function TargetChecker({ inventory }) {
   const hasTarget = targetMin > 0;
 
   const inputClass =
-    'w-full rounded-md bg-slate-800 px-2 py-1.5 text-center tabular-nums text-slate-100 ring-1 ring-slate-700 transition-shadow focus:outline-none focus:ring-2 focus:ring-indigo-400';
+    'w-full rounded-md bg-surface px-2 py-1.5 text-center tabular-nums text-fg ring-1 ring-line transition-shadow focus:outline-none focus:ring-2 focus:ring-accent';
 
   return (
     <div className="card">
       <h2 className="h-section">Target check</h2>
-      <p className="mt-1 text-xs text-slate-400">
+      <p className="mt-1 text-xs text-muted">
         Enter the time you need and pick the category. Universal speedups are
         included.
       </p>
 
       <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
         <label className="flex flex-1 flex-col gap-1">
-          <span className="text-xs font-medium text-slate-300">Category</span>
+          <span className="text-xs font-medium text-fg/80">Category</span>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
@@ -44,7 +44,7 @@ export default function TargetChecker({ inventory }) {
 
         <div className="grid flex-1 grid-cols-3 gap-2">
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-slate-300">Days</span>
+            <span className="text-xs font-medium text-fg/80">Days</span>
             <input
               type="number"
               min="0"
@@ -56,7 +56,7 @@ export default function TargetChecker({ inventory }) {
             />
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-slate-300">Hours</span>
+            <span className="text-xs font-medium text-fg/80">Hours</span>
             <input
               type="number"
               min="0"
@@ -68,7 +68,7 @@ export default function TargetChecker({ inventory }) {
             />
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-slate-300">Minutes</span>
+            <span className="text-xs font-medium text-fg/80">Minutes</span>
             <input
               type="number"
               min="0"
@@ -83,32 +83,32 @@ export default function TargetChecker({ inventory }) {
       </div>
 
       <div className="mt-4 grid gap-2 text-sm sm:grid-cols-3">
-        <div className="rounded-md bg-slate-900/60 p-3 ring-1 ring-slate-700/50">
-          <div className="text-xs uppercase tracking-wide text-slate-400">
+        <div className="rounded-md bg-page p-3 ring-1 ring-line">
+          <div className="text-xs uppercase tracking-wide text-muted">
             Target
           </div>
-          <div className="mt-0.5 tabular-nums text-slate-100">
+          <div className="mt-0.5 tabular-nums text-fg">
             {formatDHM(targetMin)}
           </div>
         </div>
-        <div className="rounded-md bg-slate-900/60 p-3 ring-1 ring-slate-700/50">
-          <div className="text-xs uppercase tracking-wide text-slate-400">
+        <div className="rounded-md bg-page p-3 ring-1 ring-line">
+          <div className="text-xs uppercase tracking-wide text-muted">
             Available
           </div>
-          <div className="mt-0.5 tabular-nums text-slate-100">
+          <div className="mt-0.5 tabular-nums text-fg">
             {formatDHM(availableMin)}
           </div>
         </div>
         <div
           className={`rounded-md p-3 ring-1 ${
             !hasTarget
-              ? 'bg-slate-900/60 ring-slate-700/50'
+              ? 'bg-page ring-line'
               : enough
                 ? 'bg-emerald-900/40 ring-emerald-700/70'
-                : 'bg-red-900/40 ring-red-700/70'
+                : 'bg-danger-bg ring-danger-line'
           }`}
         >
-          <div className="text-xs uppercase tracking-wide text-slate-400">
+          <div className="text-xs uppercase tracking-wide text-muted">
             {!hasTarget
               ? 'Status'
               : enough
@@ -118,7 +118,7 @@ export default function TargetChecker({ inventory }) {
           <div
             className={`mt-0.5 tabular-nums ${
               !hasTarget
-                ? 'text-slate-300'
+                ? 'text-fg/80'
                 : enough
                   ? 'text-emerald-200'
                   : 'text-red-200'

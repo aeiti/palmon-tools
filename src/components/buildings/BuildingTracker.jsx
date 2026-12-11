@@ -37,7 +37,7 @@ function BuildingCard({ card, profileBuildings, palmons, onChange, dupes }) {
         <h3 className="truncate">
           {card.label}
           {card.showInstanceCount && totalCount > 1 && (
-            <span className="ml-1 text-xs font-normal text-slate-400">
+            <span className="ml-1 text-xs font-normal text-muted">
               ×{totalCount}
             </span>
           )}
@@ -52,14 +52,14 @@ function BuildingCard({ card, profileBuildings, palmons, onChange, dupes }) {
         className={`panel-body grid items-center gap-x-2 gap-y-1 px-3 py-2 ${gridCols}`}
       >
         <span aria-hidden="true" />
-        <span className="text-center text-[10px] font-medium uppercase tracking-wide text-slate-500">
+        <span className="text-center text-[10px] font-medium uppercase tracking-wide text-muted">
           Lvl
         </span>
         <span aria-hidden="true" />
         {rows.map((r) => (
           <Fragment key={r.id}>
             <span
-              className="text-sm tabular-nums text-slate-300"
+              className="text-sm tabular-nums text-fg/80"
               title={card.showBuildingLabel ? undefined : r.fullName}
             >
               {r.labelText}
@@ -76,7 +76,7 @@ function BuildingCard({ card, profileBuildings, palmons, onChange, dupes }) {
               }
               onFocus={(e) => e.target.select()}
               aria-label={`${r.fullName} level`}
-              className="h-7 w-full rounded-md bg-slate-800 px-1 text-center tabular-nums text-sm leading-none text-slate-100 ring-1 ring-slate-700 transition-shadow focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="h-7 w-full rounded-md bg-surface px-1 text-center tabular-nums text-sm leading-none text-fg ring-1 ring-line transition-shadow focus:outline-none focus:ring-2 focus:ring-accent"
             />
             <select
               value={r.instance.palmon || ''}
@@ -87,8 +87,8 @@ function BuildingCard({ card, profileBuildings, palmons, onChange, dupes }) {
               title={
                 r.isDupe ? 'Already assigned to another building' : undefined
               }
-              className={`h-7 rounded-md bg-slate-800 px-1.5 text-sm leading-none text-slate-100 ring-1 transition-shadow focus:outline-none focus:ring-2 focus:ring-indigo-400 ${
-                r.isDupe ? 'ring-red-500/70' : 'ring-slate-700'
+              className={`h-7 rounded-md bg-surface px-1.5 text-sm leading-none text-fg ring-1 transition-shadow focus:outline-none focus:ring-2 focus:ring-accent ${
+                r.isDupe ? 'ring-red-500/70' : 'ring-line'
               }`}
             >
               <option value="">Unassigned</option>
@@ -138,7 +138,7 @@ export default function BuildingTracker({ buildings, palmons = [], onChange }) {
             <div className="flex flex-col gap-4">
               {category.subcategories.map((sub) => (
                 <div key={sub.key} className="flex flex-col gap-2">
-                  <h3 className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                  <h3 className="text-xs font-medium uppercase tracking-wide text-muted">
                     {sub.label}
                   </h3>
                   <CardList

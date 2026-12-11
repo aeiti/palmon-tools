@@ -39,11 +39,11 @@ export default function ResourceTotals({
           return (
             <div
               key={r.key}
-              className="flex flex-col rounded-md bg-slate-900/60 px-3 py-2 ring-1 ring-slate-800"
+              className="flex flex-col rounded-md bg-page px-3 py-2 ring-1 ring-line"
             >
               <dt className={`text-xs font-medium ${r.accent}`}>{r.label}</dt>
               <dd
-                className="mt-0.5 text-base font-semibold tabular-nums text-slate-100"
+                className="mt-0.5 text-base font-semibold tabular-nums text-fg"
                 title={tooltip}
               >
                 {formatResourceAmount(total)}
@@ -52,7 +52,7 @@ export default function ResourceTotals({
           );
         })}
       </dl>
-      <p className="self-end text-xs text-slate-500">
+      <p className="self-end text-xs text-muted">
         Includes on-hand stockpile; leveled chests valued at {levelLabel}
       </p>
     </div>

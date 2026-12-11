@@ -26,7 +26,7 @@ export function Swatch({ resource, dashed = false }) {
 
 export function Legend({ items }) {
   return (
-    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-300">
+    <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg/80">
       {items.map((it) => (
         <span key={it.key} className="inline-flex items-center gap-1.5">
           <Swatch resource={it.resource} dashed={it.dashed} />
@@ -43,7 +43,7 @@ export function Tooltip({ x, y, width, children }) {
   const flip = x > width - 170;
   return (
     <div
-      className="pointer-events-none absolute z-10 min-w-36 rounded-md bg-slate-900/95 px-2.5 py-2 text-xs text-slate-200 shadow-lg ring-1 ring-slate-700"
+      className="pointer-events-none absolute z-10 min-w-36 rounded-md bg-page/95 px-2.5 py-2 text-xs text-fg shadow-lg ring-1 ring-line"
       style={{
         top: Math.max(0, y - 10),
         left: flip ? undefined : x + 12,

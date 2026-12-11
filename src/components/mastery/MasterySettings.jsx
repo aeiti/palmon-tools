@@ -22,7 +22,7 @@ export default function MasterySettings({
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       <label className="flex flex-col gap-1">
-        <span className="text-xs font-medium text-slate-400">
+        <span className="text-xs font-medium text-muted">
           Planning rate (per resource, per hour)
         </span>
         <CompactInput
@@ -31,13 +31,13 @@ export default function MasterySettings({
           className="input-compact"
           ariaLabel="Planning rate per hour"
         />
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-muted">
           Used until two readings give a measured rate.
         </span>
       </label>
 
       <div className="flex flex-col gap-1">
-        <span className="text-xs font-medium text-slate-400">
+        <span className="text-xs font-medium text-muted">
           Correct the step you&apos;re saving for
         </span>
         <div className="flex gap-2">
@@ -62,13 +62,13 @@ export default function MasterySettings({
             Set
           </button>
         </div>
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-muted">
           Marks every earlier step as done. Use “I bought …” for purchases.
         </span>
       </div>
 
       <div className="flex items-center justify-between gap-2 sm:col-span-2">
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-muted">
           Valuation: choice chests like leveled chests of the same tier;
           Awakening Bundles 5M; Supply Chests ~300K split evenly (unconfirmed).
         </span>

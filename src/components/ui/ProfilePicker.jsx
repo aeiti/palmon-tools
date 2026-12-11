@@ -9,7 +9,7 @@ export default function ProfilePicker({ label = 'Profile' }) {
   if (profiles.length <= 1) return null;
   return (
     <div className="toolbar">
-      <label className="text-sm text-slate-300">{label}</label>
+      <label className="text-sm text-fg/80">{label}</label>
       <select
         value={activeProfile.id}
         onChange={(e) => setActiveProfile(e.target.value)}

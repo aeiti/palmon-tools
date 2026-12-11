@@ -101,15 +101,15 @@ function EquipmentDialogForm({ initial, palmons, onCancel, onSave }) {
         className="dialog"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-lg font-semibold text-slate-100">
+        <h2 className="text-lg font-semibold text-fg">
           {isEdit ? 'Edit equipment' : 'Add equipment'}
         </h2>
 
         <div className="mt-4 flex flex-col gap-3">
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-slate-300">Item</span>
+            <span className="text-fg/80">Item</span>
             {isEdit ? (
-              <span className="rounded-md bg-slate-900/60 px-2 py-1.5 text-sm text-slate-200 ring-1 ring-slate-700">
+              <span className="rounded-md bg-page px-2 py-1.5 text-sm text-fg ring-1 ring-line">
                 {selectedItem
                   ? `${selectedItem.name} — ${slotLabel(selectedItem.slot)} (${selectedItem.tier})`
                   : '—'}
@@ -137,7 +137,7 @@ function EquipmentDialogForm({ initial, palmons, onCancel, onSave }) {
           </label>
           <div className="grid grid-cols-2 gap-3">
             <label className="flex flex-col gap-1 text-sm">
-              <span className="text-slate-300">Ascend</span>
+              <span className="text-fg/80">Ascend</span>
               <input
                 type="number"
                 inputMode="numeric"
@@ -151,7 +151,7 @@ function EquipmentDialogForm({ initial, palmons, onCancel, onSave }) {
               />
             </label>
             <label className="flex flex-col gap-1 text-sm">
-              <span className="text-slate-300">Enhance</span>
+              <span className="text-fg/80">Enhance</span>
               <input
                 type="number"
                 inputMode="numeric"
@@ -166,7 +166,7 @@ function EquipmentDialogForm({ initial, palmons, onCancel, onSave }) {
             </label>
           </div>
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-slate-300">Assigned palmon</span>
+            <span className="text-fg/80">Assigned palmon</span>
             <select
               value={assignedPalmonId}
               onChange={(e) => setAssignedPalmonId(e.target.value)}

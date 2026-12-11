@@ -38,13 +38,13 @@ function CustomItemDialogForm({ initial, onCancel, onSave }) {
         className="dialog"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-lg font-semibold text-slate-100">
+        <h2 className="text-lg font-semibold text-fg">
           {isEdit ? 'Edit custom item' : 'Add custom item'}
         </h2>
 
         <div className="mt-4 flex flex-col gap-3">
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-slate-300">Name</span>
+            <span className="text-fg/80">Name</span>
             <input
               type="text"
               autoFocus
@@ -56,7 +56,7 @@ function CustomItemDialogForm({ initial, onCancel, onSave }) {
             />
           </label>
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-slate-300">Group</span>
+            <span className="text-fg/80">Group</span>
             <select
               value={group}
               onChange={(e) => setGroup(e.target.value)}
