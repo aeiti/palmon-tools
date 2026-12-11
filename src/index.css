@@ -1,4 +1,27 @@
 @import "tailwindcss";
+@import "./styles/aeiti-tokens.css";
+
+/*
+ * aeiti.dev tokens as Tailwind colours, so classes like bg-surface,
+ * text-muted, ring-line and bg-accent follow the shared palette.
+ * `inline` keeps the var() references, so editing aeiti-tokens.css is
+ * enough to retheme. --font-sans and --font-mono need no entry: the
+ * tokens file sets them unlayered, so they override Tailwind's defaults.
+ */
+@theme inline {
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-line: var(--danger-line);
+  --radius-card: var(--radius);
+}
 
 html, body, #root {
   min-height: 100svh;

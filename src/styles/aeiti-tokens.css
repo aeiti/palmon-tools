@@ -1,0 +1,29 @@
+/*
+ * Shared aeiti.dev design tokens.
+ *
+ * Copied from the :root block of src/styles/global.css in aeiti/aeiti.dev
+ * (commit 0c029d8), which aeiti/lx.aeiti.dev uses too. Keep the values in
+ * step with those repos; change them there first.
+ *
+ * The danger colours come from lx.aeiti.dev's patch tool, where they are
+ * still literals; they live here as tokens so Palmon Tools can use them.
+ */
+:root {
+  color-scheme: dark;
+  --bg: #0e0f12;
+  --surface: #17191e;
+  --border: #2a2d35;
+  --text: #e8e6e1;
+  --muted: #9a9890;
+  --accent: #f2b84b; /* warm amber, like an open-white fixture */
+  --accent-ink: #1a1405;
+  --radius: 10px;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* From lx.aeiti.dev patch.css */
+  --danger: #e5675e;
+  --danger-text: #ff8a80;
+  --danger-bg: #2a1716;
+  --danger-line: #6b2f2a;
+}
