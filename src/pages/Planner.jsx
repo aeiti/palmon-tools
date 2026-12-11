@@ -248,10 +248,10 @@ function RecommendationsPanel({ schedule, planner, budget, now, onWeighting }) {
       </div>
 
       <div className="card flex flex-wrap items-center gap-3">
-        <label htmlFor="weighting" className="text-sm text-slate-300">
+        <label htmlFor="weighting" className="text-sm text-fg/80">
           Priority
         </label>
-        <span className="text-xs text-slate-400">Duel</span>
+        <span className="text-xs text-muted">Duel</span>
         <input
           id="weighting"
           type="range"
@@ -260,10 +260,10 @@ function RecommendationsPanel({ schedule, planner, budget, now, onWeighting }) {
           step="10"
           value={weighting}
           onChange={(e) => onWeighting(e.target.value)}
-          className="min-w-0 flex-1 accent-indigo-500"
+          className="min-w-0 flex-1 accent-accent"
         />
-        <span className="text-xs text-slate-400">FotP</span>
-        <span className="w-24 text-right text-sm font-semibold text-slate-200">
+        <span className="text-xs text-muted">FotP</span>
+        <span className="w-24 text-right text-sm font-semibold text-fg">
           {priorityLabel(weighting)}
         </span>
       </div>
@@ -274,13 +274,13 @@ function RecommendationsPanel({ schedule, planner, budget, now, onWeighting }) {
           inventory, and pops/burns will appear here.
         </p>
       ) : (
-        <ol className="panel divide-y divide-slate-800/80">
+        <ol className="panel divide-y divide-line">
           {items.map((item, i) => (
             <li
               key={i}
               className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-3 py-2"
             >
-              <span className="w-40 shrink-0 text-sm font-semibold text-slate-100 tabular-nums">
+              <span className="w-40 shrink-0 text-sm font-semibold text-fg tabular-nums">
                 {dateTimeFmt.format(item.at)}
               </span>
               <span
@@ -289,7 +289,7 @@ function RecommendationsPanel({ schedule, planner, budget, now, onWeighting }) {
               >
                 {item.kind}
               </span>
-              <span className="min-w-0 flex-1 text-sm text-slate-300">
+              <span className="min-w-0 flex-1 text-sm text-fg/80">
                 {item.text}
               </span>
             </li>
@@ -327,7 +327,7 @@ function NowStrip({ schedule, now }) {
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="card flex flex-col gap-1">
           <span className="h-eyebrow">Front of the Pack</span>
-          <span className="flex items-center gap-2 text-lg font-semibold text-slate-100">
+          <span className="flex items-center gap-2 text-lg font-semibold text-fg">
             {fotp.stage?.label ?? fotp.stageKey}
             {fotp.stage?.source === 'estimated' && <EstimatedBadge />}
           </span>
@@ -338,7 +338,7 @@ function NowStrip({ schedule, now }) {
 
         <div className="card flex flex-col gap-1">
           <span className="h-eyebrow">Guild Duel</span>
-          <span className="text-lg font-semibold text-slate-100">
+          <span className="text-lg font-semibold text-fg">
             {duel?.theme ?? '—'}
           </span>
           <span className="text-subtle">
@@ -382,7 +382,7 @@ function QueuesPanel({
         {QUEUE_GROUPS.map((group) => (
           <section key={group.kind} className="panel">
             <header className="panel-header">{group.label}</header>
-            <ul className="panel-body divide-y divide-slate-800/80">
+            <ul className="panel-body divide-y divide-line">
               {group.keys.map((key) => {
                 const slot = QUEUE_SLOTS.find((s) => s.key === key);
                 return (
@@ -448,7 +448,7 @@ function QueueSlotRow({ slot, item, now, landing, schedule, onUpdate, onClear })
   return (
     <li className="flex flex-col gap-2 px-3 py-2">
       <div className="flex items-center gap-2">
-        <span className="w-8 shrink-0 text-xs font-semibold text-slate-400 tabular-nums">
+        <span className="w-8 shrink-0 text-xs font-semibold text-muted tabular-nums">
           {slot.key}
         </span>
         <input
@@ -472,7 +472,7 @@ function QueueSlotRow({ slot, item, now, landing, schedule, onUpdate, onClear })
 
       <div className="flex flex-wrap items-center gap-2 pl-10">
         {active ? (
-          <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-slate-300">
+          <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm text-fg/80">
             <span>
               <span className="font-semibold tabular-nums">
                 {formatDHM(remaining)}
@@ -508,7 +508,7 @@ function DhmInput({ value, onChange, unit, label }) {
         aria-label={`${label} ${unit}`}
         className="input-compact w-12"
       />
-      <span className="text-xs text-slate-500">{unit}</span>
+      <span className="text-xs text-muted">{unit}</span>
     </span>
   );
 }
@@ -541,13 +541,13 @@ function CooldownsPanel({
       </div>
 
       <div className="panel">
-        <ul className="panel-body divide-y divide-slate-800/80">
+        <ul className="panel-body divide-y divide-line">
           {rows.map((cd) => (
             <li key={cd.key} className="flex flex-col gap-1 px-3 py-2">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <span className="text-sm font-semibold text-slate-100">
+                <span className="text-sm font-semibold text-fg">
                   {cd.label}
-                  <span className="ml-2 text-xs font-normal text-slate-400">
+                  <span className="ml-2 text-xs font-normal text-muted">
                     {cd.source} · {cd.effect}
                     {cd.scores ? ' · scores' : ''}
                   </span>
@@ -573,12 +573,12 @@ function CooldownsPanel({
                   )}
                 </span>
               </div>
-              <span className="text-sm text-slate-400">
+              <span className="text-sm text-muted">
                 <CooldownStatus cd={cd} now={now} />
               </span>
               {cd.lastFired && (
                 <div className="flex flex-wrap items-center gap-1">
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-muted">
                     Adjust fired time:
                   </span>
                   {NUDGES.map((delta) => (
@@ -641,7 +641,7 @@ function HospitalPanel({ schedule, planner, updatePlannerHospital }) {
       </div>
 
       <div className="card flex flex-wrap items-center gap-3">
-        <label className="text-sm text-slate-300" htmlFor="hospital-fill">
+        <label className="text-sm text-fg/80" htmlFor="hospital-fill">
           Current injuries
         </label>
         <CompactInput
@@ -655,9 +655,9 @@ function HospitalPanel({ schedule, planner, updatePlannerHospital }) {
           {pct}% of {cap.toLocaleString()} ·{' '}
           {(cap - fill).toLocaleString()} headroom
         </span>
-        <div className="h-2 w-full overflow-hidden rounded bg-slate-700">
+        <div className="h-2 w-full overflow-hidden rounded bg-line">
           <div
-            className={`h-full ${pct >= 90 ? 'bg-rose-500' : 'bg-indigo-500'}`}
+            className={`h-full ${pct >= 90 ? 'bg-danger' : 'bg-accent'}`}
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -682,18 +682,18 @@ function BudgetPanel({ budget }) {
       </div>
 
       <div className="panel">
-        <div className="panel-body divide-y divide-slate-800/80">
+        <div className="panel-body divide-y divide-line">
           {BUDGET_TYPES.map((t) => (
             <div
               key={t.key}
               className="flex items-baseline justify-between gap-4 px-3 py-2"
             >
-              <span className="text-sm font-semibold text-slate-100">
+              <span className="text-sm font-semibold text-fg">
                 {t.label}
               </span>
-              <span className="text-sm text-slate-300 tabular-nums">
+              <span className="text-sm text-fg/80 tabular-nums">
                 {formatDHM(budget[t.key].specific)}
-                <span className="text-slate-500">
+                <span className="text-muted">
                   {' '}
                   (+general → {formatDHM(budget[t.key].withGeneral)})
                 </span>
@@ -701,10 +701,10 @@ function BudgetPanel({ budget }) {
             </div>
           ))}
           <div className="flex items-baseline justify-between gap-4 px-3 py-2">
-            <span className="text-sm font-semibold text-slate-100">
+            <span className="text-sm font-semibold text-fg">
               General
             </span>
-            <span className="text-sm text-slate-300 tabular-nums">
+            <span className="text-sm text-fg/80 tabular-nums">
               {formatDHM(budget.general)}
             </span>
           </div>
@@ -745,20 +745,20 @@ function DoubleDipCalendar({ schedule, now }) {
           {groups.map(([day, windows]) => (
             <section key={day} className="panel">
               <header className="panel-header">{day}</header>
-              <ul className="panel-body divide-y divide-slate-800/80">
+              <ul className="panel-body divide-y divide-line">
                 {windows.map((w) => (
                   <li
                     key={w.slotIndex}
                     className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-3 py-2"
                   >
-                    <span className="flex items-center gap-2 text-sm font-semibold text-slate-100">
+                    <span className="flex items-center gap-2 text-sm font-semibold text-fg">
                       {timeFmt.format(w.start)}–{timeFmt.format(w.end)}
-                      <span className="font-normal text-slate-300">
+                      <span className="font-normal text-fg/80">
                         {w.stageLabel}
                       </span>
                       {w.stageSource === 'estimated' && <EstimatedBadge />}
                     </span>
-                    <span className="text-sm text-slate-400">
+                    <span className="text-sm text-muted">
                       {w.duelTheme} · {w.tags.join(', ')}
                     </span>
                   </li>

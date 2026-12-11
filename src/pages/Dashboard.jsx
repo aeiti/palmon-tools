@@ -40,13 +40,13 @@ const PROFILE_FIELDS = [
 function ProfileFieldRow({ label, display }) {
   const empty = display === '';
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-slate-800 py-2 last:border-b-0">
-      <dt className="text-sm text-slate-400">{label}</dt>
+    <div className="flex items-baseline justify-between gap-3 border-b border-line py-2 last:border-b-0">
+      <dt className="text-sm text-muted">{label}</dt>
       <dd
         className={
           empty
-            ? 'text-sm italic text-slate-500'
-            : 'text-sm font-medium text-slate-100'
+            ? 'text-sm italic text-muted'
+            : 'text-sm font-medium text-fg'
         }
       >
         {empty ? 'Not set' : display}
@@ -178,7 +178,7 @@ export default function Dashboard() {
                   ? undefined
                   : 'Create another profile first before deleting this one.'
               }
-              className="btn-secondary hover:bg-red-600 hover:text-white disabled:hover:bg-slate-700 disabled:hover:text-slate-100"
+              className="btn-secondary hover:bg-danger-bg hover:text-danger-text hover:ring-danger disabled:hover:bg-surface disabled:hover:text-fg disabled:hover:ring-line"
             >
               Delete
             </button>
@@ -199,7 +199,7 @@ export default function Dashboard() {
           ))}
         </dl>
         {!hasDetails && (
-          <p className="mt-4 text-xs text-slate-400">
+          <p className="mt-4 text-xs text-muted">
             None of the fields are filled in yet — click{' '}
             <button
               type="button"
@@ -264,26 +264,26 @@ export default function Dashboard() {
             t.available === false ? (
               <div
                 key={t.key}
-                className="block cursor-not-allowed rounded-lg bg-slate-800/30 p-4 opacity-60 ring-1 ring-slate-800"
+                className="block cursor-not-allowed rounded-lg bg-surface/50 p-4 opacity-60 ring-1 ring-line"
               >
-                <div className="text-base font-semibold text-slate-300">
+                <div className="text-base font-semibold text-fg/80">
                   {t.label}{' '}
-                  <span className="text-xs font-normal text-slate-500">
+                  <span className="text-xs font-normal text-muted">
                     (coming soon)
                   </span>
                 </div>
-                <p className="mt-1 text-sm text-slate-500">{t.description}</p>
+                <p className="mt-1 text-sm text-muted">{t.description}</p>
               </div>
             ) : (
               <Link
                 key={t.key}
                 to={t.path}
-                className="card transition-all hover:-translate-y-0.5 hover:bg-slate-800/80 hover:shadow-md hover:ring-indigo-400/70"
+                className="card transition-all hover:-translate-y-0.5 hover:bg-surface hover:shadow-md hover:ring-accent/70"
               >
-                <div className="text-base font-semibold text-slate-100">
+                <div className="text-base font-semibold text-fg">
                   {t.label}
                 </div>
-                <p className="mt-1 text-sm text-slate-400">{t.description}</p>
+                <p className="mt-1 text-sm text-muted">{t.description}</p>
               </Link>
             ),
           )}
@@ -291,7 +291,7 @@ export default function Dashboard() {
       </section>
 
       <SectionCard title="Backup">
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-muted">
           Save all of your profiles to a file, or restore from one you saved
           earlier. Importing replaces every profile in this browser.
         </p>
@@ -315,7 +315,7 @@ export default function Dashboard() {
           />
         </div>
         {importError && (
-          <p className="mt-3 text-sm text-red-400">{importError}</p>
+          <p className="mt-3 text-sm text-danger-text">{importError}</p>
         )}
       </SectionCard>
 

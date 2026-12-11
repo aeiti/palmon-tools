@@ -67,7 +67,7 @@ function MountCard({ mount, entry, onChange }) {
     <section className="panel">
       <header className="panel-header flex items-center justify-between gap-3">
         <h3>{mount.name}</h3>
-        <span className="text-xs text-slate-400 tabular-nums">
+        <span className="text-xs text-muted tabular-nums">
           {currentSkillLevel > 0
             ? `Skill Lv ${currentSkillLevel}`
             : 'Skill locked'}
@@ -94,13 +94,13 @@ function MountCard({ mount, entry, onChange }) {
               onChange={(v) => onChange({ power: Math.max(0, v) })}
               id={`${mount.key}-power`}
               ariaLabel={`${mount.name} power`}
-              className="h-8 w-full rounded-md bg-slate-800 px-2 text-right tabular-nums text-sm text-slate-100 ring-1 ring-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              className="h-8 w-full rounded-md bg-surface px-2 text-right tabular-nums text-sm text-fg ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-accent"
             />
           </LabeledInput>
         </div>
 
         {skills.length === 0 ? (
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-muted">
             No skill data captured for {mount.name} yet.
           </p>
         ) : (
@@ -120,7 +120,7 @@ function MountCard({ mount, entry, onChange }) {
 function LabeledInput({ id, label, children }) {
   return (
     <label htmlFor={id} className="flex flex-col gap-1 text-sm">
-      <span className="text-xs uppercase tracking-wide text-slate-500">
+      <span className="text-xs uppercase tracking-wide text-muted">
         {label}
       </span>
       {children}
@@ -130,12 +130,12 @@ function LabeledInput({ id, label, children }) {
 
 function SkillCard({ skill, currentSkillLevel }) {
   return (
-    <details className="group rounded-md bg-slate-800/60 px-3 py-2 ring-1 ring-slate-700">
-      <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-slate-100 marker:hidden">
+    <details className="group rounded-md bg-surface px-3 py-2 ring-1 ring-line">
+      <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-fg marker:hidden">
         <span>{skill.name}</span>
         <span
           aria-hidden="true"
-          className="text-xs text-slate-500 transition-transform group-open:rotate-90"
+          className="text-xs text-muted transition-transform group-open:rotate-90"
         >
           ▶
         </span>
@@ -150,10 +150,10 @@ function SkillCard({ skill, currentSkillLevel }) {
               className={[
                 'flex items-baseline gap-3 rounded px-2 py-1 transition-colors',
                 isCurrent
-                  ? 'bg-indigo-500/10 text-slate-100 ring-1 ring-indigo-400/40'
+                  ? 'bg-accent/10 text-fg ring-1 ring-accent/40'
                   : isLocked
-                    ? 'text-slate-500'
-                    : 'text-slate-300',
+                    ? 'text-muted'
+                    : 'text-fg/80',
               ].join(' ')}
             >
               <span className="shrink-0 text-xs font-semibold uppercase tracking-wide tabular-nums">
@@ -162,7 +162,7 @@ function SkillCard({ skill, currentSkillLevel }) {
               <span>
                 {renderSkillEffect(skill, level)}
                 {!skillEffectIsFullyKnown(skill, level) && (
-                  <span className="ml-1 text-xs italic text-slate-500">
+                  <span className="ml-1 text-xs italic text-muted">
                     (values pending)
                   </span>
                 )}

@@ -59,10 +59,10 @@ export default function StockLog({ log, onUpdate, onDelete }) {
     <div className="flex flex-col gap-4">
       {editingId && (
         <form onSubmit={submit} className="flex flex-col gap-3">
-          <p className="text-sm text-indigo-300">Editing a past reading</p>
+          <p className="text-sm text-accent">Editing a past reading</p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <label className="col-span-2 flex flex-col gap-1 sm:col-span-1">
-              <span className="text-xs font-medium text-slate-400">When</span>
+              <span className="text-xs font-medium text-muted">When</span>
               <input
                 type="datetime-local"
                 className="input-inline h-8"
@@ -90,7 +90,7 @@ export default function StockLog({ log, onUpdate, onDelete }) {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {MASTERY_CHESTS.map((c) => (
               <label key={c.key} className="flex flex-col gap-1">
-                <span className="truncate text-xs font-medium text-slate-400">
+                <span className="truncate text-xs font-medium text-muted">
                   {CHEST_LABEL[c.key]}
                 </span>
                 <StepperInput
@@ -130,16 +130,16 @@ export default function StockLog({ log, onUpdate, onDelete }) {
           your income rate.
         </p>
       ) : (
-        <ul className="flex flex-col divide-y divide-slate-700/60">
+        <ul className="flex flex-col divide-y divide-line">
           {newestFirst.map((e) => (
             <li
               key={e.id}
               className={[
                 'flex flex-wrap items-center gap-x-4 gap-y-1 py-2 text-sm',
-                e.id === editingId ? 'bg-indigo-500/10' : '',
+                e.id === editingId ? 'bg-accent/10' : '',
               ].join(' ')}
             >
-              <span className="w-full text-slate-300 sm:w-32">
+              <span className="w-full text-fg/80 sm:w-32">
                 {formatWhen(Date.parse(e.at))}
               </span>
               {MASTERY_RESOURCES.map((r) => (
@@ -185,7 +185,7 @@ function ChestSummary({ chests, note }) {
   );
   if (parts.length === 0 && !note) return null;
   return (
-    <span className="w-full text-xs text-slate-500">
+    <span className="w-full text-xs text-muted">
       {parts.join(' · ')}
       {parts.length > 0 && note ? ' — ' : ''}
       {note}

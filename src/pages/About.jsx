@@ -15,7 +15,7 @@ export default function About() {
   });
 
   return (
-    <article className="flex flex-col gap-6 text-slate-300">
+    <article className="flex flex-col gap-6 text-fg/80">
       <header>
         <h1 className="h-page">About</h1>
       </header>

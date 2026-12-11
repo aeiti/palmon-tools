@@ -34,10 +34,10 @@ export default function PalmonSpecies() {
 
   if (!species) {
     return (
-      <article className="flex flex-col gap-4 text-slate-300">
+      <article className="flex flex-col gap-4 text-fg/80">
         <h1 className="h-page">Palmon not found</h1>
         <p>
-          No species matches <code className="text-slate-200">{speciesKey}</code>
+          No species matches <code className="text-fg">{speciesKey}</code>
           .{' '}
           <Link to={ROUTES.roster} className="link-inline">
             Back to Roster
@@ -52,7 +52,7 @@ export default function PalmonSpecies() {
   const evolvedName = speciesEvolvedName(species.key);
 
   return (
-    <article className="flex flex-col gap-6 text-slate-300">
+    <article className="flex flex-col gap-6 text-fg/80">
       <header className="flex flex-col gap-2">
         <Link to={ROUTES.roster} className="link-inline text-sm">
           ← Roster
@@ -69,7 +69,7 @@ export default function PalmonSpecies() {
       <section className="flex flex-col gap-3">
         <h2 className="h-section">Skills</h2>
         {skills.length === 0 ? (
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-muted">
             No skill data for {species.name} yet.
           </p>
         ) : (
@@ -92,26 +92,26 @@ function SkillCard({ skill }) {
   return (
     <div className="panel">
       <div className="panel-header flex items-center justify-between px-3 py-2">
-        <h3 className="text-sm font-semibold text-slate-100">{skill.name}</h3>
-        <span className="text-[10px] uppercase tracking-wide text-slate-500">
+        <h3 className="text-sm font-semibold text-fg">{skill.name}</h3>
+        <span className="text-[10px] uppercase tracking-wide text-muted">
           Lv 30
         </span>
       </div>
       <div className="panel-body flex flex-col gap-3 px-3 py-3">
-        <p className="text-sm text-slate-300">
+        <p className="text-sm text-fg/80">
           {renderSkillEffect(skill, 30)}
           {!skillEffectIsFullyKnown(skill, 30) && (
-            <span className="ml-2 text-xs italic text-slate-500">
+            <span className="ml-2 text-xs italic text-muted">
               (L30 values pending)
             </span>
           )}
         </p>
         {skill.ascensionEffects.length > 0 && (
           <div>
-            <h4 className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+            <h4 className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted">
               Skill Ascension Effects
             </h4>
-            <ul className="flex flex-col gap-1 text-sm text-slate-300">
+            <ul className="flex flex-col gap-1 text-sm text-fg/80">
               {skill.ascensionEffects.map((eff, i) => (
                 <li key={i} className="flex items-baseline gap-2">
                   <span

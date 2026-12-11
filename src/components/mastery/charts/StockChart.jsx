@@ -171,7 +171,7 @@ export default function StockChart({ log, row, projection }) {
                 y={HEIGHT - M.bottom - 6}
                 textAnchor="end"
                 fontSize="11"
-                fill="#e2e8f0"
+                fill="#e8e6e1"
               >
                 Affordable {formatDay(projection.endAt)}
               </text>
@@ -248,7 +248,7 @@ export default function StockChart({ log, row, projection }) {
         </svg>
         {hp && (
           <Tooltip x={x(hp.t)} y={M.top} width={width}>
-            <div className="mb-1 font-medium text-slate-100">
+            <div className="mb-1 font-medium text-fg">
               {formatWhen(hp.t)}
             </div>
             {MASTERY_RESOURCES.map((r) => (

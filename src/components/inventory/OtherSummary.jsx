@@ -11,14 +11,14 @@ export default function OtherSummary({ other, customItems = [] }) {
   }).filter((g) => g.items.length > 0);
 
   if (groupsWithItems.length === 0) {
-    return <p className="text-sm text-slate-400">No items tracked yet.</p>;
+    return <p className="text-sm text-muted">No items tracked yet.</p>;
   }
 
   return (
     <div className="flex flex-col gap-3">
       {groupsWithItems.map((group) => (
         <div key={group.key}>
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+          <div className="text-xs font-semibold uppercase tracking-wide text-muted">
             {group.label}
           </div>
           <dl className="mt-1 grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
@@ -27,11 +27,11 @@ export default function OtherSummary({ other, customItems = [] }) {
               return (
                 <div
                   key={item.key}
-                  className="flex items-baseline justify-between gap-2 border-b border-slate-800/60 py-0.5 text-sm"
+                  className="flex items-baseline justify-between gap-2 border-b border-line py-0.5 text-sm"
                 >
-                  <dt className="text-slate-300">{item.label}</dt>
+                  <dt className="text-fg/80">{item.label}</dt>
                   <dd
-                    className="tabular-nums text-slate-100"
+                    className="tabular-nums text-fg"
                     title={formatCompactFull(count)}
                   >
                     {formatCompact(count)}

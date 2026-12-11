@@ -20,7 +20,7 @@ export default function Speedups() {
   const subtitle = activeProfile.ign ? (
     <>
       Signed in as{' '}
-      <span className="font-medium text-slate-200">{activeProfile.ign}</span>.
+      <span className="font-medium text-fg">{activeProfile.ign}</span>.
       Saved locally to this browser.
     </>
   ) : (

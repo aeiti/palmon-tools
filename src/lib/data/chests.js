@@ -22,7 +22,7 @@ export const CHEST_RESOURCES = [
   { key: 'xp', label: 'XP', accent: 'text-fuchsia-300' },
   { key: 'electricity', label: 'Electricity', accent: 'text-cyan-300' },
   { key: 'gold', label: 'Gold', accent: 'text-amber-300' },
-  { key: 'steel', label: 'Steel', accent: 'text-slate-300' },
+  { key: 'steel', label: 'Steel', accent: 'text-fg/80' },
   { key: 'lumber', label: 'Lumber', accent: 'text-orange-300' },
 ];
 

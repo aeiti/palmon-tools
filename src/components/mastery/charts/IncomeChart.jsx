@@ -102,7 +102,7 @@ export default function IncomeChart({ intervals }) {
                   y={M.top}
                   width={groupW}
                   height={HEIGHT - M.top - M.bottom}
-                  fill={hover === i ? 'rgba(148,163,184,0.08)' : 'transparent'}
+                  fill={hover === i ? 'rgba(154,152,144,0.08)' : 'transparent'}
                 />
                 {MASTERY_RESOURCES.map((r, j) => (
                   <path
@@ -128,10 +128,10 @@ export default function IncomeChart({ intervals }) {
         </svg>
         {hover !== null && (
           <Tooltip x={M.left + (hover + 0.5) * groupW} y={M.top} width={width}>
-            <div className="mb-1 font-medium text-slate-100">
+            <div className="mb-1 font-medium text-fg">
               {formatWhen(shown[hover].from)} → {formatWhen(shown[hover].to)}
             </div>
-            <div className="mb-1 text-slate-400">
+            <div className="mb-1 text-muted">
               {shown[hover].hours.toFixed(1)} h
             </div>
             {MASTERY_RESOURCES.map((r) => (
@@ -151,7 +151,7 @@ export default function IncomeChart({ intervals }) {
           </Tooltip>
         )}
       </div>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-muted">
         Bars dated by the later reading. Choice chests earned are not shown
         here; they count toward the projection.
       </p>

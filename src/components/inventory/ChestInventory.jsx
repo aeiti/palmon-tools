@@ -37,13 +37,13 @@ function LeveledChestValueOverrides({
       ? `level ${playerLevel}`
       : 'level 30 (default)';
   return (
-    <div className="border-b border-slate-800 bg-slate-900/40">
+    <div className="border-b border-line bg-page">
       <div className="flex items-center justify-between gap-2 px-3 py-2">
         <div className="flex flex-col">
-          <span className="text-xs font-semibold uppercase tracking-wide text-slate-300">
+          <span className="text-xs font-semibold uppercase tracking-wide text-fg/80">
             Per-chest values
           </span>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-muted">
             Override the modeled values at {levelLabel}. Leave a field blank
             (0) to use the modeled value. Gold / Lumber / Steel share one
             field because the chest pays the same amount for any of them.
@@ -64,7 +64,7 @@ function LeveledChestValueOverrides({
             header would force its column to be much wider than the
             single-word XP and Electricity columns. */}
         <table className="w-full table-fixed text-sm">
-          <thead className="bg-slate-800/40 text-slate-300">
+          <thead className="bg-surface/50 text-fg/80">
             <tr>
               <th className="w-20 px-3 py-2 text-left font-medium">Tier</th>
               {LEVELED_OVERRIDE_FIELDS.map((field) => (
@@ -84,7 +84,7 @@ function LeveledChestValueOverrides({
               const tierOverrides = overrides?.[tierKey] || {};
               const tierModeled = modeled?.[tierKey] || {};
               return (
-                <tr key={tierKey} className="border-t border-slate-800">
+                <tr key={tierKey} className="border-t border-line">
                   <td
                     className={`px-3 py-2 font-medium ${tier.accent}`}
                   >
@@ -111,7 +111,7 @@ function LeveledChestValueOverrides({
                           }
                         />
                         <div
-                          className={`mt-0.5 text-center text-[10px] tabular-nums ${overridden ? 'text-slate-500' : 'text-slate-600'}`}
+                          className={`mt-0.5 text-center text-[10px] tabular-nums ${overridden ? 'text-muted' : 'text-muted/70'}`}
                         >
                           model: {formatCompactFull(modeledValue)}
                         </div>
@@ -144,10 +144,10 @@ export default function ChestInventory({
           className="panel overflow-x-auto pr-2"
         >
           <table className="w-full text-sm">
-            <caption className="bg-slate-800/80 px-3 py-2 text-left text-sm font-semibold text-slate-100">
+            <caption className="bg-surface px-3 py-2 text-left text-sm font-semibold text-fg">
               {type.label}
             </caption>
-            <thead className="bg-slate-800/60 text-slate-300">
+            <thead className="bg-surface text-fg/80">
               <tr>
                 <th className="px-3 py-2 text-left font-medium">Tier</th>
                 {CHEST_RESOURCES.map((r) => (
@@ -162,7 +162,7 @@ export default function ChestInventory({
             </thead>
             <tbody className="panel-body">
               {tiersForType(type.key).map((tier) => (
-                <tr key={tier.key} className="border-t border-slate-800">
+                <tr key={tier.key} className="border-t border-line">
                   <td
                     className={`px-3 py-2 font-medium ${tier.accent}`}
                   >

@@ -11,7 +11,7 @@ export const RARITY_BADGE_CLASS = {
   SSR: 'bg-purple-500/15 text-purple-300 ring-purple-500/30',
   SR: 'bg-sky-500/15 text-sky-300 ring-sky-500/30',
   R: 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/30',
-  N: 'bg-slate-500/15 text-slate-300 ring-slate-500/30',
+  N: 'bg-muted/15 text-fg/80 ring-muted/30',
 };
 
 export const RARITY_TEXT_CLASS = {
@@ -19,11 +19,11 @@ export const RARITY_TEXT_CLASS = {
   SSR: 'text-purple-300',
   SR: 'text-sky-300',
   R: 'text-emerald-300',
-  N: 'text-slate-300',
+  N: 'text-fg/80',
 };
 
-const FALLBACK_BADGE = 'bg-slate-700 text-slate-300 ring-slate-500/30';
-const FALLBACK_TEXT = 'text-slate-300';
+const FALLBACK_BADGE = 'bg-line text-fg/80 ring-muted/30';
+const FALLBACK_TEXT = 'text-fg/80';
 
 export function rarityBadgeClass(tier) {
   return RARITY_BADGE_CLASS[tier] || FALLBACK_BADGE;

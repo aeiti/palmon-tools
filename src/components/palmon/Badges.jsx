@@ -17,7 +17,7 @@ const EVOLVED_BADGE_CLASS =
 export function ElementBadge({ element }) {
   const meta = ELEMENT_BY_KEY[element];
   if (!meta) return null;
-  const cls = ELEMENT_BADGE_CLASS[element] || 'bg-slate-700 text-slate-300';
+  const cls = ELEMENT_BADGE_CLASS[element] || 'bg-line text-fg/80';
   return <span className={`badge ${cls}`}>{meta.label}</span>;
 }
 

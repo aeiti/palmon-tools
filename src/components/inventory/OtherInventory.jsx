@@ -9,10 +9,10 @@ import CustomItemDialog from './CustomItemDialog.jsx';
 
 function ItemRow({ item, count, onChange, onEdit, onDelete }) {
   return (
-    <div className="group flex items-center justify-between gap-2 border-t border-slate-800 px-3 py-1.5">
+    <div className="group flex items-center justify-between gap-2 border-t border-line px-3 py-1.5">
       <label
         htmlFor={`other-${item.key}`}
-        className="flex min-w-0 flex-1 items-center gap-1.5 truncate text-sm text-slate-200"
+        className="flex min-w-0 flex-1 items-center gap-1.5 truncate text-sm text-fg"
       >
         {item.label}
       </label>
@@ -22,7 +22,7 @@ function ItemRow({ item, count, onChange, onEdit, onDelete }) {
             type="button"
             onClick={() => onEdit(item)}
             aria-label={`Edit ${item.label}`}
-            className="rounded p-1 text-slate-500 transition-colors hover:bg-slate-800 hover:text-slate-200"
+            className="rounded p-1 text-muted transition-colors hover:bg-surface hover:text-fg"
           >
             <svg
               aria-hidden="true"
@@ -38,7 +38,7 @@ function ItemRow({ item, count, onChange, onEdit, onDelete }) {
             type="button"
             onClick={() => onDelete(item)}
             aria-label={`Delete ${item.label}`}
-            className="rounded p-1 text-slate-500 transition-colors hover:bg-red-900/50 hover:text-red-300"
+            className="rounded p-1 text-muted transition-colors hover:bg-danger-bg hover:text-danger-text"
           >
             <svg
               aria-hidden="true"
@@ -100,7 +100,7 @@ export default function OtherInventory({
                   onDelete={(it) => setPendingDelete(it)}
                 />
                 {total !== null && total > 0 && (
-                  <div className="flex items-baseline justify-between gap-2 px-3 pb-1 pt-0.5 text-xs text-slate-400">
+                  <div className="flex items-baseline justify-between gap-2 px-3 pb-1 pt-0.5 text-xs text-muted">
                     <span>Total with base</span>
                     <span
                       className="tabular-nums"

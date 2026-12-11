@@ -125,13 +125,13 @@ export default function CampMastery() {
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <div>
             <div className="h-eyebrow">Saving for</div>
-            <div className="text-lg font-semibold text-slate-100">
+            <div className="text-lg font-semibold text-fg">
               {current ? current.step.label : 'All steps done'}
             </div>
           </div>
           {current && (
             <div className="sm:text-right">
-              <div className="text-3xl font-semibold tabular-nums text-slate-100">
+              <div className="text-3xl font-semibold tabular-nums text-fg">
                 {current.affordableNow ? 'Now' : formatDays(hours)}
               </div>
               <div className="text-subtle">
@@ -166,7 +166,7 @@ export default function CampMastery() {
             Settings
           </button>
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-muted">
           {mastery.log.length > 0
             ? `Last reading ${formatWhen(basis.at)}`
             : 'No readings yet'}
@@ -175,7 +175,7 @@ export default function CampMastery() {
           {rateKey === 'planning' && rates.planning && ' · using planning rate'}
         </p>
         {settingsOpen && (
-          <div className="border-t border-slate-700/60 pt-4">
+          <div className="border-t border-line pt-4">
             <MasterySettings
               key={current?.step.key ?? 'done'}
               profileName={activeProfile.name}
@@ -193,7 +193,7 @@ export default function CampMastery() {
         id="mastery-tabs"
         role="tablist"
         aria-label="Camp Mastery sections"
-        className="flex scroll-mt-28 gap-1 rounded-lg bg-slate-800/60 p-1 ring-1 ring-slate-700/80"
+        className="flex scroll-mt-28 gap-1 rounded-lg bg-surface p-1 ring-1 ring-line"
       >
         {TABS.map((t) => (
           <button
@@ -204,8 +204,8 @@ export default function CampMastery() {
             className={[
               'flex-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
               tab === t.key
-                ? 'bg-slate-700 text-slate-100'
-                : 'text-slate-400 hover:text-slate-200',
+                ? 'bg-line text-fg'
+                : 'text-muted hover:text-fg',
             ].join(' ')}
             onClick={() => setTab(t.key)}
           >

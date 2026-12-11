@@ -25,8 +25,8 @@ function InstanceRow({ instance, palmonsById, onEdit, onDelete }) {
     ? palmonsById.get(instance.assignedPalmonId)
     : null;
   return (
-    <div className="flex items-center justify-between gap-2 border-t border-slate-800 px-3 py-1.5">
-      <div className="flex min-w-0 flex-1 items-center gap-2 text-sm text-slate-200">
+    <div className="flex items-center justify-between gap-2 border-t border-line px-3 py-1.5">
+      <div className="flex min-w-0 flex-1 items-center gap-2 text-sm text-fg">
         <span
           className={[
             'rounded-md px-1.5 py-0.5 text-[10px] font-semibold ring-1 tabular-nums',
@@ -37,17 +37,17 @@ function InstanceRow({ instance, palmonsById, onEdit, onDelete }) {
         </span>
         <span className="min-w-0 truncate">{catalog.name}</span>
       </div>
-      <div className="flex shrink-0 items-center gap-3 text-xs tabular-nums text-slate-300">
+      <div className="flex shrink-0 items-center gap-3 text-xs tabular-nums text-fg/80">
         <span>
-          <span className="text-slate-500">A</span> {instance.ascendLevel}
+          <span className="text-muted">A</span> {instance.ascendLevel}
         </span>
         <span>
-          <span className="text-slate-500">E</span> {instance.enhanceLevel}
+          <span className="text-muted">E</span> {instance.enhanceLevel}
         </span>
         {assigned ? (
           <Link
             to={`${ROUTES.roster}#palmon-${assigned.id}`}
-            className="max-w-[8rem] truncate rounded-md bg-indigo-500/15 px-1.5 py-0.5 text-indigo-300 ring-1 ring-indigo-500/30 transition-colors hover:bg-indigo-500/25"
+            className="max-w-[8rem] truncate rounded-md bg-accent/15 px-1.5 py-0.5 text-accent ring-1 ring-accent/30 transition-colors hover:bg-accent/25"
             title={assigned.name}
             aria-label={`Go to ${assigned.name} on Roster`}
           >
@@ -55,7 +55,7 @@ function InstanceRow({ instance, palmonsById, onEdit, onDelete }) {
           </Link>
         ) : (
           <span
-            className="max-w-[8rem] truncate rounded-md bg-slate-700/40 px-1.5 py-0.5 text-slate-500 ring-1 ring-slate-700/60"
+            className="max-w-[8rem] truncate rounded-md bg-line/40 px-1.5 py-0.5 text-muted ring-1 ring-line"
             title="Unassigned"
           >
             —
@@ -67,7 +67,7 @@ function InstanceRow({ instance, palmonsById, onEdit, onDelete }) {
           type="button"
           onClick={() => onEdit(instance)}
           aria-label={`Edit ${catalog.name}`}
-          className="rounded p-1 text-slate-500 transition-colors hover:bg-slate-800 hover:text-slate-200"
+          className="rounded p-1 text-muted transition-colors hover:bg-surface hover:text-fg"
         >
           <svg
             aria-hidden="true"
@@ -82,7 +82,7 @@ function InstanceRow({ instance, palmonsById, onEdit, onDelete }) {
           type="button"
           onClick={() => onDelete(instance)}
           aria-label={`Delete ${catalog.name}`}
-          className="rounded p-1 text-slate-500 transition-colors hover:bg-red-900/50 hover:text-red-300"
+          className="rounded p-1 text-muted transition-colors hover:bg-danger-bg hover:text-danger-text"
         >
           <svg
             aria-hidden="true"
@@ -142,7 +142,7 @@ export default function EquipmentInventory({
       weight: Math.max(1, items.length),
       content:
         items.length === 0 ? (
-          <p className="border-t border-slate-800 px-3 py-2 text-xs text-slate-500">
+          <p className="border-t border-line px-3 py-2 text-xs text-muted">
             No items.
           </p>
         ) : (

@@ -3,10 +3,10 @@ import { CHEST_RESOURCES } from '../../../lib/data/chests.js';
 
 // Shared pieces for the Camp Mastery charts.
 //
-// Series colours are validated as a set against the card surface (#1a2232,
-// dark): worst all-pairs CVD ΔE 8.4, normal-vision ΔE 19.8, all ≥ 3:1. They
-// identify gold / lumber / steel on marks and swatches only — text stays in
-// the slate text tokens.
+// Series colours are validated as a set: worst all-pairs CVD ΔE 8.4,
+// normal-vision ΔE 19.8, and all ≥ 3:1 against the card surface (#17191e,
+// the aeiti.dev --surface). They identify gold / lumber / steel on marks
+// and swatches only — text stays in the aeiti.dev text tokens.
 export const SERIES_COLOR = {
   gold: '#c98500',
   lumber: '#199e70',
@@ -17,9 +17,9 @@ export const RESOURCE_LABEL = Object.fromEntries(
   CHEST_RESOURCES.map((r) => [r.key, r.label]),
 );
 
-export const AXIS_TEXT = '#94a3b8'; // slate-400
-export const GRID = 'rgba(51, 65, 85, 0.6)'; // slate-700/60
-export const SURFACE = '#1a2232';
+export const AXIS_TEXT = '#9a9890'; // aeiti.dev --muted
+export const GRID = '#2a2d35'; // aeiti.dev --border
+export const SURFACE = '#17191e'; // aeiti.dev --surface
 
 // Width of a container in CSS pixels, so the SVG can be drawn at 1:1 and
 // text stays legible on phones. Returns a callback ref: the observer

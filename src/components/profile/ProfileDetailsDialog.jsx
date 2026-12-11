@@ -33,20 +33,20 @@ function ProfileDetailsForm({ profile, onCancel, onSave }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full max-w-sm rounded-lg bg-slate-800 p-5 shadow-2xl ring-1 ring-slate-700"
+      className="dialog"
       onClick={(e) => e.stopPropagation()}
     >
-      <h2 className="text-lg font-semibold text-slate-100">
+      <h2 className="text-lg font-semibold text-fg">
         Edit profile details
       </h2>
-      <p className="mt-1 text-sm text-slate-400">
+      <p className="mt-1 text-sm text-muted">
         Saved locally to this browser.
       </p>
 
       <div className="mt-4 flex flex-col gap-3">
         {FIELDS.map(({ key, label, placeholder, inputMode }) => (
           <label key={key} className="flex flex-col gap-1 text-sm">
-            <span className="text-slate-300">{label}</span>
+            <span className="text-fg/80">{label}</span>
             <input
               type="text"
               inputMode={inputMode}
@@ -75,7 +75,7 @@ export default function ProfileDetailsDialog({ open, profile, onCancel, onSave }
   if (!open || !profile) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="dialog-backdrop"
       onClick={onCancel}
     >
       <ProfileDetailsForm

@@ -7,6 +7,14 @@ For full per-release notes including all merged commits, see
 those are auto-generated on every push to `main` and capture the
 fine-grained per-deploy history.
 
+## 2026-12
+
+### Changed
+- New look to match the rest of aeiti.dev: flat dark background, warm
+  amber accent, the aeiti.dev header and footer with a Buy me a coffee
+  link. Rarity, element and resource colours are unchanged. Saved data
+  is untouched.
+
 ## 2026-06
 
 ### Added

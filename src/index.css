@@ -1,4 +1,27 @@
 @import "tailwindcss";
+@import "./styles/aeiti-tokens.css";
+
+/*
+ * aeiti.dev tokens as Tailwind colours, so classes like bg-surface,
+ * text-muted, ring-line and bg-accent follow the shared palette.
+ * `inline` keeps the var() references, so editing aeiti-tokens.css is
+ * enough to retheme. --font-sans and --font-mono need no entry: the
+ * tokens file sets them unlayered, so they override Tailwind's defaults.
+ */
+@theme inline {
+  --color-page: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-line: var(--danger-line);
+  --radius-card: var(--radius);
+}
 
 html, body, #root {
   min-height: 100svh;
@@ -6,14 +29,10 @@ html, body, #root {
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: #e2e8f0;
-  background-color: #0b1220;
-  background-image:
-    radial-gradient(1100px 600px at 12% -10%, rgba(99, 102, 241, 0.12), transparent 60%),
-    radial-gradient(900px 500px at 110% 10%, rgba(56, 189, 248, 0.08), transparent 60%),
-    linear-gradient(180deg, #0b1220 0%, #0f172a 60%, #0b1220 100%);
-  background-attachment: fixed;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  color: var(--text);
+  background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -21,67 +40,80 @@ body {
 
 /* Page heading */
 @utility h-page {
-  @apply text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl;
+  @apply text-2xl font-semibold tracking-tight text-fg sm:text-3xl;
 }
 @utility h-section {
-  @apply text-base font-semibold text-slate-100;
+  @apply font-mono text-sm font-semibold uppercase tracking-[0.08em] text-fg;
 }
 @utility h-eyebrow {
-  @apply text-xs font-semibold uppercase tracking-wide text-slate-400;
+  @apply font-mono text-xs uppercase tracking-[0.12em] text-accent;
 }
 @utility text-subtle {
-  @apply text-sm text-slate-400;
+  @apply text-sm text-muted;
+}
+
+/* Focus: the 2px amber outline aeiti.dev uses */
+@utility focus-ring {
+  @apply focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent;
 }
 
 /* Surfaces */
 @utility card {
-  @apply rounded-lg bg-slate-800/60 p-4 shadow-sm ring-1 ring-slate-700/80;
+  @apply rounded-card bg-surface p-4 ring-1 ring-line;
 }
 @utility panel {
-  @apply rounded-lg ring-1 ring-slate-700/80 shadow-sm;
+  @apply rounded-card ring-1 ring-line;
 }
 @utility panel-header {
-  @apply bg-slate-800/80 px-3 py-2 text-sm font-semibold text-slate-100;
+  @apply bg-surface px-3 py-2 text-sm font-semibold text-fg;
 }
 @utility panel-body {
-  @apply bg-slate-900/40;
+  @apply bg-page;
 }
 @utility toolbar {
-  @apply flex flex-wrap items-center gap-2 rounded-lg bg-slate-800/60 p-3 ring-1 ring-slate-700/80;
+  @apply flex flex-wrap items-center gap-2 rounded-card bg-surface p-3 ring-1 ring-line;
 }
 
-/* Buttons */
+/* Dialogs: the backdrop and the panel shared by every modal */
+@utility dialog-backdrop {
+  @apply fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm;
+}
+@utility dialog {
+  @apply w-full max-w-sm rounded-card bg-surface p-5 shadow-2xl ring-1 ring-line;
+}
+
+/* Buttons, after lx.aeiti.dev's .btn, .btn.primary and .btn.danger */
 @utility btn-primary {
-  @apply inline-flex items-center justify-center gap-1 rounded-md bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-indigo-600;
+  @apply inline-flex items-center justify-center gap-1 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-accent-ink ring-1 ring-accent transition hover:brightness-110 focus-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100;
 }
 @utility btn-secondary {
-  @apply inline-flex items-center justify-center gap-1 rounded-md bg-slate-700 px-3 py-1.5 text-sm font-medium text-slate-100 transition-colors hover:bg-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-slate-700;
+  @apply inline-flex items-center justify-center gap-1 rounded-md bg-surface px-3 py-1.5 text-sm font-medium text-fg ring-1 ring-line transition-colors hover:ring-muted focus-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:ring-line;
 }
 @utility btn-danger {
-  @apply inline-flex items-center justify-center gap-1 rounded-md bg-red-600 px-3 py-1.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-red-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-red-600;
+  @apply inline-flex items-center justify-center gap-1 rounded-md bg-danger-bg px-3 py-1.5 text-sm font-semibold text-danger-text ring-1 ring-danger-line transition-colors hover:bg-danger hover:text-accent-ink hover:ring-danger focus-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-danger-bg disabled:hover:text-danger-text disabled:hover:ring-danger-line;
 }
 @utility btn-ghost {
-  @apply inline-flex items-center justify-center rounded-md bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-200 ring-1 ring-slate-700 transition-colors hover:bg-red-700 hover:text-white hover:ring-red-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-slate-800 disabled:hover:text-slate-200 disabled:hover:ring-slate-700;
+  @apply inline-flex items-center justify-center rounded-md bg-surface px-2.5 py-1.5 text-xs font-medium text-fg ring-1 ring-line transition-colors hover:bg-danger-bg hover:text-danger-text hover:ring-danger focus-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-surface disabled:hover:text-fg disabled:hover:ring-line;
 }
 
-/* Inputs */
+/* Inputs: on the page colour with a hairline, like lx.aeiti.dev */
 @utility input {
-  @apply rounded-md bg-slate-700 px-2 py-1.5 text-sm text-slate-100 ring-1 ring-slate-600 transition-shadow focus:outline-none focus:ring-2 focus:ring-indigo-400;
+  @apply rounded-md bg-page px-2 py-1.5 text-sm text-fg ring-1 ring-line transition-shadow focus:outline-none focus:ring-2 focus:ring-accent;
 }
 @utility select {
-  @apply rounded-md bg-slate-700 px-2 py-1.5 text-sm text-slate-100 ring-1 ring-slate-600 transition-shadow focus:outline-none focus:ring-2 focus:ring-indigo-400;
+  @apply rounded-md bg-page px-2 py-1.5 text-sm text-fg ring-1 ring-line transition-shadow focus:outline-none focus:ring-2 focus:ring-accent;
 }
 @utility input-inline {
-  @apply rounded-md bg-slate-800 px-2 py-1.5 text-sm text-slate-100 ring-1 ring-slate-700 transition-shadow focus:outline-none focus:ring-2 focus:ring-indigo-400;
+  @apply rounded-md bg-page px-2 py-1.5 text-sm text-fg ring-1 ring-line transition-shadow focus:outline-none focus:ring-2 focus:ring-accent;
 }
 @utility select-inline {
-  @apply rounded-md bg-slate-800 px-2 py-1.5 text-sm text-slate-100 ring-1 ring-slate-700 transition-shadow focus:outline-none focus:ring-2 focus:ring-indigo-400;
+  @apply rounded-md bg-page px-2 py-1.5 text-sm text-fg ring-1 ring-line transition-shadow focus:outline-none focus:ring-2 focus:ring-accent;
 }
 @utility input-compact {
-  @apply h-8 w-full rounded-md bg-slate-800 px-2 text-center tabular-nums text-sm text-slate-100 ring-1 ring-slate-700 transition-shadow focus:outline-none focus:ring-2 focus:ring-indigo-400;
+  @apply h-8 w-full rounded-md bg-page px-2 text-center tabular-nums text-sm text-fg ring-1 ring-line transition-shadow focus:outline-none focus:ring-2 focus:ring-accent;
 }
 @utility select-compact {
-  @apply h-8 w-full rounded-md bg-slate-800 px-2 text-sm text-slate-100 ring-1 ring-slate-700 transition-shadow focus:outline-none focus:ring-2 focus:ring-indigo-400;
+  @apply h-8 w-full rounded-md bg-page px-2 text-sm text-fg ring-1 ring-line transition-shadow focus:outline-none focus:ring-2 focus:ring-accent;
 }
 
 /* Badges */
@@ -91,5 +123,5 @@ body {
 
 /* Links */
 @utility link-inline {
-  @apply text-indigo-300 underline-offset-2 hover:text-indigo-200 hover:underline;
+  @apply text-accent underline-offset-2 hover:underline;
 }

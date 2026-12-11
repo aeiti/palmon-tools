@@ -40,7 +40,7 @@ export default function ResourceSnapshot({ profile, actions, lastLoggedAt }) {
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           {MASTERY_CHESTS.map((c) => (
             <label key={c.key} className="flex flex-col gap-1">
-              <span className="truncate text-xs font-medium text-slate-400">
+              <span className="truncate text-xs font-medium text-muted">
                 {CHEST_LABEL[c.key]}
               </span>
               <StepperInput
@@ -96,13 +96,13 @@ function LogBar({ onLog, lastLoggedAt }) {
     <form onSubmit={submit} className="card flex flex-col gap-2">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="h-section">Log a reading</h2>
-        <span className="text-xs text-slate-500">
+        <span className="text-xs text-muted">
           {lastLoggedAt
             ? `Last logged ${formatWhen(lastLoggedAt)}`
             : 'Nothing logged yet'}
         </span>
       </div>
-      <p className="text-xs text-slate-500">
+      <p className="text-xs text-muted">
         Update the counts below, then log them. Saves on-hand stock and every
         chest to the Camp Mastery log.
       </p>

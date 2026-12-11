@@ -6,7 +6,7 @@ import { TOOLS } from './tools.js';
 
 function RouteSuspenseFallback() {
   return (
-    <div className="px-4 py-8 text-center text-sm text-slate-400">
+    <div className="px-4 py-8 text-center text-sm text-muted">
       Loading…
     </div>
   );

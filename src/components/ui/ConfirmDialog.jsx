@@ -11,16 +11,16 @@ export default function ConfirmDialog({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="dialog-backdrop"
       onClick={onCancel}
     >
       <div
-        className="w-full max-w-sm rounded-lg bg-slate-800 p-5 shadow-2xl ring-1 ring-slate-700"
+        className="dialog"
         onClick={(e) => e.stopPropagation()}
       >
-        <h2 className="text-lg font-semibold text-slate-100">{title}</h2>
+        <h2 className="text-lg font-semibold text-fg">{title}</h2>
         {message && (
-          <p className="mt-2 text-sm text-slate-300">{message}</p>
+          <p className="mt-2 text-sm text-fg/80">{message}</p>
         )}
         <div className="mt-5 flex justify-end gap-2">
           <button

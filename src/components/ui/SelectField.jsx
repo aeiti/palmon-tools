@@ -12,7 +12,7 @@ export default function SelectField({
 }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
+      <span className="text-[10px] font-medium uppercase tracking-wide text-muted">
         {label}
       </span>
       <select

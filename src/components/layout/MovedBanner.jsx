@@ -47,14 +47,14 @@ export default function MovedBanner() {
   };
 
   return (
-    <div className="border-b border-amber-500/40 bg-amber-500/10 text-amber-100">
-      <div className="mx-auto flex max-w-3xl items-start gap-3 px-4 py-2 text-sm">
+    <div className="border-b border-accent/40 bg-accent/10 text-fg">
+      <div className="mx-auto flex max-w-[calc(1100px+2rem)] items-start gap-3 px-4 py-2 text-sm">
         <p className="flex-1">
           Palmon Tools has moved to{' '}
           <a
             href={NEW_URL}
             onClick={go}
-            className="font-semibold underline underline-offset-2 hover:text-white"
+            className="font-semibold text-accent underline underline-offset-2"
           >
             palmon.aeiti.dev/tools
           </a>
@@ -66,7 +66,7 @@ export default function MovedBanner() {
           type="button"
           onClick={dismiss}
           aria-label="Dismiss"
-          className="shrink-0 rounded px-2 py-0.5 leading-none text-amber-200/80 transition-colors hover:bg-amber-500/20 hover:text-white"
+          className="shrink-0 rounded px-2 py-0.5 leading-none text-muted transition-colors hover:bg-accent/20 hover:text-fg focus-ring"
         >
           ×
         </button>
