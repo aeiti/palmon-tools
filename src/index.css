@@ -74,6 +74,14 @@ body {
   @apply flex flex-wrap items-center gap-2 rounded-card bg-surface p-3 ring-1 ring-line;
 }
 
+/* Dialogs: the backdrop and the panel shared by every modal */
+@utility dialog-backdrop {
+  @apply fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm;
+}
+@utility dialog {
+  @apply w-full max-w-sm rounded-card bg-surface p-5 shadow-2xl ring-1 ring-line;
+}
+
 /* Buttons, after lx.aeiti.dev's .btn, .btn.primary and .btn.danger */
 @utility btn-primary {
   @apply inline-flex items-center justify-center gap-1 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-accent-ink ring-1 ring-accent transition hover:brightness-110 focus-ring disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100;

@@ -33,7 +33,7 @@ function ProfileDetailsForm({ profile, onCancel, onSave }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full max-w-sm rounded-lg bg-slate-800 p-5 shadow-2xl ring-1 ring-slate-700"
+      className="dialog"
       onClick={(e) => e.stopPropagation()}
     >
       <h2 className="text-lg font-semibold text-slate-100">
@@ -75,7 +75,7 @@ export default function ProfileDetailsDialog({ open, profile, onCancel, onSave }
   if (!open || !profile) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="dialog-backdrop"
       onClick={onCancel}
     >
       <ProfileDetailsForm
