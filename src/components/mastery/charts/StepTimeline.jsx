@@ -11,7 +11,7 @@ const SHORT_DATE = new Intl.DateTimeFormat(undefined, {
   month: 'short',
   year: '2-digit',
 });
-const DOT = '#e2e8f0'; // slate-200: one series, no identity colour needed
+const DOT = '#e8e6e1'; // aeiti.dev --text: one series, no identity colour needed
 
 // The remaining steps on a calendar: one dot per step at the date it
 // becomes affordable. Mastery ranks (31 … 35) are labelled; every dot has
@@ -115,7 +115,7 @@ export default function StepTimeline({ rows, basisAt, rateKey }) {
                 y={AXIS_Y - 12}
                 textAnchor="middle"
                 fontSize="11"
-                fill="#e2e8f0"
+                fill="#e8e6e1"
               >
                 M{Number(d.row.step.key) - 30}
               </text>
@@ -127,7 +127,7 @@ export default function StepTimeline({ rows, basisAt, rateKey }) {
                 textAnchor="start"
                 fontSize="11"
                 fontWeight="600"
-                fill="#e2e8f0"
+                fill="#e8e6e1"
               >
                 Next: {d.row.step.label}
               </text>

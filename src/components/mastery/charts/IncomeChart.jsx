@@ -102,7 +102,7 @@ export default function IncomeChart({ intervals }) {
                   y={M.top}
                   width={groupW}
                   height={HEIGHT - M.top - M.bottom}
-                  fill={hover === i ? 'rgba(148,163,184,0.08)' : 'transparent'}
+                  fill={hover === i ? 'rgba(154,152,144,0.08)' : 'transparent'}
                 />
                 {MASTERY_RESOURCES.map((r, j) => (
                   <path

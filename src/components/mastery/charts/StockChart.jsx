@@ -171,7 +171,7 @@ export default function StockChart({ log, row, projection }) {
                 y={HEIGHT - M.bottom - 6}
                 textAnchor="end"
                 fontSize="11"
-                fill="#e2e8f0"
+                fill="#e8e6e1"
               >
                 Affordable {formatDay(projection.endAt)}
               </text>
