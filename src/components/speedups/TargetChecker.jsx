@@ -121,7 +121,7 @@ export default function TargetChecker({ inventory }) {
                 ? 'text-fg/80'
                 : enough
                   ? 'text-emerald-200'
-                  : 'text-red-200'
+                  : 'text-danger-text'
             }`}
           >
             {!hasTarget ? 'Enter a target' : formatDHM(Math.abs(diff))}

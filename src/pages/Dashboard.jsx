@@ -315,7 +315,7 @@ export default function Dashboard() {
           />
         </div>
         {importError && (
-          <p className="mt-3 text-sm text-red-400">{importError}</p>
+          <p className="mt-3 text-sm text-danger-text">{importError}</p>
         )}
       </SectionCard>
 

@@ -33,7 +33,7 @@ function ProfileDeleteForm({ profile, onCancel, onConfirm }) {
           value={typed}
           onChange={(e) => setTyped(e.target.value)}
           placeholder={expected}
-          className="input focus:ring-red-400"
+          className="input focus:ring-danger"
         />
       </label>
       <div className="mt-5 flex justify-end gap-2">

@@ -43,7 +43,7 @@ export default class ErrorBoundary extends Component {
           jump to another page, or try again.
         </p>
         {error.message && (
-          <pre className="max-w-md overflow-x-auto rounded bg-page px-3 py-2 text-left text-xs text-red-300 ring-1 ring-line">
+          <pre className="max-w-md overflow-x-auto rounded bg-page px-3 py-2 text-left text-xs text-danger-text ring-1 ring-line">
             {error.message}
           </pre>
         )}

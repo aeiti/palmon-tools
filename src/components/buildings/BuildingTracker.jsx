@@ -88,7 +88,7 @@ function BuildingCard({ card, profileBuildings, palmons, onChange, dupes }) {
                 r.isDupe ? 'Already assigned to another building' : undefined
               }
               className={`h-7 rounded-md bg-surface px-1.5 text-sm leading-none text-fg ring-1 transition-shadow focus:outline-none focus:ring-2 focus:ring-accent ${
-                r.isDupe ? 'ring-red-500/70' : 'ring-line'
+                r.isDupe ? 'ring-danger' : 'ring-line'
               }`}
             >
               <option value="">Unassigned</option>

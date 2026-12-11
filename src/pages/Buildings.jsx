@@ -32,7 +32,7 @@ export default function Buildings() {
             </span>
           </span>
           {dupeCount > 0 && (
-            <span className="text-red-300">
+            <span className="text-danger-text">
               {dupeCount} duplicate palmon{dupeCount === 1 ? '' : 's'}
             </span>
           )}
