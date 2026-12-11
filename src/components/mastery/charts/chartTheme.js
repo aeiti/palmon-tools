@@ -3,10 +3,10 @@ import { CHEST_RESOURCES } from '../../../lib/data/chests.js';
 
 // Shared pieces for the Camp Mastery charts.
 //
-// Series colours are validated as a set against the card surface (#17191e,
-// the aeiti.dev --surface): worst all-pairs CVD ΔE 8.4, normal-vision ΔE 19.8, all ≥ 3:1. They
-// identify gold / lumber / steel on marks and swatches only — text stays in
-// the slate text tokens.
+// Series colours are validated as a set: worst all-pairs CVD ΔE 8.4,
+// normal-vision ΔE 19.8, and all ≥ 3:1 against the card surface (#17191e,
+// the aeiti.dev --surface). They identify gold / lumber / steel on marks
+// and swatches only — text stays in the aeiti.dev text tokens.
 export const SERIES_COLOR = {
   gold: '#c98500',
   lumber: '#199e70',
