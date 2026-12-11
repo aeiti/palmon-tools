@@ -6,6 +6,14 @@ import { ROUTES } from '../../routes.js';
 import { SECTIONS, childrenOf, toolsInSection } from '../../tools.js';
 
 const TOOLS_MENU_LABEL = 'Tools';
+const HOME_URL = 'https://aeiti.dev';
+const PRIVACY_URL = 'https://aeiti.dev/privacy';
+const SUPPORT_URL = 'https://buymeacoffee.com/aeiti';
+const LOGO_SRC = `${import.meta.env.BASE_URL}logo-mark.svg`;
+
+// Header and footer content width, matching aeiti.dev's .wrap:
+// min(1100px, 100% - 2rem).
+const WRAP = 'mx-auto w-full max-w-[calc(1100px+2rem)] px-4';
 
 const toLink = (tool) => ({
   to: tool.path,
@@ -37,12 +45,11 @@ const footerLinks = [...topTools, ...toolsInSection(SECTIONS.PROFILE)]
   .map(toLink)
   .sort((a, b) => a.label.localeCompare(b.label));
 
+// aeiti.dev nav: muted links, the current page in full text colour.
 function linkClass({ isActive }) {
   return [
-    'rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
-    isActive
-      ? 'bg-indigo-600 text-white shadow-sm'
-      : 'text-slate-300 hover:bg-slate-800 hover:text-white',
+    'whitespace-nowrap rounded-md px-2 py-1.5 text-sm transition-colors focus-ring',
+    isActive ? 'text-fg' : 'text-muted hover:text-fg',
   ].join(' ');
 }
 
@@ -73,10 +80,8 @@ function ToolsMenu() {
   }, [open]);
 
   const buttonClass = [
-    'inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors',
-    isSectionActive
-      ? 'bg-indigo-600 text-white shadow-sm'
-      : 'text-slate-300 hover:bg-slate-800 hover:text-white',
+    'inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-1.5 text-sm transition-colors focus-ring',
+    isSectionActive ? 'text-fg' : 'text-muted hover:text-fg',
   ].join(' ');
 
   return (
@@ -115,7 +120,7 @@ function ToolsMenu() {
         <div className="absolute right-0 top-full z-10 pt-1">
           <div
             role="menu"
-            className="min-w-[12rem] overflow-hidden rounded-md border border-slate-700 bg-slate-800 shadow-xl ring-1 ring-black/20"
+            className="min-w-[12rem] overflow-hidden rounded-card bg-surface py-1 shadow-xl ring-1 ring-line"
           >
             {profileTools.map((t) => {
               const active = isPathActive(t.to);
@@ -128,8 +133,8 @@ function ToolsMenu() {
                     className={[
                       'block px-3 py-2 text-sm transition-colors',
                       active
-                        ? 'bg-indigo-600 text-white'
-                        : 'text-slate-200 hover:bg-slate-700 hover:text-white',
+                        ? 'bg-page text-accent'
+                        : 'text-fg hover:bg-page',
                     ].join(' ')}
                   >
                     {t.label}
@@ -145,8 +150,8 @@ function ToolsMenu() {
                         className={[
                           'block py-1.5 pl-6 pr-3 text-xs transition-colors',
                           childActive
-                            ? 'bg-indigo-600 text-white'
-                            : 'text-slate-300 hover:bg-slate-700 hover:text-white',
+                            ? 'bg-page text-accent'
+                            : 'text-muted hover:bg-page hover:text-fg',
                         ].join(' ')}
                       >
                         {c.label}
@@ -166,17 +171,27 @@ function ToolsMenu() {
 export default function Layout() {
   const { pathname } = useLocation();
   return (
-    <div className="min-h-screen text-slate-100">
+    <div className="min-h-screen text-fg">
       <MovedBanner />
-      <header className="sticky top-0 z-20 border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+      <header className="sticky top-0 z-20 border-b border-line bg-page">
+        <div
+          className={`${WRAP} flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3.5`}
+        >
           <NavLink
             to={ROUTES.home}
-            className="text-base font-semibold tracking-tight text-slate-100 transition-colors hover:text-indigo-300"
+            className="inline-flex items-center font-mono font-bold tracking-[0.02em] text-fg focus-ring"
           >
-            Palmon Tools
+            <img
+              className="mr-2 block h-auto w-7"
+              src={LOGO_SRC}
+              alt=""
+              width="28"
+              height="26"
+            />
+            palmon<span className="text-accent">.</span>aeiti
+            <span className="text-accent">.</span>dev
           </NavLink>
-          <nav className="flex items-center gap-1">
+          <nav aria-label="Main" className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {navItems.map((item) =>
               item.type === 'tools' ? (
                 <ToolsMenu key="tools" />
@@ -191,6 +206,14 @@ export default function Layout() {
                 </NavLink>
               ),
             )}
+            <a
+              href={SUPPORT_URL}
+              target="_blank"
+              rel="noopener"
+              className="ml-1 inline-block whitespace-nowrap rounded-full bg-accent px-3.5 py-1.5 text-sm font-semibold text-accent-ink focus-ring"
+            >
+              Buy me a coffee
+            </a>
           </nav>
         </div>
       </header>
@@ -201,8 +224,8 @@ export default function Layout() {
         </ErrorBoundary>
       </main>
 
-      <footer className="mt-6 border-t border-slate-800/80 bg-slate-900/40">
-        <div className="mx-auto max-w-3xl px-4 py-6">
+      <footer className="mt-6 border-t border-line text-sm text-muted">
+        <div className={`${WRAP} py-6`}>
           <nav
             aria-label="Footer"
             className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
@@ -210,7 +233,7 @@ export default function Layout() {
             {footerLinks.map((item, i) => (
               <div key={item.to} className="flex items-center gap-x-4">
                 {i > 0 && (
-                  <span aria-hidden className="text-slate-700">
+                  <span aria-hidden className="text-line">
                     ·
                   </span>
                 )}
@@ -220,9 +243,7 @@ export default function Layout() {
                   className={({ isActive }) =>
                     [
                       'text-xs transition-colors',
-                      isActive
-                        ? 'text-indigo-300'
-                        : 'text-slate-400 hover:text-slate-100',
+                      isActive ? 'text-accent' : 'text-muted hover:text-fg',
                     ].join(' ')
                   }
                 >
@@ -231,16 +252,38 @@ export default function Layout() {
               </div>
             ))}
           </nav>
-          <div className="mt-6 border-t border-slate-800 pt-4 text-center text-xs text-slate-500">
-            <p>&copy; 2026 aeiti</p>
-            <p className="mt-1">
-              Fan-made tools for Palmon: Survival. Not affiliated with the
-              game's publisher.
-            </p>
+          <div className="mt-6 flex flex-wrap justify-between gap-4 border-t border-line pt-6">
+            <span>
+              Made by{' '}
+              <a href={HOME_URL} className="text-muted underline underline-offset-2 hover:text-fg">
+                Aeiti
+              </a>
+              . Fan-made tools for Palmon: Survival, not affiliated with the
+              game&apos;s publisher.
+            </span>
+            <span>
+              Free to use. If it saved you time,{' '}
+              <a
+                href={SUPPORT_URL}
+                target="_blank"
+                rel="noopener"
+                className="text-muted underline underline-offset-2 hover:text-fg"
+              >
+                buy me a coffee
+              </a>
+              .{' · '}
+              <a
+                href={PRIVACY_URL}
+                className="text-muted underline underline-offset-2 hover:text-fg"
+              >
+                Privacy
+              </a>
+            </span>
+          </div>
+          <div className="mt-4 font-mono text-xs text-muted">
+            &copy; 2026 Aeiti
             {import.meta.env.VITE_APP_VERSION && (
-              <p className="mt-1 text-slate-600">
-                v{import.meta.env.VITE_APP_VERSION}
-              </p>
+              <> · v{import.meta.env.VITE_APP_VERSION}</>
             )}
           </div>
         </div>
