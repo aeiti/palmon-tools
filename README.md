@@ -68,7 +68,8 @@ src/
   lib/                 # logic (normalize, compute, format)
     data/              # static game data (chests, palmon species, buildings, ...)
     __tests__/         # colocated tests
-  index.css            # Tailwind import + reusable component classes
+  index.css            # Tailwind import, aeiti.dev theme mapping + reusable component classes
+  styles/aeiti-tokens.css # shared aeiti.dev design tokens (copied from aeiti/aeiti.dev)
 public/
   404.html             # spa-github-pages SPA fallback for deep-link refresh
 ```
