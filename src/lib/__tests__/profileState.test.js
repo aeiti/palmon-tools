@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   applyCampLevel,
   clampCampLevel,
+  makeId,
+  makeProfile,
+  normalize,
   parseNonNegativeInt,
   scrubBuildingPalmonRefs,
   syncProfileCampLevel,
@@ -153,5 +156,90 @@ describe('scrubBuildingPalmonRefs', () => {
     const buildings = { stable: [{ palmon: 'gone' }] };
     scrubBuildingPalmonRefs(buildings, new Set());
     expect(buildings.stable[0].palmon).toBe('gone');
+  });
+});
+
+describe('makeId', () => {
+  it('returns a non-empty string', () => {
+    expect(typeof makeId()).toBe('string');
+    expect(makeId().length).toBeGreaterThan(0);
+  });
+
+  it('returns a different id on each call', () => {
+    expect(makeId()).not.toBe(makeId());
+  });
+});
+
+describe('makeProfile', () => {
+  it('builds a profile with the given name and a generated id', () => {
+    const p = makeProfile('Alpha');
+    expect(p.name).toBe('Alpha');
+    expect(typeof p.id).toBe('string');
+    expect(p.id.length).toBeGreaterThan(0);
+  });
+
+  it('starts every detail field unset and the collections empty', () => {
+    const p = makeProfile('Alpha');
+    expect(p.ign).toBe('');
+    expect(p.level).toBeNull();
+    expect(p.palmons).toEqual([]);
+    expect(p.equipment).toEqual([]);
+    expect(p.notes).toEqual([]);
+  });
+
+  it('gives two profiles distinct ids', () => {
+    expect(makeProfile('a').id).not.toBe(makeProfile('b').id);
+  });
+});
+
+describe('normalize', () => {
+  it('returns a single "Main" profile with a matching activeProfileId for nullish input', () => {
+    for (const input of [null, undefined, {}, { profiles: [] }, { profiles: 'x' }]) {
+      const out = normalize(input);
+      expect(out.profiles).toHaveLength(1);
+      expect(out.profiles[0].name).toBe('Main');
+      expect(out.activeProfileId).toBe(out.profiles[0].id);
+    }
+  });
+
+  it('fills defaults for a sparse stored profile', () => {
+    const p = normalize({ profiles: [{}] }).profiles[0];
+    expect(p.name).toBe('Untitled');
+    expect(p.ign).toBe('');
+    expect(p.server).toBeNull();
+    expect(p.level).toBeNull();
+    expect(typeof p.id).toBe('string');
+    expect(Array.isArray(p.buildings.camp)).toBe(true);
+  });
+
+  it('keeps a stored id and generates one when absent', () => {
+    expect(normalize({ profiles: [{ id: 'keep' }] }).profiles[0].id).toBe('keep');
+    expect(normalize({ profiles: [{}] }).profiles[0].id).not.toBe('');
+  });
+
+  it('keeps a valid activeProfileId and falls back to the first profile otherwise', () => {
+    expect(
+      normalize({ activeProfileId: 'b', profiles: [{ id: 'a' }, { id: 'b' }] })
+        .activeProfileId,
+    ).toBe('b');
+    expect(
+      normalize({ activeProfileId: 'zzz', profiles: [{ id: 'a' }, { id: 'b' }] })
+        .activeProfileId,
+    ).toBe('a');
+  });
+
+  it('parses the editable number fields, dropping negatives', () => {
+    const p = normalize({
+      profiles: [{ level: '12', server: '#5', power: '1.5M', vip: '-3' }],
+    }).profiles[0];
+    expect(p.level).toBe(12);
+    expect(p.server).toBe(5);
+    expect(p.power).toBe(1500000);
+    expect(p.vip).toBeNull();
+  });
+
+  it('reconciles the camp building level with the profile level', () => {
+    const p = normalize({ profiles: [{ level: 12 }] }).profiles[0];
+    expect(p.buildings.camp[0].level).toBe(12);
   });
 });

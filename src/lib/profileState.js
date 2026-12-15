@@ -1,10 +1,36 @@
 // Pure profile-state helpers extracted from useProfiles so they can be unit
-// tested without a React renderer. These cover number parsing of the editable
-// profile detail fields, camp-level derivation, and orphaned building ref
-// cleanup. Stateful CRUD and persistence stay in the hook.
+// tested without a React renderer. These cover profile construction, the
+// load-time `normalize` pass over persisted state, number parsing of the
+// editable profile detail fields, camp-level derivation, and orphaned
+// building ref cleanup. Stateful CRUD and persistence stay in the hook.
 
 import { parseCompact } from './format.js';
 import { MAX_BUILDING_LEVEL } from './data/buildings.js';
+import { emptyBuildings, normalizeBuildings } from './buildings.js';
+import { emptyInventory } from './speedups.js';
+import {
+  emptySandstormSpeedups,
+  normalizeSandstormSpeedups,
+} from './sandstormSpeedups.js';
+import { emptyChests, normalizeChests } from './chests.js';
+import {
+  emptyLeveledOverrides,
+  emptyOnHand,
+  normalizeLeveledOverrides,
+  normalizeOnHand,
+} from './resourceTotals.js';
+import {
+  emptyCustomOther,
+  emptyOther,
+  normalizeCustomOther,
+  normalizeOther,
+} from './other.js';
+import { emptyMounts, normalizeMounts } from './mounts.js';
+import { normalizeEquipmentList, syncEquipmentAssignments } from './equipment.js';
+import { normalizeNotes } from './notes.js';
+import { normalizePalmonList } from './palmon.js';
+import { emptyPlanner, normalizePlanner } from './plannerState.js';
+import { emptyMastery, normalizeMastery } from './campMastery.js';
 
 // Parse an editable profile detail field (server, level, vip, power, kills)
 // into a non-negative integer, or null for "not set". Strips the leading "#"
@@ -66,4 +92,99 @@ export function scrubBuildingPalmonRefs(buildings, validIds) {
     );
   }
   return out;
+}
+
+export function makeId() {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function emptyDetails() {
+  return {
+    ign: '',
+    server: null,
+    guild: '',
+    level: null,
+    vip: null,
+    power: null,
+    kills: null,
+  };
+}
+
+export function makeProfile(name) {
+  return {
+    id: makeId(),
+    name,
+    ...emptyDetails(),
+    inventory: emptyInventory(),
+    sandstormSpeedups: emptySandstormSpeedups(),
+    chests: emptyChests(),
+    leveledChestOverrides: emptyLeveledOverrides(),
+    onHand: emptyOnHand(),
+    other: emptyOther(),
+    customOther: emptyCustomOther(),
+    buildings: emptyBuildings(),
+    mounts: emptyMounts(),
+    palmons: [],
+    equipment: [],
+    notes: [],
+    planner: emptyPlanner(),
+    mastery: emptyMastery(),
+  };
+}
+
+function defaultState() {
+  const p = makeProfile('Main');
+  return { activeProfileId: p.id, profiles: [p] };
+}
+
+// Load-time pass over persisted state: coerces each stored profile into the
+// current shape (normalizing every sub-collection, parsing the editable
+// number fields, scrubbing orphaned building refs and reconciling the camp
+// level) and guarantees a valid activeProfileId. Falls back to a fresh
+// default state when the input is missing or has no profiles.
+export function normalize(state) {
+  if (!state || !Array.isArray(state.profiles) || state.profiles.length === 0) {
+    return defaultState();
+  }
+  const profiles = state.profiles.map((p) => {
+    const palmons0 = normalizePalmonList(p.palmons);
+    const palmonIds = new Set(palmons0.map((pm) => pm.id));
+    const buildings = scrubBuildingPalmonRefs(
+      normalizeBuildings(p.buildings),
+      palmonIds,
+    );
+    const { equipment, palmons } = syncEquipmentAssignments(
+      normalizeEquipmentList(p.equipment),
+      palmons0,
+    );
+    return syncProfileCampLevel({
+      id: p.id || makeId(),
+      name: p.name || 'Untitled',
+      ign: typeof p.ign === 'string' ? p.ign : '',
+      server: parseNonNegativeInt(p.server),
+      guild: typeof p.guild === 'string' ? p.guild : '',
+      level: parseNonNegativeInt(p.level),
+      vip: parseNonNegativeInt(p.vip),
+      power: parseNonNegativeInt(p.power),
+      kills: parseNonNegativeInt(p.kills),
+      inventory: { ...emptyInventory(), ...(p.inventory || {}) },
+      sandstormSpeedups: normalizeSandstormSpeedups(p.sandstormSpeedups),
+      chests: normalizeChests(p.chests),
+      leveledChestOverrides: normalizeLeveledOverrides(p.leveledChestOverrides),
+      onHand: normalizeOnHand(p.onHand),
+      customOther: normalizeCustomOther(p.customOther),
+      other: normalizeOther(p.other, normalizeCustomOther(p.customOther)),
+      buildings,
+      mounts: normalizeMounts(p.mounts),
+      palmons,
+      equipment,
+      notes: normalizeNotes(p.notes),
+      planner: normalizePlanner(p.planner),
+      mastery: normalizeMastery(p.mastery),
+    });
+  });
+  const activeProfileId = profiles.find((p) => p.id === state.activeProfileId)
+    ? state.activeProfileId
+    : profiles[0].id;
+  return { activeProfileId, profiles };
 }

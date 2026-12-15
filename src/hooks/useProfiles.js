@@ -1,114 +1,55 @@
 import { useEffect, useState, useCallback } from 'react';
 import { emptyInventory } from '../lib/speedups.js';
-import { emptyChests, normalizeChests } from '../lib/chests.js';
+import { emptyChests } from '../lib/chests.js';
 import {
   emptyLeveledOverrides,
   emptyOnHand,
   LEVELED_OVERRIDE_FIELDS,
   LEVELED_OVERRIDE_TIERS,
-  normalizeLeveledOverrides,
-  normalizeOnHand,
   totalResourcesFromChests,
 } from '../lib/resourceTotals.js';
 import { CHEST_RESOURCES } from '../lib/data/chests.js';
-import {
-  customItemKey,
-  emptyCustomOther,
-  emptyOther,
-  normalizeCustomOther,
-  normalizeOther,
-} from '../lib/other.js';
+import { customItemKey, emptyOther } from '../lib/other.js';
 import { BUILDINGS, MAX_BUILDING_LEVEL } from '../lib/data/buildings.js';
-import { emptyBuildings, normalizeBuildings } from '../lib/buildings.js';
-import {
-  emptyMounts,
-  normalizeMountEntry,
-  normalizeMounts,
-} from '../lib/mounts.js';
+import { emptyBuildings } from '../lib/buildings.js';
+import { emptyMounts, normalizeMountEntry } from '../lib/mounts.js';
 import { MOUNTS_BY_KEY } from '../lib/data/mounts.js';
 import {
   applyEquipmentAssignment,
   emptyEquipmentItem,
   normalizeEquipmentItem,
-  normalizeEquipmentList,
   syncEquipmentAssignments,
 } from '../lib/equipment.js';
 import { EQUIPMENT_CATALOG_BY_KEY } from '../lib/data/equipment.js';
-import { emptyNote, normalizeNote, normalizeNotes } from '../lib/notes.js';
-import {
-  emptySandstormSpeedups,
-  normalizeSandstormSpeedups,
-} from '../lib/sandstormSpeedups.js';
+import { emptyNote, normalizeNote } from '../lib/notes.js';
+import { emptySandstormSpeedups } from '../lib/sandstormSpeedups.js';
 import { PALMON_SPECIES_BY_KEY } from '../lib/data/palmon.js';
-import {
-  emptyPalmon,
-  normalizePalmon,
-  normalizePalmonList,
-  squadIsFull,
-} from '../lib/palmon.js';
+import { emptyPalmon, normalizePalmon, squadIsFull } from '../lib/palmon.js';
 import { loadState, saveState } from '../lib/storage.js';
 import {
   applyCampLevel,
+  makeId,
+  makeProfile,
+  normalize,
   parseNonNegativeInt,
   scrubBuildingPalmonRefs,
-  syncProfileCampLevel,
 } from '../lib/profileState.js';
 import {
   emptyPlanner,
   HOSPITAL_CAP,
   isCooldownKey,
   isQueueSlotKey,
-  normalizePlanner,
   normalizeQueueItem,
   nudgeFireTimestamp,
 } from '../lib/plannerState.js';
 import {
   emptyMastery,
-  normalizeMastery,
   normalizeMasteryEntry,
   setCurrentStep,
   snapshotReading,
   sortLog,
 } from '../lib/campMastery.js';
 import { MASTERY_STEP_KEYS } from '../lib/data/campMastery.js';
-
-function makeId() {
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-}
-
-function emptyDetails() {
-  return {
-    ign: '',
-    server: null,
-    guild: '',
-    level: null,
-    vip: null,
-    power: null,
-    kills: null,
-  };
-}
-
-function makeProfile(name) {
-  return {
-    id: makeId(),
-    name,
-    ...emptyDetails(),
-    inventory: emptyInventory(),
-    sandstormSpeedups: emptySandstormSpeedups(),
-    chests: emptyChests(),
-    leveledChestOverrides: emptyLeveledOverrides(),
-    onHand: emptyOnHand(),
-    other: emptyOther(),
-    customOther: emptyCustomOther(),
-    buildings: emptyBuildings(),
-    mounts: emptyMounts(),
-    palmons: [],
-    equipment: [],
-    notes: [],
-    planner: emptyPlanner(),
-    mastery: emptyMastery(),
-  };
-}
 
 // Rebuild the bidirectional palmon-side / equipment-side link from the
 // equipment list. Call this from any mutation that touches either side.
@@ -118,11 +59,6 @@ function applyEquipmentSync(profile) {
     profile.palmons,
   );
   return { ...profile, equipment, palmons };
-}
-
-function defaultState() {
-  const p = makeProfile('Main');
-  return { activeProfileId: p.id, profiles: [p] };
 }
 
 // `{ mastery }` plus, when `syncId` is the newest reading, on-hand stock and
@@ -172,53 +108,6 @@ function mutatePlanner(s, mutate) {
         : { ...p, planner: mutate(p.planner || emptyPlanner()) },
     ),
   };
-}
-
-function normalize(state) {
-  if (!state || !Array.isArray(state.profiles) || state.profiles.length === 0) {
-    return defaultState();
-  }
-  const profiles = state.profiles.map((p) => {
-    const palmons0 = normalizePalmonList(p.palmons);
-    const palmonIds = new Set(palmons0.map((pm) => pm.id));
-    const buildings = scrubBuildingPalmonRefs(
-      normalizeBuildings(p.buildings),
-      palmonIds,
-    );
-    const { equipment, palmons } = syncEquipmentAssignments(
-      normalizeEquipmentList(p.equipment),
-      palmons0,
-    );
-    return syncProfileCampLevel({
-      id: p.id || makeId(),
-      name: p.name || 'Untitled',
-      ign: typeof p.ign === 'string' ? p.ign : '',
-      server: parseNonNegativeInt(p.server),
-      guild: typeof p.guild === 'string' ? p.guild : '',
-      level: parseNonNegativeInt(p.level),
-      vip: parseNonNegativeInt(p.vip),
-      power: parseNonNegativeInt(p.power),
-      kills: parseNonNegativeInt(p.kills),
-      inventory: { ...emptyInventory(), ...(p.inventory || {}) },
-      sandstormSpeedups: normalizeSandstormSpeedups(p.sandstormSpeedups),
-      chests: normalizeChests(p.chests),
-      leveledChestOverrides: normalizeLeveledOverrides(p.leveledChestOverrides),
-      onHand: normalizeOnHand(p.onHand),
-      customOther: normalizeCustomOther(p.customOther),
-      other: normalizeOther(p.other, normalizeCustomOther(p.customOther)),
-      buildings,
-      mounts: normalizeMounts(p.mounts),
-      palmons,
-      equipment,
-      notes: normalizeNotes(p.notes),
-      planner: normalizePlanner(p.planner),
-      mastery: normalizeMastery(p.mastery),
-    });
-  });
-  const activeProfileId = profiles.find((p) => p.id === state.activeProfileId)
-    ? state.activeProfileId
-    : profiles[0].id;
-  return { activeProfileId, profiles };
 }
 
 export function useProfiles() {
