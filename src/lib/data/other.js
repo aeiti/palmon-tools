@@ -26,9 +26,10 @@ export const OTHER_GROUPS = [
 // data (the load-time normalize filters keys not present in this array
 // to zero). Labels and group assignments can change freely.
 export const OTHER_ITEMS = [
-  // Action Points
-  { key: 'ap-10', label: '10 AP', group: 'ap' },
-  { key: 'ap-50', label: '50 AP', group: 'ap' },
+  // Action Points. `ap` is the face value of one item, used to compute the
+  // combined Action Points total (see apTotal in src/lib/other.js).
+  { key: 'ap-10', label: '10 AP', group: 'ap', ap: 10 },
+  { key: 'ap-50', label: '50 AP', group: 'ap', ap: 50 },
 
   // Boss Items
   { key: 'bloomstone', label: 'Bloomstone', group: 'boss-items' },

@@ -135,6 +135,25 @@ export function pairTotal(other, baseKey) {
   return base + refund;
 }
 
+// Combined Action Points total: each AP item declares its face value in
+// `ap` (10 AP, 50 AP, …), so the total is the sum of value × count. Items
+// without an `ap` value don't contribute, so this stays correct if new
+// denominations are added to the catalog.
+export function apTotal(other) {
+  if (!other) return 0;
+  return OTHER_ITEMS.reduce(
+    (sum, item) =>
+      typeof item.ap === 'number'
+        ? sum + item.ap * (Number(other[item.key]) || 0)
+        : sum,
+    0,
+  );
+}
+
+export function hasAnyAp(other) {
+  return apTotal(other) > 0;
+}
+
 export function hasAnyOther(other, customItems = []) {
   if (!other) return false;
   if (OTHER_ITEMS.some((item) => (Number(other[item.key]) || 0) > 0)) {
