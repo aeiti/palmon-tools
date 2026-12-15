@@ -13,7 +13,7 @@ import SectionCard from '../components/ui/SectionCard.jsx';
 import ToolPageHeader from '../components/ui/ToolPageHeader.jsx';
 import { ROUTES } from '../routes.js';
 import { SECTIONS, toolsInSection } from '../tools.js';
-import { buildExport, parseImport } from '../lib/storage.js';
+import { buildExport } from '../lib/storage.js';
 import {
   formatProfileValue,
   formatServer,
@@ -129,6 +129,8 @@ export default function Dashboard() {
     if (!file) return;
     try {
       const text = await file.text();
+      // Lazy-loaded so zod (its only consumer) stays out of the initial bundle.
+      const { parseImport } = await import('../lib/importBackup.js');
       const state = parseImport(text);
       setPendingImport(state);
     } catch (err) {

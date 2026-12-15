@@ -13,8 +13,6 @@
 // fragment is never sent to a server. The new site imports it on load and
 // strips the hash. The manual Backup export/import is the backstop.
 
-import { parseImport } from './storage.js';
-
 export const LEGACY_ORIGIN = 'https://aeiti.github.io';
 export const NEW_URL = 'https://palmon.aeiti.dev/tools/';
 
@@ -22,19 +20,36 @@ export const STORAGE_KEY = 'palmon-tools:v1';
 export const MIGRATED_FLAG = 'palmon-tools:migrated';
 export const MIGRATE_PARAM = 'migrate';
 
+// Minimum shape check for a Palmon Tools state object: a non-empty profiles
+// array is enough to recognize it. normalize() re-coerces every field on
+// load, so this only has to recognize the handover, not validate it.
+function looksLikeState(obj) {
+  return (
+    obj != null &&
+    typeof obj === 'object' &&
+    Array.isArray(obj.profiles) &&
+    obj.profiles.length >= 1
+  );
+}
+
 // Pure, DOM-free: given the raw localStorage string handed over from the old
 // origin, return a JSON state string safe to store under STORAGE_KEY, or null
-// when there's nothing usable (empty, invalid JSON, or wrong shape). Reuses
-// parseImport so a raw state object and a backup envelope are both accepted and
-// validated exactly as a manual import would be.
+// when there's nothing usable (empty, invalid JSON, or wrong shape). Accepts
+// both a raw state object (the legacy localStorage shape) and a backup
+// envelope (unwrapping its `state`). Deliberately zod-free: the handover is
+// the user's own data, which normalize() validates on load, so keeping the
+// strict zod envelope check (parseImport) out of this path lets zod stay out
+// of the initial bundle — it only loads for a manual backup import.
 export function migrationStateFromLegacyRaw(raw) {
   if (typeof raw !== 'string' || raw.trim() === '') return null;
+  let data;
   try {
-    const state = parseImport(raw);
-    return JSON.stringify(state);
+    data = JSON.parse(raw);
   } catch {
     return null;
   }
+  const state = looksLikeState(data?.state) ? data.state : data;
+  return looksLikeState(state) ? JSON.stringify(state) : null;
 }
 
 // Pure: pull the decoded `migrate` payload out of a location.hash string
