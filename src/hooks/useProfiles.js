@@ -47,7 +47,12 @@ import {
   squadIsFull,
 } from '../lib/palmon.js';
 import { loadState, saveState } from '../lib/storage.js';
-import { parseCompact } from '../lib/format.js';
+import {
+  applyCampLevel,
+  parseNonNegativeInt,
+  scrubBuildingPalmonRefs,
+  syncProfileCampLevel,
+} from '../lib/profileState.js';
 import {
   emptyPlanner,
   HOSPITAL_CAP,
@@ -83,19 +88,6 @@ function emptyDetails() {
   };
 }
 
-function parseNonNegativeInt(value) {
-  if (value === null || value === undefined) return null;
-  // Strip the leading "#" some users type for server numbers, then delegate
-  // to parseCompact so K / M / B suffixes ("1.5M", "400k") work the same way
-  // they do in the inventory inputs. Empty string means "not set" — distinct
-  // from 0 — so we short-circuit before parseCompact, which treats "" as 0.
-  const cleaned = String(value).replace(/#/g, '').trim();
-  if (cleaned === '') return null;
-  const parsed = parseCompact(cleaned);
-  if (parsed === null || parsed < 0) return null;
-  return Math.floor(parsed);
-}
-
 function makeProfile(name) {
   return {
     id: makeId(),
@@ -126,18 +118,6 @@ function applyEquipmentSync(profile) {
     profile.palmons,
   );
   return { ...profile, equipment, palmons };
-}
-
-function scrubBuildingPalmonRefs(buildings, validIds) {
-  const out = {};
-  for (const key of Object.keys(buildings)) {
-    out[key] = buildings[key].map((inst) =>
-      inst.palmon && !validIds.has(inst.palmon)
-        ? { ...inst, palmon: '' }
-        : inst,
-    );
-  }
-  return out;
 }
 
 function defaultState() {
@@ -192,31 +172,6 @@ function mutatePlanner(s, mutate) {
         : { ...p, planner: mutate(p.planner || emptyPlanner()) },
     ),
   };
-}
-
-function clampCampLevel(n) {
-  if (!Number.isFinite(n) || n <= 0) return 0;
-  return Math.min(MAX_BUILDING_LEVEL, Math.floor(n));
-}
-
-function applyCampLevel(profile, level) {
-  const lvl = clampCampLevel(level);
-  return {
-    ...profile,
-    level: lvl === 0 ? null : lvl,
-    buildings: {
-      ...profile.buildings,
-      camp: profile.buildings.camp.map((inst, i) =>
-        i === 0 ? { ...inst, level: lvl } : inst,
-      ),
-    },
-  };
-}
-
-function syncProfileCampLevel(profile) {
-  const profLvl = profile.level ?? 0;
-  const campLvl = profile.buildings?.camp?.[0]?.level ?? 0;
-  return applyCampLevel(profile, Math.max(profLvl, campLvl));
 }
 
 function normalize(state) {
