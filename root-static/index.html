@@ -2,15 +2,313 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="robots" content="noindex" />
-    <meta http-equiv="refresh" content="0; url=/tools/" />
-    <link rel="canonical" href="https://palmon.aeiti.dev/tools/" />
-    <title>Palmon Tools</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Palmon · aeiti.dev</title>
+    <meta
+      name="description"
+      content="Free, unofficial tools and a Discord bot for Palmon: Survival players — browser-based calculators and trackers, and PalBot for your community."
+    />
+    <link rel="canonical" href="https://palmon.aeiti.dev/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0e0f12" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Palmon · aeiti.dev" />
+    <meta property="og:title" content="Palmon · aeiti.dev" />
+    <meta
+      property="og:description"
+      content="Free, unofficial tools and a Discord bot for Palmon: Survival players."
+    />
+    <meta property="og:url" content="https://palmon.aeiti.dev/" />
+    <meta property="og:image" content="https://palmon.aeiti.dev/tools/og.png" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-P4PESQRMKS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-P4PESQRMKS');
+    </script>
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0e0f12;
+        --surface: #17191e;
+        --border: #2a2d35;
+        --text: #e8e6e1;
+        --muted: #9a9890;
+        --accent: #f2b84b;
+        --accent-ink: #1a1405;
+        --radius: 10px;
+        --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .wrap {
+        width: min(1100px, 100% - 2rem);
+        margin-inline: auto;
+      }
+
+      .site-header {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .site-header .wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 0.9rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: var(--text);
+        text-decoration: none;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-logo {
+        display: block;
+        width: 28px;
+        height: auto;
+        margin-right: 0.55rem;
+      }
+
+      .brand span {
+        color: var(--accent);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .nav a {
+        color: var(--muted);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .nav a:hover {
+        color: var(--text);
+      }
+
+      .btn-support {
+        display: inline-block;
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--accent-ink) !important;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      main {
+        padding-block: 3rem;
+      }
+
+      .hero {
+        max-width: 46rem;
+        margin-bottom: 3rem;
+      }
+
+      .eyebrow,
+      .kind {
+        margin: 0 0 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--accent);
+      }
+
+      h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.1;
+      }
+
+      .lede {
+        margin: 0;
+        font-size: 1.15rem;
+        color: var(--muted);
+      }
+
+      .section-title {
+        font-size: 1rem;
+        font-family: var(--font-mono);
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      .grid {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        padding: 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+
+      .card h3 {
+        margin: 0 0 0.5rem;
+        font-size: 1.2rem;
+      }
+
+      .card h3 a {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .card h3 a:hover {
+        color: var(--accent);
+      }
+
+      .card p:last-child {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .support {
+        margin-top: 3rem;
+        max-width: 46rem;
+      }
+
+      .support p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .site-footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-block: 1.5rem;
+      }
+
+      .site-footer a {
+        color: var(--muted);
+      }
+
+      @media (max-width: 420px) {
+        .nav-link {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <p>Redirecting to <a href="/tools/">palmon.aeiti.dev/tools</a>…</p>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">
+          <img class="brand-logo" src="/logo-mark.svg" alt="" width="28" height="26" />
+          palmon<span>.</span>aeiti.dev</a
+        >
+        <nav class="nav" aria-label="Main">
+          <a class="nav-link" href="https://aeiti.dev">aeiti.dev</a>
+          <a class="btn-support" href="https://buymeacoffee.com/aeiti" target="_blank" rel="noopener">
+            Buy me a coffee
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">palmon.aeiti.dev</p>
+        <h1>Tools and bots for Palmon: Survival.</h1>
+        <p class="lede">
+          Free, unofficial projects for Palmon: Survival players — browser-based calculators and
+          trackers, and a Discord bot for your community. More to come. Everything here is free to
+          use.
+        </p>
+      </section>
+
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading" class="section-title">Projects</h2>
+        <ul class="grid">
+          <!-- Add new projects as <li class="card"> entries below. -->
+          <li class="card">
+            <p class="kind">Browser tools</p>
+            <h3><a href="/tools/">Palmon Tools</a></h3>
+            <p>
+              Calculators and trackers for your roster, squads, buildings, inventory, speedups and
+              more. Your data stays in your browser — nothing is sent to a server.
+            </p>
+          </li>
+          <li class="card">
+            <p class="kind">Discord bot</p>
+            <h3><a href="https://palbot.aeiti.dev">PalBot</a></h3>
+            <p>An unofficial Discord bot for Palmon: Survival communities.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="support" aria-labelledby="support-heading">
+        <h2 id="support-heading" class="section-title">Support</h2>
+        <p>
+          If something here saved you time, you can
+          <a href="https://buymeacoffee.com/aeiti" target="_blank" rel="noopener">buy me a coffee</a>.
+          It keeps the tools free and the bots running.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>© <span id="year"></span> Aeiti</span>
+        <span>
+          <a href="https://aeiti.dev">aeiti.dev</a> ·
+          <a href="https://buymeacoffee.com/aeiti" target="_blank" rel="noopener">Buy me a coffee</a>
+        </span>
+      </div>
+    </footer>
     <script>
-      window.location.replace('/tools/');
+      document.getElementById('year').textContent = new Date().getFullYear();
     </script>
   </body>
 </html>
