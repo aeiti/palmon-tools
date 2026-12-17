@@ -7,6 +7,7 @@ import ChestSummary from '../components/inventory/ChestSummary.jsx';
 import ResourceTotals from '../components/inventory/ResourceTotals.jsx';
 import SpeedupSummary from '../components/speedups/SpeedupSummary.jsx';
 import OtherSummary from '../components/inventory/OtherSummary.jsx';
+import ActionPointsSummary from '../components/inventory/ActionPointsSummary.jsx';
 import ConfirmDialog from '../components/ui/ConfirmDialog.jsx';
 import ProfilePicker from '../components/ui/ProfilePicker.jsx';
 import SectionCard from '../components/ui/SectionCard.jsx';
@@ -22,7 +23,7 @@ import {
 } from '../lib/profile.js';
 import { hasAnyChests } from '../lib/chests.js';
 import { hasAnySpeedups } from '../lib/speedups.js';
-import { hasAnyOther } from '../lib/other.js';
+import { hasAnyAp, hasAnyOther } from '../lib/other.js';
 import { hasAnyOnHand } from '../lib/resourceTotals.js';
 
 const tools = toolsInSection(SECTIONS.PROFILE);
@@ -82,6 +83,7 @@ export default function Dashboard() {
 
   const canDelete = profiles.length > 1;
   const hasDetails = hasProfileDetails(activeProfile);
+  const showAp = hasAnyAp(activeProfile.other);
   const showOther = hasAnyOther(activeProfile.other, activeProfile.customOther);
   const showChests = hasAnyChests(activeProfile.chests);
   const showSpeedups = hasAnySpeedups(activeProfile.inventory);
@@ -214,6 +216,15 @@ export default function Dashboard() {
           </p>
         )}
       </SectionCard>
+
+      {showAp && (
+        <SectionCard
+          title="Action Points"
+          actions={<EditLink to={ROUTES.inventoryOther} />}
+        >
+          <ActionPointsSummary other={activeProfile.other} />
+        </SectionCard>
+      )}
 
       {showOther && (
         <SectionCard

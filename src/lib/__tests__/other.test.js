@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  apTotal,
   baseKeyForRefund,
   customIdFromKey,
   customItemKey,
   emptyOther,
   groupTotal,
+  hasAnyAp,
   hasAnyOther,
   isCustomItemKey,
   itemsByGroup,
@@ -206,5 +208,50 @@ describe('hasAnyOther', () => {
     const other = emptyOther(customs);
     other['custom:a'] = 1;
     expect(hasAnyOther(other, customs)).toBe(true);
+  });
+});
+
+describe('apTotal', () => {
+  it('returns 0 for nullish or empty input', () => {
+    expect(apTotal(null)).toBe(0);
+    expect(apTotal(undefined)).toBe(0);
+    expect(apTotal(emptyOther())).toBe(0);
+  });
+
+  it('sums each AP item as face value times count', () => {
+    const other = emptyOther();
+    other['ap-10'] = 3;
+    other['ap-50'] = 2;
+    expect(apTotal(other)).toBe(3 * 10 + 2 * 50); // 130
+  });
+
+  it('ignores non-AP items', () => {
+    const other = emptyOther();
+    other['ap-10'] = 1;
+    other['bloomstone'] = 99;
+    expect(apTotal(other)).toBe(10);
+  });
+
+  it('matches the ap face values declared in the catalog', () => {
+    // Guards against the data and the helper drifting apart.
+    const other = emptyOther();
+    const apItems = OTHER_ITEMS.filter((i) => typeof i.ap === 'number');
+    expect(apItems.length).toBeGreaterThan(0);
+    let expected = 0;
+    apItems.forEach((item, i) => {
+      const count = i + 1;
+      other[item.key] = count;
+      expected += item.ap * count;
+    });
+    expect(apTotal(other)).toBe(expected);
+  });
+});
+
+describe('hasAnyAp', () => {
+  it('is false when no AP is tracked and true once some is', () => {
+    const other = emptyOther();
+    expect(hasAnyAp(other)).toBe(false);
+    other['ap-50'] = 1;
+    expect(hasAnyAp(other)).toBe(true);
   });
 });
