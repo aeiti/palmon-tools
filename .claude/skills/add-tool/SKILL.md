@@ -54,13 +54,20 @@ template to use and where the entry lands.
 | Section | Use for | Shows up in |
 | --- | --- | --- |
 | `TOP` | Top-level destinations (Dashboard, About) | Top nav as a direct link |
-| `PROFILE` | Profile-scoped tools (most things) | Tools dropdown, footer, dashboard grid |
+| `PROFILE` | Profile-scoped trackers (most things) | Tools dropdown, footer, dashboard "Tools" grid |
+| `REFERENCE` | Read-only game-data catalogs (Skills, Traits) | Standalone top-level nav links + dashboard "Reference" grid (NOT the Tools dropdown) |
 | `INVENTORY` | Children of the Inventory hub | Sub-items under Inventory in the dropdown/footer |
 | `HIDDEN` | Routable but absent from nav | Deep links only (e.g. `/palmon/species/:speciesKey`) |
 
-Most new things are `PROFILE`. Sub-pages of an existing hub go under that
-hub's section. Deep-link-only routes (detail pages, share targets) go
-under `HIDDEN`. Net-new hub with children? Add a new section value.
+Most per-profile trackers are `PROFILE`. A catalog/browser page that reads
+static game data (not the user's profile) belongs in `REFERENCE` — it gets
+a standalone top-level nav link (alphabetical with the `TOP` links) and its
+own "Reference" grid on the Dashboard, kept out of the Tools dropdown so
+reference material isn't mixed in with the trackers. `REFERENCE` tools keep
+a `description` (shown on their Dashboard card). Sub-pages of an existing
+hub go under that hub's section. Deep-link-only routes (detail pages, share
+targets) go under `HIDDEN`. Net-new hub with children? Add a new section
+value.
 
 ### 2. What's the URL path?
 
