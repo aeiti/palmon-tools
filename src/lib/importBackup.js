@@ -1,0 +1,87 @@
+// Backup-file import validation, split out of storage.js so zod only loads
+// when the user actually imports a backup (a rare, user-initiated action)
+// rather than on every app start. Consumers dynamic-import this module:
+//
+//   const { parseImport } = await import('../lib/importBackup.js');
+//
+// loadState / saveState / buildExport stay in storage.js and carry no zod
+// dependency, keeping zod out of the initial bundle.
+
+import { z } from 'zod';
+import { EXPORT_FORMAT } from './storage.js';
+
+// Validation only enforces the *minimum envelope* needed to recognize a
+// Palmon Tools backup. Field-level validation (chest counts, palmon shapes,
+// etc.) is the normalize functions' job — they're permissive on purpose so
+// older / hand-edited backups stay loadable.
+const ProfileSchema = z
+  .object({
+    id: z.string().min(1, 'profile id is required'),
+    name: z.string().min(1, 'profile name is required'),
+  })
+  .loose();
+
+const StateSchema = z
+  .object({
+    activeProfileId: z.string(),
+    profiles: z.array(ProfileSchema).min(1, 'at least one profile required'),
+  })
+  .loose();
+
+const EnvelopeSchema = z
+  .object({
+    format: z.literal(EXPORT_FORMAT),
+    version: z.number(),
+    state: StateSchema,
+    exportedAt: z.string().optional(),
+  })
+  .loose();
+
+function formatZodIssues(issues) {
+  // Pick at most 2 issues to surface — full lists get noisy on big shapes.
+  return issues
+    .slice(0, 2)
+    .map((i) => {
+      const path = i.path.length ? ` at ${i.path.join('.')}` : '';
+      return `${i.message}${path}`;
+    })
+    .join('; ');
+}
+
+export function parseImport(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error("That file isn't valid JSON.");
+  }
+
+  // Try the standard envelope first.
+  const envelope = EnvelopeSchema.safeParse(data);
+  if (envelope.success) return envelope.data.state;
+
+  // Fall back to a raw state object (hand-edited file).
+  const rawState = StateSchema.safeParse(data);
+  if (rawState.success) return rawState.data;
+
+  // Neither shape matched. If the data looks like it was *meant* to be an
+  // envelope (has format / state / version / profiles at any level), surface
+  // the envelope error; otherwise give the generic message.
+  const looksLikeEnvelope =
+    data &&
+    typeof data === 'object' &&
+    ('format' in data || 'state' in data || 'version' in data);
+  if (looksLikeEnvelope) {
+    throw new Error(
+      `Backup file is malformed: ${formatZodIssues(envelope.error.issues)}`,
+    );
+  }
+  const looksLikeRawState =
+    data && typeof data === 'object' && 'profiles' in data;
+  if (looksLikeRawState) {
+    throw new Error(
+      `Backup file is malformed: ${formatZodIssues(rawState.error.issues)}`,
+    );
+  }
+  throw new Error("That doesn't look like a Palmon Tools backup file.");
+}

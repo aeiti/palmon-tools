@@ -20,6 +20,24 @@ export default defineConfig({
   build: {
     outDir,
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        // Split the stable React runtime into its own long-lived chunk so an
+        // app-code change doesn't bust its cache on repeat visits. zod is left
+        // out on purpose — it is reached only via a dynamic import (backup
+        // import), so Rollup already gives it its own on-demand chunk; naming
+        // it here would pull it back into the eager graph.
+        manualChunks(id) {
+          if (
+            /node_modules\/(react|react-dom|scheduler|react-router|react-router-dom|@remix-run)\//.test(
+              id,
+            )
+          ) {
+            return 'vendor';
+          }
+        },
+      },
+    },
   },
   plugins: [react(), tailwindcss()],
 })
