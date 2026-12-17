@@ -12,6 +12,7 @@ import { ROUTES } from './routes.js';
 export const SECTIONS = {
   TOP: 'top', // top-level nav links (Dashboard, About)
   PROFILE: 'profile', // the Tools dropdown, footer column, dashboard tool grid
+  REFERENCE: 'reference', // game-data catalogs — top-level nav links + landing Reference section
   INVENTORY: 'inventory', // sub-pages of the Inventory hub
   HIDDEN: 'hidden', // routable but absent from nav (deep links only)
 };
@@ -106,7 +107,7 @@ export const TOOLS = [
     label: 'Skills',
     description:
       'Browse every Palmon’s skills and ascension effects, searchable by name or effect and filterable by element and rarity.',
-    section: SECTIONS.PROFILE,
+    section: SECTIONS.REFERENCE,
     page: lazy(() => import('./pages/Skills.jsx')),
   },
   {
@@ -123,7 +124,7 @@ export const TOOLS = [
     label: 'Traits',
     description:
       'Browse every breeding trait: Combat and Work, grouped by grade with effects.',
-    section: SECTIONS.PROFILE,
+    section: SECTIONS.REFERENCE,
     page: lazy(() => import('./pages/Traits.jsx')),
   },
 
