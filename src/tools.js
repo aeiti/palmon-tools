@@ -101,6 +101,15 @@ export const TOOLS = [
     page: lazy(() => import('./pages/Roster.jsx')),
   },
   {
+    key: 'skills',
+    path: ROUTES.skills,
+    label: 'Skills',
+    description:
+      'Browse every Palmon’s skills and ascension effects, searchable by name or effect and filterable by element and rarity.',
+    section: SECTIONS.PROFILE,
+    page: lazy(() => import('./pages/Skills.jsx')),
+  },
+  {
     key: 'squads',
     path: ROUTES.squads,
     label: 'Squads',
