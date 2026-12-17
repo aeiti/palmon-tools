@@ -17,6 +17,7 @@ export const ROUTES = {
   palmonSpecies: '/palmon/species/:speciesKey',
   planner: '/planner',
   roster: '/roster',
+  skills: '/skills',
   squads: '/squads',
   traits: '/traits',
 };
