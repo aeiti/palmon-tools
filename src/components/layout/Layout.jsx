@@ -28,20 +28,28 @@ const toLink = (tool) => ({
 
 const profileTools = toolsInSection(SECTIONS.PROFILE).map(toLink);
 
-// Top nav order: the index tool (Dashboard) first, then the Tools dropdown,
-// then any remaining TOP tools alphabetically.
+// Top nav order: the index tool (Dashboard) first, then the Tools dropdown
+// of per-profile trackers, then the standalone top-level links — the TOP
+// tools (About) and the REFERENCE catalogs (Skills, Traits) — alphabetical.
 const topTools = toolsInSection(SECTIONS.TOP);
+const referenceTools = toolsInSection(SECTIONS.REFERENCE);
 const indexTool = topTools.find((t) => t.index);
-const trailingTopTools = topTools.filter((t) => !t.index);
+const trailingTopLinks = [...topTools.filter((t) => !t.index), ...referenceTools]
+  .map(toLink)
+  .sort((a, b) => a.label.localeCompare(b.label));
 
 const navItems = [
   ...(indexTool ? [{ type: 'link', ...toLink(indexTool) }] : []),
   { type: 'tools' },
-  ...trailingTopTools.map((t) => ({ type: 'link', ...toLink(t) })),
+  ...trailingTopLinks.map((t) => ({ type: 'link', ...t })),
 ];
 
 // Footer is a single flat row of every routable destination, alphabetical.
-const footerLinks = [...topTools, ...toolsInSection(SECTIONS.PROFILE)]
+const footerLinks = [
+  ...topTools,
+  ...toolsInSection(SECTIONS.PROFILE),
+  ...referenceTools,
+]
   .map(toLink)
   .sort((a, b) => a.label.localeCompare(b.label));
 

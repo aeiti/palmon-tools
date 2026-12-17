@@ -27,6 +27,30 @@ import { hasAnyAp, hasAnyOther } from '../lib/other.js';
 import { hasAnyOnHand } from '../lib/resourceTotals.js';
 
 const tools = toolsInSection(SECTIONS.PROFILE);
+const referenceTools = toolsInSection(SECTIONS.REFERENCE);
+
+function ToolCard({ tool }) {
+  if (tool.available === false) {
+    return (
+      <div className="block cursor-not-allowed rounded-lg bg-surface/50 p-4 opacity-60 ring-1 ring-line">
+        <div className="text-base font-semibold text-fg/80">
+          {tool.label}{' '}
+          <span className="text-xs font-normal text-muted">(coming soon)</span>
+        </div>
+        <p className="mt-1 text-sm text-muted">{tool.description}</p>
+      </div>
+    );
+  }
+  return (
+    <Link
+      to={tool.path}
+      className="card transition-all hover:-translate-y-0.5 hover:bg-surface hover:shadow-md hover:ring-accent/70"
+    >
+      <div className="text-base font-semibold text-fg">{tool.label}</div>
+      <p className="mt-1 text-sm text-muted">{tool.description}</p>
+    </Link>
+  );
+}
 
 const PROFILE_FIELDS = [
   { key: 'ign', label: 'In-game name', format: formatProfileValue },
@@ -273,33 +297,18 @@ export default function Dashboard() {
       <section>
         <h2 className="h-eyebrow mb-2">Tools</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          {tools.map((t) =>
-            t.available === false ? (
-              <div
-                key={t.key}
-                className="block cursor-not-allowed rounded-lg bg-surface/50 p-4 opacity-60 ring-1 ring-line"
-              >
-                <div className="text-base font-semibold text-fg/80">
-                  {t.label}{' '}
-                  <span className="text-xs font-normal text-muted">
-                    (coming soon)
-                  </span>
-                </div>
-                <p className="mt-1 text-sm text-muted">{t.description}</p>
-              </div>
-            ) : (
-              <Link
-                key={t.key}
-                to={t.path}
-                className="card transition-all hover:-translate-y-0.5 hover:bg-surface hover:shadow-md hover:ring-accent/70"
-              >
-                <div className="text-base font-semibold text-fg">
-                  {t.label}
-                </div>
-                <p className="mt-1 text-sm text-muted">{t.description}</p>
-              </Link>
-            ),
-          )}
+          {tools.map((t) => (
+            <ToolCard key={t.key} tool={t} />
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="h-eyebrow mb-2">Reference</h2>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {referenceTools.map((t) => (
+            <ToolCard key={t.key} tool={t} />
+          ))}
         </div>
       </section>
 
