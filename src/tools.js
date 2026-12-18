@@ -102,6 +102,15 @@ export const TOOLS = [
     page: lazy(() => import('./pages/Roster.jsx')),
   },
   {
+    key: 'catalog',
+    path: ROUTES.catalog,
+    label: 'Catalog',
+    description:
+      'Browse the full Palmon catalog — every species with its element, rarity and evolution — searchable and filterable, each linking to its skills and details.',
+    section: SECTIONS.REFERENCE,
+    page: lazy(() => import('./pages/Catalog.jsx')),
+  },
+  {
     key: 'skills',
     path: ROUTES.skills,
     label: 'Skills',

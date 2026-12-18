@@ -8,6 +8,7 @@ import {
 import { ROUTES } from '../routes.js';
 import { PALMON_SPECIES_BY_KEY } from '../lib/data/palmon.js';
 import { PALMON_SKILLS } from '../lib/data/palmonSkills.js';
+import { PALMON_SAMPLE_STATS } from '../lib/data/palmonStats.js';
 import { speciesEvolvedName } from '../lib/palmon.js';
 import {
   renderSkillEffect,
@@ -39,8 +40,8 @@ export default function PalmonSpecies() {
         <p>
           No species matches <code className="text-fg">{speciesKey}</code>
           .{' '}
-          <Link to={ROUTES.roster} className="link-inline">
-            Back to Roster
+          <Link to={ROUTES.catalog} className="link-inline">
+            Back to Catalog
           </Link>
           .
         </p>
@@ -50,12 +51,13 @@ export default function PalmonSpecies() {
 
   const skills = PALMON_SKILLS[species.key] || [];
   const evolvedName = speciesEvolvedName(species.key);
+  const sampleStats = PALMON_SAMPLE_STATS[species.key];
 
   return (
     <article className="flex flex-col gap-6 text-fg/80">
       <header className="flex flex-col gap-2">
-        <Link to={ROUTES.roster} className="link-inline text-sm">
-          ← Roster
+        <Link to={ROUTES.catalog} className="link-inline text-sm">
+          ← Catalog
         </Link>
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="h-page">{species.name}</h1>
@@ -65,6 +67,24 @@ export default function PalmonSpecies() {
           {evolvedName && <EvolvedBadge name={evolvedName} />}
         </div>
       </header>
+
+      {sampleStats && (
+        <section className="flex flex-col gap-3">
+          <h2 className="h-section">Sample stats</h2>
+          <div className="panel">
+            <div className="panel-body grid grid-cols-3 gap-3 px-3 py-3">
+              <Stat label="Attack" value={sampleStats.attack} />
+              <Stat label="Defense" value={sampleStats.defense} />
+              <Stat label="HP" value={sampleStats.hp} />
+            </div>
+          </div>
+          <p className="text-xs italic text-muted">
+            One in-game reading at Lv {sampleStats.level}. Stats scale with level
+            and star tier, so treat these as an illustrative sample, not a fixed
+            value.
+          </p>
+        </section>
+      )}
 
       <section className="flex flex-col gap-3">
         <h2 className="h-section">Skills</h2>
@@ -86,6 +106,19 @@ export default function PalmonSpecies() {
 
 function capitalize(s) {
   return s ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
+function Stat({ label, value }) {
+  return (
+    <div className="flex flex-col gap-0.5">
+      <span className="text-[10px] font-medium uppercase tracking-wide text-muted">
+        {label}
+      </span>
+      <span className="text-sm font-semibold tabular-nums text-fg">
+        {value.toLocaleString()}
+      </span>
+    </div>
+  );
 }
 
 function SkillCard({ skill }) {

@@ -8,8 +8,8 @@ import {
 } from '../data/rarity.js';
 
 describe('RARITY_TIERS', () => {
-  it('lists all five tiers in power-descending order', () => {
-    expect(RARITY_TIERS).toEqual(['UR', 'SSR', 'SR', 'R', 'N']);
+  it('lists all tiers in power-descending order', () => {
+    expect(RARITY_TIERS).toEqual(['SP', 'UR', 'SSR', 'SR', 'R', 'N']);
   });
 });
 
