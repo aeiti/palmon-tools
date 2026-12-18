@@ -7,6 +7,7 @@ export const ROUTES = {
   about: '/about',
   buildings: '/buildings',
   campMastery: '/camp-mastery',
+  catalog: '/catalog',
   inventory: '/inventory',
   inventoryEquipment: '/inventory/equipment',
   inventoryOther: '/inventory/other',

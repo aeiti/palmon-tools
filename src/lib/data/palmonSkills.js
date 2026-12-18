@@ -3102,5 +3102,753 @@ export const PALMON_SKILLS = {
       ascensionEffects: [],
     },
   ],
+  rapheni: [
+    {
+      name: 'Blazing Sweep',
+      effectTemplate: 'Lashes out with blazing feathers, dealing {damage}% damage to a single enemy.',
+      effectValues: {
+        damage: { 30: 584.6 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Radiant Charge',
+      effectTemplate: 'Charges through enemy lines as a blazing flame, targeting the farthest enemy. Deals {damage}% damage to all enemies in the path. Knocks them back and stuns them for 2s. For the next 8s, takes 30% of damage dealt to allies. Also grants a shield equal to 20% of max HP for 5s.',
+      effectValues: {
+        damage: { 30: 2797.2 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Rebirth from Ashes',
+      effectTemplate: 'The sun never fades. When defeated in battle, transforms into a molten egg. If the battle isn\'t over in 3 seconds, revives at full HP, dealing 1500% damage to all enemies and stunning them for 2.5 seconds. (Once per battle.)',
+      effectValues: {},
+      ascensionEffects: [
+        'Damage dealt to enemies after revival +150%.',
+        'Damage dealt to enemies after revival +300%.',
+        'Damage dealt to enemies after revival +450%.',
+        'Damage dealt to enemies after revival +600%.',
+        'Damage dealt to enemies after revival +750%.',
+      ],
+    },
+    {
+      name: 'Promising',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 20 },
+      },
+      ascensionEffects: [],
+    },
+  ],
+  scorphelia: [
+    {
+      name: 'Rending Sandstorm',
+      effectTemplate: 'Calls upon the power of sand and stone, dealing {damage}% damage to a single enemy.',
+      effectValues: {
+        damage: { 30: 555 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Desert Judgment',
+      effectTemplate: 'Burrows underground, rapidly emerging to strike the 2 enemies with the highest Attack, dealing {damage}% damage with its venomous stinger. Triggers a toxin explosion meanwhile, dealing 1500% damage to all enemies.',
+      effectValues: {
+        damage: { 30: 4506.6 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Sandstorm Dance',
+      effectTemplate: 'Dances with the raging sands! Each Rage Skill cast during battle increases all allied Earth Palmon\'s Final Attack by 15%, stacking up to 3 times.',
+      effectValues: {},
+      ascensionEffects: [
+        'Each Rage Skill cast increases Final Attack by 1%.',
+        'Each Rage Skill cast increases Final Attack by 2%.',
+        'Each Rage Skill cast increases Final Attack by 3%.',
+        'Each Rage Skill cast increases Final Attack by 4%.',
+        'Each Rage Skill cast increases Final Attack by 5%.',
+      ],
+    },
+    {
+      name: 'Promising',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 20 },
+      },
+      ascensionEffects: [],
+    },
+  ],
+  gryndarr: [
+    {
+      name: 'Lightning Shot',
+      effectTemplate: 'Fires a ranged electric attack, dealing {damage}% damage to a single enemy target.',
+      effectValues: {
+        damage: { 30: 466.2 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Thunderous Wings',
+      effectTemplate: 'Flaps its wings to summon thunder and unleash chain lightning, striking up to 5 enemies. The first target takes {damage}% damage, and each subsequent target receives 80% of the previous target\'s damage modifier.',
+      effectValues: {
+        damage: { 30: 4943.2 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Lightning Feather Mark',
+      effectTemplate: 'Rage builds up 20% faster and all allied Electric Palmon\'s Crit Rate increases by 10% while in combat.',
+      effectValues: {},
+      ascensionEffects: [
+        'Rage builds up +2%, Electric Palmon\'s Crit Rate +1%.',
+        'Rage builds up +4%, Electric Palmon\'s Crit Rate +2%.',
+        'Rage builds up +6%, Electric Palmon\'s Crit Rate +3%.',
+        'Rage builds up +8%, Electric Palmon\'s Crit Rate +4%.',
+        'Rage builds up +10%, Electric Palmon\'s Crit Rate +5%.',
+      ],
+    },
+    {
+      name: 'Promising',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 20 },
+      },
+      ascensionEffects: [],
+    },
+  ],
+  dialuna: [
+    {
+      name: 'Radiant Crystal',
+      effectTemplate: 'Launches a star blade at a single enemy target, dealing {damage}% damage.',
+      effectValues: {
+        damage: { 30: 414.4 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Prism Spike',
+      effectTemplate: 'Summons a diamond from underground that strikes all enemies in a circular area, dealing {damage}% damage.',
+      effectValues: {
+        damage: { 30: 2079.4 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Radiant Inspiration',
+      effectTemplate: 'Increases all Palmon Defense by 30% in Camp attack battles on the World Map. (Takes effect without deploying.) Desert building level cap +10.',
+      effectValues: {},
+      ascensionEffects: [
+        'Desert building level cap +2',
+        'Desert building level cap +4',
+        'Desert building level cap +6',
+        'Desert building level cap +8',
+        'Desert building level cap +10',
+      ],
+    },
+    {
+      name: 'Earth\'s Authority',
+      effectTemplate: 'Number of claimable territories in Desert Wonderland +3.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+  ],
+  sylphira: [
+    {
+      name: 'Vortex Impact',
+      effectTemplate: 'Launch a water orb to deal {damage}% damage to all enemies in the front row.',
+      effectValues: {
+        damage: { 30: 703 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Sylphira\'s Ebb',
+      effectTemplate: 'Leap like a fish over the dragon gate, launching a school of fish to deal {damage}% damage to all enemies in the front row, with an additional 25% damage to the target with the highest HP among them.',
+      effectValues: {
+        damage: { 30: 5394.6 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Riptide Rage',
+      effectTemplate: 'When allied Water Palmon\'s HP drops below 50% during battle, its final damage increases by 30%.',
+      effectValues: {},
+      ascensionEffects: [
+        'Water Palmon Final Damage +2%.',
+        'Water Palmon Final Damage +4%.',
+        'Water Palmon Final Damage +6%.',
+        'Water Palmon Final Damage +8%.',
+        'Water Palmon Final Damage +10%.',
+      ],
+    },
+    {
+      name: 'Promising',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 20 },
+      },
+      ascensionEffects: [],
+    },
+  ],
+  cinderroar: [
+    {
+      name: 'Crimson Mane Rend',
+      effectTemplate: 'Deals {damage}% damage to a single enemy.',
+      effectValues: {
+        damage: { 30: 932.4 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Earthshaking Flame Vortex',
+      effectTemplate: 'Summons a Flame Vortex, dealing {damage}% damage to back-row enemies. Enemies hit become burned, taking a total of 3,000% damage over 10s. After casting Rage Skill, reduces damage taken from burned targets by 20% for 10s.',
+      effectValues: {
+        damage: { 30: 2904.5 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Undying Stone Body',
+      effectTemplate: 'Gains +{hp}% max HP while in combat.',
+      effectValues: {
+        hp: { 30: 50 },
+      },
+      ascensionEffects: [
+        'HP +4%',
+        'HP +8%',
+        'HP +12%',
+        'HP +16%',
+        'HP +20%',
+      ],
+    },
+    {
+      name: 'Chosen Descendants',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 30 },
+      },
+      ascensionEffects: [],
+    },
+    {
+      name: 'Ember Stifle',
+      effectTemplate: 'Enemies hit by Earthshaking Flame Vortex deal 10% less damage for 10s.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+    {
+      name: 'Lion\'s Flaming Heart',
+      effectTemplate: 'In combat, allied back-row Fire Palmon take 10% less damage from Water Palmon. Increases own Attack by 30%.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+  ],
+  verdantor: [
+    {
+      name: 'Giant Wolf Pounce',
+      effectTemplate: 'Attacks front-row enemies, dealing {damage}% damage.',
+      effectValues: {
+        damage: { 30: 728.9 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Azure Jade Shock',
+      effectTemplate: 'Activates Magatama Power, dealing {damage}% damage to all enemies. Enemies hit have their combat Attack reduced by 20% for 10s.',
+      effectValues: {
+        damage: { 30: 2427.2 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Guardian Body',
+      effectTemplate: 'Gains +{hp}% max HP while in combat.',
+      effectValues: {
+        hp: { 30: 50 },
+      },
+      ascensionEffects: [
+        'HP +4%',
+        'HP +8%',
+        'HP +12%',
+        'HP +16%',
+        'HP +20%',
+      ],
+    },
+    {
+      name: 'Chosen Descendants',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 30 },
+      },
+      ascensionEffects: [],
+    },
+    {
+      name: 'Unrelenting Will',
+      effectTemplate: 'When an allied Earth Palmon is defeated, increases all allied Earth Palmon\'s Attack by 10%, stacking up to 3 times.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+    {
+      name: 'Earth Watch',
+      effectTemplate: 'In combat, allied back-row Earth Palmon take 10% less damage from Fire Palmon. Increases own Tenacity by 20%.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+  ],
+  thunderbulk: [
+    {
+      name: 'Quaking Hoof Assault',
+      effectTemplate: 'Deals {damage}% damage to a single enemy.',
+      effectValues: {
+        damage: { 30: 1054.5 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Overwhelming Force',
+      effectTemplate: 'Transforms into lightning, dealing {damage}% damage to back-row enemies. Enemies hit have their Tenacity reduced by 30% and Crit Damage Reduction by 50% for 12s.',
+      effectValues: {
+        damage: { 30: 3404 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Tyrant Body',
+      effectTemplate: 'Increases own Attack by 20% and Crit Rate by 30% in combat.',
+      effectValues: {},
+      ascensionEffects: [
+        'Increases own Attack by an additional 2% and Crit Rate by an additional 2%.',
+        'Increases own Attack by an additional 4% and Crit Rate by an additional 4%.',
+        'Increases own Attack by an additional 6% and Crit Rate by an additional 6%.',
+        'Increases own Attack by an additional 8% and Crit Rate by an additional 8%.',
+        'Increases own Attack by an additional 10% and Crit Rate by an additional 10%.',
+      ],
+    },
+    {
+      name: 'Chosen Descendants',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 30 },
+      },
+      ascensionEffects: [],
+    },
+    {
+      name: 'Scarred Roar',
+      effectTemplate: 'Increases own Attack by 12% for every 10% HP lost, stacking up to 5 times.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+    {
+      name: 'Divine Blessing',
+      effectTemplate: 'In combat, allied back-row Electric Palmon take 10% less damage from Earth Palmon. Increases own Stun Resist by 25%.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+  ],
+  abyssalfin: [
+    {
+      name: 'Whale Tail Sweep',
+      effectTemplate: 'Deals {damage}% damage to 2 random back-row enemies.',
+      effectValues: {
+        damage: { 30: 503.2 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Tide Spirit Hunt',
+      effectTemplate: 'Summons a Sea Spirit, dealing {damage}% damage to 3 random enemies. Enemies hit have their combat Attack reduced by 20% for 10s.',
+      effectValues: {
+        damage: { 30: 4044.1 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Whale Song Surge',
+      effectTemplate: 'Gains +30% Attack while in combat.',
+      effectValues: {},
+      ascensionEffects: [
+        'Increases own Attack by an additional 2% and Crit Rate by an additional 2%.',
+        'Increases own Attack by an additional 4% and Crit Rate by an additional 4%.',
+        'Increases own Attack by an additional 6% and Crit Rate by an additional 6%.',
+        'Increases own Attack by an additional 8% and Crit Rate by an additional 8%.',
+        'Increases own Attack by an additional 10% and Crit Rate by an additional 10%.',
+      ],
+    },
+    {
+      name: 'Chosen Descendants',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 30 },
+      },
+      ascensionEffects: [],
+    },
+    {
+      name: 'Raging Tide Power',
+      effectTemplate: 'Tide Spirit Hunt\'s Attack reduction effect is increased by 50%.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+    {
+      name: 'Deepsea Blessing',
+      effectTemplate: 'In combat, allied back-row Water Palmon take 10% less damage from Electric Palmon. Increases own Stun Resist by 25%.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+  ],
+  'crimsonblaze-wyrm': [
+    {
+      name: 'Fire Scale Meteor Shower',
+      effectTemplate: 'Deals {damage}% damage to all enemies.',
+      effectValues: {
+        damage: { 30: 170.2 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Burning Sky',
+      effectTemplate: 'Deals {damage}% damage to all enemies, and deals 20% extra damage to burned targets.',
+      effectValues: {
+        damage: { 30: 3259.7 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Crimsonblaze Might',
+      effectTemplate: 'Allied Fire Palmon gain +25% final Defense in combat.',
+      effectValues: {},
+      ascensionEffects: [
+        'Fire Palmon Final Defense +2%.',
+        'Fire Palmon Final Defense +4%.',
+        'Fire Palmon Final Defense +6%.',
+        'Fire Palmon Final Defense +8%.',
+        'Fire Palmon Final Defense +10%.',
+      ],
+    },
+    {
+      name: 'Chosen Descendants',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 30 },
+      },
+      ascensionEffects: [],
+    },
+    {
+      name: 'Heavenly Fire Dragon Orb',
+      effectTemplate: 'Gains +20% Attack while in combat.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+    {
+      name: 'Dragon Breath Domain',
+      effectTemplate: 'Increases own Freeze Resist by 25%. In combat, allied back-row Fire Palmon deal +10% damage to Earth targets.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+  ],
+  'phantasmal-wyrm': [
+    {
+      name: 'Playful Blitz',
+      effectTemplate: 'Deals {damage}% damage to a single enemy with the highest current HP.',
+      effectValues: {
+        damage: { 30: 1054.5 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Dimensional Trick',
+      effectTemplate: 'Deals {damage}% damage to 4 random enemies, and deals an additional 30% damage to the target with the highest current HP among them.',
+      effectValues: {
+        damage: { 30: 3811 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Fae Aura',
+      effectTemplate: 'Allied Earth Palmon deal +25% final damage in combat (does not stack with Salamantis\'s Predator Instincts effect).',
+      effectValues: {},
+      ascensionEffects: [
+        'Earth Palmon Final Damage +2%.',
+        'Earth Palmon Final Damage +4%.',
+        'Earth Palmon Final Damage +6%.',
+        'Earth Palmon Final Damage +8%.',
+        'Earth Palmon Final Damage +10%.',
+      ],
+    },
+    {
+      name: 'Chosen Descendants',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 30 },
+      },
+      ascensionEffects: [],
+    },
+    {
+      name: 'Miracle Echo',
+      effectTemplate: 'Fae Aura effect is increased by 50%.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+    {
+      name: 'Wondrous Domain',
+      effectTemplate: 'When taking fatal damage, immediately restores 30% HP to continue fighting (takes effect only once per battle); in combat, allied back-row Earth Palmon deal +10% damage to Electric targets.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+  ],
+  'thunderzenith-wyrm': [
+    {
+      name: 'Thunder Siege Chain',
+      effectTemplate: 'Deals {damage}% damage to 2 random back-row enemies.',
+      effectValues: {
+        damage: { 30: 455.1 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Thunder Zenith Light',
+      effectTemplate: 'Deals {damage}% damage to 2 back-row enemies with the highest Attack. If this attack triggers a critical hit on any target, increases own final Attack by 20% for 11s.',
+      effectValues: {
+        damage: { 30: 6697 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Thunder Devourer',
+      effectTemplate: 'Allied Electric Palmon deal +25% final damage in combat (does not stack with Battereina\'s Bow to the Queen effect).',
+      effectValues: {},
+      ascensionEffects: [
+        'Electric Palmon Final Damage +2%.',
+        'Electric Palmon Final Damage +4%.',
+        'Electric Palmon Final Damage +6%.',
+        'Electric Palmon Final Damage +8%.',
+        'Electric Palmon Final Damage +10%.',
+      ],
+    },
+    {
+      name: 'Chosen Descendants',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 30 },
+      },
+      ascensionEffects: [],
+    },
+    {
+      name: 'Otherworld Beast Aspect',
+      effectTemplate: 'Thunder Devourer effect is increased by 50%.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+    {
+      name: 'Thunder Zenith Domain',
+      effectTemplate: 'All allied Electric Palmon are guaranteed to trigger a critical hit when casting their Rage Skill for the first time; in combat, allied back-row Electric Palmon deal +10% damage to Water targets.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+  ],
+  'tidewave-wyrm': [
+    {
+      name: 'Wavefin Slam',
+      effectTemplate: 'Deals {damage}% damage to front-row enemies.',
+      effectValues: {
+        damage: { 30: 862.1 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Tidal Crash',
+      effectTemplate: 'Deals {damage}% damage to all enemies, and increases own damage reduction by 20% for 10s.',
+      effectValues: {
+        damage: { 30: 3248.6 },
+      },
+      ascensionEffects: [
+        'Damage +30%',
+        'Damage +70%',
+        'Damage +120%',
+        'Damage +185%',
+        'Damage +270%',
+      ],
+    },
+    {
+      name: 'Abyssal Guardian',
+      effectTemplate: 'Allied Water Palmon deal +25% Final Damage in combat (does not stack with Regalion\'s King of the Waves effect).',
+      effectValues: {},
+      ascensionEffects: [
+        'Water Palmon Final Damage +2%.',
+        'Water Palmon Final Damage +4%.',
+        'Water Palmon Final Damage +6%.',
+        'Water Palmon Final Damage +8%.',
+        'Water Palmon Final Damage +10%.',
+      ],
+    },
+    {
+      name: 'Chosen Descendants',
+      effectTemplate: 'Gains +{boost}% Total Attack, Defense, and HP.',
+      effectValues: {
+        boost: { 30: 30 },
+      },
+      ascensionEffects: [],
+    },
+    {
+      name: 'Will of the Ocean',
+      effectTemplate: 'Abyssal Guardian effect is increased by 50%.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+    {
+      name: 'Still Water Domain',
+      effectTemplate: 'Increases own Stun Resist by 25%; in combat, allied back-row Water Palmon deal +10% damage to Fire targets.',
+      effectValues: {},
+      ascensionEffects: [],
+    },
+  ],
 };
 

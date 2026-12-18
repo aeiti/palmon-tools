@@ -1,0 +1,148 @@
+import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  ElementBadge,
+  EvolvedBadge,
+  MythicalBadge,
+  RarityBadge,
+} from '../components/palmon/Badges.jsx';
+import ToolPageHeader from '../components/ui/ToolPageHeader.jsx';
+import { palmonSpeciesUrl } from '../routes.js';
+import { ELEMENTS, PALMON_SPECIES, RARITIES } from '../lib/data/palmon.js';
+import { PALMON_SKILLS } from '../lib/data/palmonSkills.js';
+import { speciesEvolvedName } from '../lib/palmon.js';
+
+// One record per species, sorted by name. `skillCount` drives the "N skills"
+// hint and lets us show which entries still have no catalog data.
+const CATALOG = [...PALMON_SPECIES]
+  .sort((a, b) => a.name.localeCompare(b.name))
+  .map((species) => ({
+    species,
+    evolvedName: speciesEvolvedName(species.key),
+    skillCount: (PALMON_SKILLS[species.key] || []).length,
+  }));
+
+export default function Catalog() {
+  const [query, setQuery] = useState('');
+  const [element, setElement] = useState('all');
+  const [rarity, setRarity] = useState('all');
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return CATALOG.filter(({ species }) => {
+      if (element !== 'all' && species.element !== element) return false;
+      if (rarity !== 'all' && species.rarity !== rarity) return false;
+      if (q && !species.name.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }, [query, element, rarity]);
+
+  return (
+    <div className="flex flex-col gap-6">
+      <ToolPageHeader
+        title="Catalog"
+        subtitle="Browse every Palmon in the game. Search by name and filter by element and rarity; open any entry for its skills, evolution and details."
+      />
+
+      <section className="flex flex-col gap-3">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search Palmon…"
+          aria-label="Search Palmon by name"
+          className="h-10 w-full rounded-md bg-surface px-3 text-sm text-fg ring-1 ring-line focus:outline-none focus:ring-2 focus:ring-accent"
+        />
+
+        <div className="flex flex-wrap items-center gap-2">
+          <FilterGroup
+            label="Element"
+            value={element}
+            onChange={setElement}
+            options={ELEMENTS.map((el) => ({ key: el.key, label: el.label }))}
+          />
+          <FilterGroup
+            label="Rarity"
+            value={rarity}
+            onChange={setRarity}
+            options={RARITIES.map((r) => ({ key: r.key, label: r.label }))}
+          />
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-3">
+        <div className="flex items-center justify-between">
+          <h2 className="h-section">Palmon</h2>
+          <span className="text-xs text-muted tabular-nums">
+            {results.length} of {CATALOG.length}
+          </span>
+        </div>
+
+        {results.length === 0 ? (
+          <p className="text-sm text-muted">No Palmon match those filters.</p>
+        ) : (
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {results.map(({ species, evolvedName, skillCount }) => (
+              <li key={species.key}>
+                <Link
+                  to={palmonSpeciesUrl(species.key)}
+                  className="panel block h-full p-3 transition-colors hover:ring-accent/40"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="text-sm font-semibold text-fg">
+                      {species.name}
+                    </span>
+                    <span className="flex flex-wrap items-center justify-end gap-1.5">
+                      <ElementBadge element={species.element} />
+                      <RarityBadge rarity={species.rarity} />
+                    </span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    {species.mythical && <MythicalBadge />}
+                    {evolvedName && <EvolvedBadge name={evolvedName} />}
+                    <span className="text-xs text-muted">
+                      {skillCount > 0
+                        ? `${skillCount} skill${skillCount === 1 ? '' : 's'}`
+                        : 'No skill data yet'}
+                    </span>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function FilterGroup({ label, value, onChange, options }) {
+  const all = [{ key: 'all', label: 'All' }, ...options];
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="flex items-center gap-1 rounded-md bg-surface p-1 ring-1 ring-line"
+    >
+      {all.map((opt) => {
+        const active = opt.key === value;
+        return (
+          <button
+            key={opt.key}
+            type="button"
+            onClick={() => onChange(opt.key)}
+            aria-pressed={active}
+            className={[
+              'rounded px-2 py-1 text-xs font-medium transition-colors',
+              active
+                ? 'bg-accent/15 text-fg ring-1 ring-accent/40'
+                : 'text-muted hover:text-fg',
+            ].join(' ')}
+          >
+            {opt.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
