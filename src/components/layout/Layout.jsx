@@ -5,7 +5,6 @@ import MovedBanner from './MovedBanner.jsx';
 import { ROUTES } from '../../routes.js';
 import { SECTIONS, childrenOf, toolsInSection } from '../../tools.js';
 
-const TOOLS_MENU_LABEL = 'Tools';
 const HOME_URL = 'https://aeiti.dev';
 const PRIVACY_URL = 'https://aeiti.dev/privacy';
 const SUPPORT_URL = 'https://buymeacoffee.com/aeiti';
@@ -27,20 +26,23 @@ const toLink = (tool) => ({
 });
 
 const profileTools = toolsInSection(SECTIONS.PROFILE).map(toLink);
+const referenceTools = toolsInSection(SECTIONS.REFERENCE).map(toLink);
 
-// Top nav order: the index tool (Dashboard) first, then the Tools dropdown
-// of per-profile trackers, then the standalone top-level links — the TOP
-// tools (About) and the REFERENCE catalogs (Skills, Traits) — alphabetical.
+// Top nav order: the index tool (Dashboard) first, then two dropdowns — the
+// Tools menu of per-profile trackers and the Reference menu of game-data
+// catalogs — then the standalone top-level links (About). Both menus and the
+// trailing links stay alphabetical, so adding a tool needs no edit here.
 const topTools = toolsInSection(SECTIONS.TOP);
-const referenceTools = toolsInSection(SECTIONS.REFERENCE);
 const indexTool = topTools.find((t) => t.index);
-const trailingTopLinks = [...topTools.filter((t) => !t.index), ...referenceTools]
+const trailingTopLinks = topTools
+  .filter((t) => !t.index)
   .map(toLink)
   .sort((a, b) => a.label.localeCompare(b.label));
 
 const navItems = [
   ...(indexTool ? [{ type: 'link', ...toLink(indexTool) }] : []),
-  { type: 'tools' },
+  { type: 'menu', label: 'Tools', tools: profileTools },
+  { type: 'menu', label: 'Reference', tools: referenceTools },
   ...trailingTopLinks.map((t) => ({ type: 'link', ...t })),
 ];
 
@@ -48,7 +50,7 @@ const navItems = [
 const footerLinks = [
   ...topTools,
   ...toolsInSection(SECTIONS.PROFILE),
-  ...referenceTools,
+  ...toolsInSection(SECTIONS.REFERENCE),
 ]
   .map(toLink)
   .sort((a, b) => a.label.localeCompare(b.label));
@@ -61,13 +63,15 @@ function linkClass({ isActive }) {
   ].join(' ');
 }
 
-function ToolsMenu() {
+// A hover/click dropdown of nav links, optionally with indented children
+// (the Inventory hub). Used for both the Tools and Reference menus.
+function NavMenu({ label, tools }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   const location = useLocation();
   const isPathActive = (to) =>
     location.pathname === to || location.pathname.startsWith(`${to}/`);
-  const isSectionActive = profileTools.some(
+  const isSectionActive = tools.some(
     (t) => isPathActive(t.to) || t.children.some((c) => isPathActive(c.to)),
   );
 
@@ -106,7 +110,7 @@ function ToolsMenu() {
         aria-haspopup="menu"
         aria-expanded={open}
       >
-        {TOOLS_MENU_LABEL}
+        {label}
         <svg
           aria-hidden="true"
           viewBox="0 0 20 20"
@@ -130,7 +134,7 @@ function ToolsMenu() {
             role="menu"
             className="min-w-[12rem] overflow-hidden rounded-card bg-surface py-1 shadow-xl ring-1 ring-line"
           >
-            {profileTools.map((t) => {
+            {tools.map((t) => {
               const active = isPathActive(t.to);
               return (
                 <div key={t.to}>
@@ -201,8 +205,8 @@ export default function Layout() {
           </NavLink>
           <nav aria-label="Main" className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {navItems.map((item) =>
-              item.type === 'tools' ? (
-                <ToolsMenu key="tools" />
+              item.type === 'menu' ? (
+                <NavMenu key={item.label} label={item.label} tools={item.tools} />
               ) : (
                 <NavLink
                   key={item.to}
