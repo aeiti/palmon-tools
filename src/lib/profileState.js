@@ -28,6 +28,7 @@ import {
 import { emptyMounts, normalizeMounts } from './mounts.js';
 import { normalizeEquipmentList, syncEquipmentAssignments } from './equipment.js';
 import { normalizeNotes } from './notes.js';
+import { emptyCollected, normalizeCollected } from './collection.js';
 import { normalizePalmonList } from './palmon.js';
 import { emptyPlanner, normalizePlanner } from './plannerState.js';
 import { emptyMastery, normalizeMastery } from './campMastery.js';
@@ -125,6 +126,7 @@ export function makeProfile(name) {
     buildings: emptyBuildings(),
     mounts: emptyMounts(),
     palmons: [],
+    collected: emptyCollected(),
     equipment: [],
     notes: [],
     planner: emptyPlanner(),
@@ -177,6 +179,7 @@ export function normalize(state) {
       buildings,
       mounts: normalizeMounts(p.mounts),
       palmons,
+      collected: normalizeCollected(p.collected),
       equipment,
       notes: normalizeNotes(p.notes),
       planner: normalizePlanner(p.planner),

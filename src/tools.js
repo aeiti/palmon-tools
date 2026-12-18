@@ -111,6 +111,15 @@ export const TOOLS = [
     page: lazy(() => import('./pages/Catalog.jsx')),
   },
   {
+    key: 'evolutions',
+    path: ROUTES.evolutions,
+    label: 'Evolutions',
+    description:
+      'Every Palmon that evolves and what it becomes, grouped by element.',
+    section: SECTIONS.REFERENCE,
+    page: lazy(() => import('./pages/Evolutions.jsx')),
+  },
+  {
     key: 'skills',
     path: ROUTES.skills,
     label: 'Skills',
@@ -118,6 +127,15 @@ export const TOOLS = [
       'Browse every Palmon’s skills and ascension effects, searchable by name or effect and filterable by element and rarity.',
     section: SECTIONS.REFERENCE,
     page: lazy(() => import('./pages/Skills.jsx')),
+  },
+  {
+    key: 'typeChart',
+    path: ROUTES.typeChart,
+    label: 'Type Chart',
+    description:
+      'The element counter cycle and the same-element squad stat bonus.',
+    section: SECTIONS.REFERENCE,
+    page: lazy(() => import('./pages/TypeChart.jsx')),
   },
   {
     key: 'squads',

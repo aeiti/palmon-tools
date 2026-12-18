@@ -25,6 +25,7 @@ import { emptyNote, normalizeNote } from '../lib/notes.js';
 import { emptySandstormSpeedups } from '../lib/sandstormSpeedups.js';
 import { PALMON_SPECIES_BY_KEY } from '../lib/data/palmon.js';
 import { emptyPalmon, normalizePalmon, squadIsFull } from '../lib/palmon.js';
+import { emptyCollected, toggleCollected } from '../lib/collection.js';
 import { loadState, saveState } from '../lib/storage.js';
 import {
   applyCampLevel,
@@ -867,6 +868,28 @@ export function useProfiles() {
     setState((s) => patchFromMastery(s, () => ({ mastery: emptyMastery() })));
   }, []);
 
+  // --- Collection ------------------------------------------------------
+
+  const toggleCollectedSpecies = useCallback((speciesKey) => {
+    setState((s) => ({
+      ...s,
+      profiles: s.profiles.map((p) =>
+        p.id !== s.activeProfileId
+          ? p
+          : { ...p, collected: toggleCollected(p.collected, speciesKey) },
+      ),
+    }));
+  }, []);
+
+  const resetActiveCollected = useCallback(() => {
+    setState((s) => ({
+      ...s,
+      profiles: s.profiles.map((p) =>
+        p.id !== s.activeProfileId ? p : { ...p, collected: emptyCollected() },
+      ),
+    }));
+  }, []);
+
   const replaceAllProfiles = useCallback((nextState) => {
     setState(normalize(nextState));
   }, []);
@@ -936,6 +959,8 @@ export function useProfiles() {
     markMasteryStepBought,
     updateMasteryPlanningRate,
     resetActiveMastery,
+    toggleCollectedSpecies,
+    resetActiveCollected,
     replaceAllProfiles,
   };
 }
