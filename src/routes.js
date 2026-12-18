@@ -8,6 +8,7 @@ export const ROUTES = {
   buildings: '/buildings',
   campMastery: '/camp-mastery',
   catalog: '/catalog',
+  evolutions: '/evolutions',
   inventory: '/inventory',
   inventoryEquipment: '/inventory/equipment',
   inventoryOther: '/inventory/other',
@@ -21,6 +22,7 @@ export const ROUTES = {
   skills: '/skills',
   squads: '/squads',
   traits: '/traits',
+  typeChart: '/type-chart',
 };
 
 export function palmonSpeciesUrl(speciesKey) {
