@@ -7,6 +7,7 @@ import {
   RarityBadge,
 } from '../components/palmon/Badges.jsx';
 import ToolPageHeader from '../components/ui/ToolPageHeader.jsx';
+import { useProfiles } from '../hooks/useProfiles.js';
 import { palmonSpeciesUrl } from '../routes.js';
 import { ELEMENTS, PALMON_SPECIES, RARITIES } from '../lib/data/palmon.js';
 import { PALMON_SKILLS } from '../lib/data/palmonSkills.js';
@@ -22,26 +23,47 @@ const CATALOG = [...PALMON_SPECIES]
     skillCount: (PALMON_SKILLS[species.key] || []).length,
   }));
 
+const COLLECTION_OPTIONS = [
+  { key: 'collected', label: 'Collected' },
+  { key: 'missing', label: 'Missing' },
+];
+
 export default function Catalog() {
+  const { activeProfile, toggleCollectedSpecies } = useProfiles();
   const [query, setQuery] = useState('');
   const [element, setElement] = useState('all');
   const [rarity, setRarity] = useState('all');
+  const [collection, setCollection] = useState('all');
+
+  const collectedSet = useMemo(
+    () => new Set(activeProfile?.collected || []),
+    [activeProfile?.collected],
+  );
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return CATALOG.filter(({ species }) => {
       if (element !== 'all' && species.element !== element) return false;
       if (rarity !== 'all' && species.rarity !== rarity) return false;
+      if (collection !== 'all') {
+        const has = collectedSet.has(species.key);
+        if (collection === 'collected' && !has) return false;
+        if (collection === 'missing' && has) return false;
+      }
       if (q && !species.name.toLowerCase().includes(q)) return false;
       return true;
     });
-  }, [query, element, rarity]);
+  }, [query, element, rarity, collection, collectedSet]);
+
+  const collectedCount = collectedSet.size;
+  const total = CATALOG.length;
+  const pct = total === 0 ? 0 : Math.round((collectedCount / total) * 100);
 
   return (
     <div className="flex flex-col gap-6">
       <ToolPageHeader
         title="Catalog"
-        subtitle="Browse every Palmon in the game. Search by name and filter by element and rarity; open any entry for its skills, evolution and details."
+        subtitle="Browse every Palmon in the game. Search by name, filter by element and rarity, and tick off the ones you've collected. Open any entry for its skills, evolution and details."
       />
 
       <section className="flex flex-col gap-3">
@@ -67,14 +89,21 @@ export default function Catalog() {
             onChange={setRarity}
             options={RARITIES.map((r) => ({ key: r.key, label: r.label }))}
           />
+          <FilterGroup
+            label="Collection"
+            value={collection}
+            onChange={setCollection}
+            options={COLLECTION_OPTIONS}
+          />
         </div>
       </section>
 
       <section className="flex flex-col gap-3">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <h2 className="h-section">Palmon</h2>
           <span className="text-xs text-muted tabular-nums">
-            {results.length} of {CATALOG.length}
+            {collectedCount} of {total} collected ({pct}%) · {results.length}{' '}
+            shown
           </span>
         </div>
 
@@ -105,6 +134,11 @@ export default function Catalog() {
                         ? `${skillCount} skill${skillCount === 1 ? '' : 's'}`
                         : 'No skill data yet'}
                     </span>
+                    <CollectToggle
+                      collected={collectedSet.has(species.key)}
+                      name={species.name}
+                      onToggle={() => toggleCollectedSpecies(species.key)}
+                    />
                   </div>
                 </Link>
               </li>
@@ -113,6 +147,33 @@ export default function Catalog() {
         )}
       </section>
     </div>
+  );
+}
+
+// A collected on/off pill that lives inside the card Link — the click is
+// caught before it can navigate.
+function CollectToggle({ collected, name, onToggle }) {
+  return (
+    <button
+      type="button"
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onToggle();
+      }}
+      aria-pressed={collected}
+      aria-label={
+        collected ? `Mark ${name} as not collected` : `Mark ${name} as collected`
+      }
+      className={[
+        'ml-auto rounded px-2 py-0.5 text-xs font-medium ring-1 transition-colors',
+        collected
+          ? 'bg-emerald-500/15 text-emerald-300 ring-emerald-500/40'
+          : 'text-muted ring-line hover:text-fg',
+      ].join(' ')}
+    >
+      {collected ? '✓ Collected' : 'Collect'}
+    </button>
   );
 }
 
