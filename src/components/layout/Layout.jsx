@@ -9,6 +9,7 @@ const HOME_URL = 'https://aeiti.dev';
 const PRIVACY_URL = 'https://aeiti.dev/privacy';
 const SUPPORT_URL = 'https://buymeacoffee.com/aeiti';
 const LOGO_SRC = `${import.meta.env.BASE_URL}logo-mark.svg`;
+const COFFEE_SRC = `${import.meta.env.BASE_URL}coffee-cup.png`;
 
 // Header and footer content width, matching aeiti.dev's .wrap:
 // min(1100px, 100% - 2rem).
@@ -222,9 +223,16 @@ export default function Layout() {
               href={SUPPORT_URL}
               target="_blank"
               rel="noopener"
-              className="ml-1 inline-block whitespace-nowrap rounded-full bg-accent px-3.5 py-1.5 text-sm font-semibold text-accent-ink focus-ring"
+              aria-label="Buy me a coffee"
+              className="ml-1 inline-flex items-center rounded-lg bg-white p-1 transition-transform hover:scale-105 focus-ring"
             >
-              Buy me a coffee
+              <img
+                src={COFFEE_SRC}
+                alt="Buy me a coffee"
+                width="40"
+                height="40"
+                className="block h-9 w-auto"
+              />
             </a>
           </nav>
         </div>
