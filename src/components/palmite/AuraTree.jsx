@@ -1,40 +1,55 @@
 import { AURA_LAYOUTS } from './auraLayouts.js';
 
-// Per-colour gem palettes: [light, base, dark, edge]. Tuned to read as faceted
-// gems rather than flat dots — light top-left face, saturated body, dark base.
+// Per-colour facet shades: table (top), light + mid (alternating crown facets),
+// dark (deepest facet / rim shadow), rim (bright girdle), glow (outer bloom).
 const GEM = {
-  red: ['#ff9c7e', '#ef4a2f', '#9c1c0f', '#ffd8cb'],
-  blue: ['#9ad4ff', '#3b9af0', '#124f97', '#d6edff'],
-  green: ['#8df08f', '#37c23c', '#12691a', '#d0f7d1'],
-  amber: ['#ffd481', '#f5a623', '#9c6204', '#ffe9bf'],
-  purple: ['#f0b4f6', '#c94fd4', '#722480', '#f7d8fa'],
+  red: {
+    table: '#ffd8cc', light: '#ff8363', mid: '#ef4a2f',
+    dark: '#a81f12', rim: '#ffb5a1', glow: '#ff5436',
+  },
+  blue: {
+    table: '#d4ecff', light: '#6cc1ff', mid: '#3b9af0',
+    dark: '#14538f', rim: '#a9d8ff', glow: '#3b9af0',
+  },
+  green: {
+    table: '#d6f7d1', light: '#6fe06f', mid: '#37c23c',
+    dark: '#14691a', rim: '#b6f0b0', glow: '#37c23c',
+  },
+  amber: {
+    table: '#ffe9bd', light: '#ffc552', mid: '#f5a623',
+    dark: '#9c6204', rim: '#ffd98a', glow: '#f7b733',
+  },
+  purple: {
+    table: '#f6d0f8', light: '#e488ec', mid: '#c94fd4',
+    dark: '#7a2585', rim: '#efb4f3', glow: '#d85ee0',
+  },
 };
 
-// Cut per colour: red/blue/green are cushion (rounded) gems; purple/amber are
-// kite (pointed) gems — matching how the game draws them.
+// red/blue/green are cushion (round brilliant) gems; purple/amber are kite
+// (marquise) gems — matching how the game draws them.
 const CUT = {
-  red: 'cushion',
-  blue: 'cushion',
-  green: 'cushion',
-  amber: 'kite',
-  purple: 'kite',
+  red: 'cushion', blue: 'cushion', green: 'cushion',
+  amber: 'kite', purple: 'kite',
 };
 
-// A faint element glyph + accent colour behind each tree.
 const ELEMENT = {
-  water: { tint: '#3b9af0', wash: '#0e2742' },
-  fire: { tint: '#ef5a3a', wash: '#3a140c' },
-  earth: { tint: '#d1934a', wash: '#2e1d0b' },
-  electric: { tint: '#f5c23a', wash: '#2e2408' },
+  water: { tint: '#3b9af0' },
+  fire: { tint: '#ef5a3a' },
+  earth: { tint: '#d1934a' },
+  electric: { tint: '#f5c23a' },
 };
 
-// An SVG schematic of one Aura's slot tree: a faint element silhouette, the
-// branch connector lines, the 24 colour-locked faceted gems, the three
-// linked-skill nodes and the closed central-skill emblem. Purely presentational.
+const R = 12; // cushion radius
+const KW = 10; // kite half-width
+const KH = 15; // kite half-height
+
+// An SVG schematic of one Aura's slot tree: a faint element silhouette, branch
+// connector lines, the 24 faceted gems, three linked-skill nodes and the closed
+// central-skill emblem.
 export default function AuraTree({ auraKey, className }) {
   const layout = AURA_LAYOUTS[auraKey];
   if (!layout) return null;
-  const el = ELEMENT[auraKey] ?? { tint: '#8aa0b4', wash: '#1a2230' };
+  const el = ELEMENT[auraKey] ?? { tint: '#8aa0b4' };
   const { tint } = el;
   const { links, central } = layout.skills;
   const uid = `aura-${auraKey}`;
@@ -47,20 +62,9 @@ export default function AuraTree({ auraKey, className }) {
       aria-label={`${auraKey} Aura slot layout: 24 colour-locked gem slots along branches feeding three linked skills and a closed central skill emblem`}
     >
       <defs>
-        {Object.entries(GEM).map(([key, [light, base, dark]]) => (
-          <linearGradient
-            key={key}
-            id={`${uid}-${key}`}
-            x1="0"
-            y1="0"
-            x2="0"
-            y2="1"
-          >
-            <stop offset="0%" stopColor={light} />
-            <stop offset="45%" stopColor={base} />
-            <stop offset="100%" stopColor={dark} />
-          </linearGradient>
-        ))}
+        <filter id={`${uid}-glow`} x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="2.4" />
+        </filter>
         <radialGradient id={`${uid}-emblem`} cx="50%" cy="38%" r="70%">
           <stop offset="0%" stopColor="#1b2531" />
           <stop offset="100%" stopColor="#070b10" />
@@ -72,7 +76,7 @@ export default function AuraTree({ auraKey, className }) {
       </defs>
 
       {/* faint element silhouette */}
-      <g opacity="0.5">
+      <g opacity="0.55">
         {layout.rings?.map((r, i) => (
           <circle
             key={`ring-${i}`}
@@ -81,21 +85,35 @@ export default function AuraTree({ auraKey, className }) {
             r={r[2]}
             fill="none"
             stroke={tint}
-            strokeOpacity="0.18"
+            strokeOpacity="0.16"
             strokeWidth="2"
           />
         ))}
-        <path
-          d={layout.silhouette}
-          fill={tint}
-          fillOpacity="0.07"
-          stroke={tint}
-          strokeOpacity="0.22"
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-          fillRule="evenodd"
-        />
+        {layout.silhouette && (
+          <path
+            d={layout.silhouette}
+            fill={tint}
+            fillOpacity="0.07"
+            stroke={tint}
+            strokeOpacity="0.2"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            fillRule="evenodd"
+          />
+        )}
+        {layout.glyphs?.map((d, i) => (
+          <path
+            key={`glyph-${i}`}
+            d={d}
+            fill="none"
+            stroke={tint}
+            strokeOpacity="0.22"
+            strokeWidth="2.5"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+        ))}
       </g>
 
       {/* branch connector lines, behind the gems */}
@@ -105,7 +123,7 @@ export default function AuraTree({ auraKey, className }) {
           points={pts.map((p) => p.join(',')).join(' ')}
           fill="none"
           stroke={tint}
-          strokeOpacity="0.4"
+          strokeOpacity="0.38"
           strokeWidth="2.25"
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -142,93 +160,124 @@ export default function AuraTree({ auraKey, className }) {
         </g>
       ))}
 
-      {/* closed central-skill emblem: flat-top hexagon */}
+      {/* closed central-skill emblem */}
       <HexEmblem cx={central[0]} cy={central[1]} r="26" uid={uid} />
     </svg>
   );
 }
 
-// One faceted gem. Cushion = rounded body with a bright top face and facet
-// seams; kite = pointed four-sided stone. Both get a rim and a highlight.
+const pts = (arr) => arr.map((p) => p.map((n) => n.toFixed(2)).join(',')).join(' ');
+
 function Gem({ x, y, colour, uid }) {
-  const pal = GEM[colour] ?? GEM.blue;
-  const edge = pal[3];
-  const fill = `url(#${uid}-${colour})`;
+  const c = GEM[colour] ?? GEM.blue;
   const cut = CUT[colour] ?? 'cushion';
+  return cut === 'kite' ? (
+    <KiteGem x={x} y={y} c={c} uid={uid} />
+  ) : (
+    <CushionGem x={x} y={y} c={c} uid={uid} />
+  );
+}
 
-  if (cut === 'kite') {
-    const w = 10;
-    const h = 13;
-    const top = `${x},${y - h}`;
-    const right = `${x + w},${y - 1}`;
-    const bottom = `${x},${y + h}`;
-    const left = `${x - w},${y - 1}`;
-    return (
-      <g>
-        <polygon
-          points={`${top} ${right} ${bottom} ${left}`}
-          fill={fill}
-          stroke={pal[2]}
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-        />
-        {/* facet seams */}
-        <polyline
-          points={`${left} ${x},${y - 1} ${right}`}
-          fill="none"
-          stroke={edge}
-          strokeOpacity="0.5"
-          strokeWidth="0.9"
-        />
-        <line
-          x1={x}
-          y1={y - h}
-          x2={x}
-          y2={y + h}
-          stroke={edge}
-          strokeOpacity="0.5"
-          strokeWidth="0.9"
-        />
-        {/* top-left highlight */}
-        <polygon
-          points={`${top} ${x},${y - 1} ${left}`}
-          fill="#ffffff"
-          fillOpacity="0.28"
-        />
-      </g>
-    );
+// Round-brilliant cushion: octagonal girdle, 8 crown facets alternating two
+// shades, an octagonal table on top, a specular streak, and an outer glow.
+function CushionGem({ x, y, c, uid }) {
+  const outer = [];
+  const table = [];
+  for (let i = 0; i < 8; i += 1) {
+    const a = ((-90 + i * 45) * Math.PI) / 180;
+    outer.push([x + R * Math.cos(a), y + R * Math.sin(a)]);
+    table.push([x + 0.46 * R * Math.cos(a), y + 0.46 * R * Math.sin(a)]);
   }
-
-  const r = 11;
+  const crown = [];
+  for (let i = 0; i < 8; i += 1) {
+    const j = (i + 1) % 8;
+    crown.push({
+      points: pts([table[i], table[j], outer[j], outer[i]]),
+      fill: i % 2 === 0 ? c.light : c.mid,
+    });
+  }
   return (
     <g>
-      <circle cx={x} cy={y} r={r} fill={fill} stroke={pal[2]} strokeWidth="1.4" />
-      {/* facet seams: an inscribed diamond */}
+      <circle
+        cx={x}
+        cy={y}
+        r={R + 1.5}
+        fill={c.glow}
+        opacity="0.5"
+        filter={`url(#${uid}-glow)`}
+      />
+      {crown.map((f, i) => (
+        <polygon key={i} points={f.points} fill={f.fill} />
+      ))}
+      <polygon points={pts(table)} fill={c.table} />
+      {/* girdle rim */}
       <polygon
-        points={`${x},${y - r + 2} ${x + r - 2},${y} ${x},${y + r - 2} ${x - r + 2},${y}`}
+        points={pts(outer)}
         fill="none"
-        stroke={edge}
-        strokeOpacity="0.45"
-        strokeWidth="0.9"
+        stroke={c.dark}
+        strokeWidth="1.3"
+        strokeLinejoin="round"
       />
-      {/* bright top face */}
-      <path
-        d={`M${x - r + 3},${y - 2} A${r - 1},${r - 1} 0 0 1 ${x + r - 3},${y - 2} L${x},${y} Z`}
+      {/* specular streak over the top-left crown */}
+      <polygon
+        points={pts([outer[7], outer[0], table[0], table[7]])}
         fill="#ffffff"
-        fillOpacity="0.26"
+        opacity="0.5"
       />
-      <circle cx={x - 3} cy={y - 4} r="2.1" fill="#ffffff" fillOpacity="0.7" />
+      <circle cx={x - 3} cy={y - 4} r="1.8" fill="#ffffff" opacity="0.85" />
     </g>
   );
 }
 
-// A closed flat-top hexagon emblem (matches Earth/Electric in-game), with a
-// gold rim and a star. Flat top and bottom edges, points at left and right.
+// Marquise (kite) gem: a pointed four-sided stone split into four facets around
+// a small table, with a highlight and an outer glow.
+function KiteGem({ x, y, c, uid }) {
+  const top = [x, y - KH];
+  const right = [x + KW, y];
+  const bottom = [x, y + KH];
+  const left = [x - KW, y];
+  const ctr = [x, y];
+  const table = [
+    [x, y - KH * 0.4],
+    [x + KW * 0.4, y],
+    [x, y + KH * 0.4],
+    [x - KW * 0.4, y],
+  ];
+  return (
+    <g>
+      <ellipse
+        cx={x}
+        cy={y}
+        rx={KW + 1.5}
+        ry={KH + 1.5}
+        fill={c.glow}
+        opacity="0.45"
+        filter={`url(#${uid}-glow)`}
+      />
+      <polygon points={pts([top, right, ctr])} fill={c.mid} />
+      <polygon points={pts([top, left, ctr])} fill={c.light} />
+      <polygon points={pts([bottom, right, ctr])} fill={c.dark} />
+      <polygon points={pts([bottom, left, ctr])} fill={c.mid} />
+      <polygon points={pts(table)} fill={c.table} />
+      <polygon
+        points={pts([top, right, bottom, left])}
+        fill="none"
+        stroke={c.dark}
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+      {/* highlight on the upper-left facet */}
+      <polygon points={pts([top, left, ctr])} fill="#ffffff" opacity="0.28" />
+    </g>
+  );
+}
+
+// A closed flat-top hexagon emblem (matches Earth/Electric in-game), gold rim.
 function HexEmblem({ cx, cy, r, uid }) {
   const rn = Number(r);
   const w = rn * 0.92;
   const h = rn;
-  const pts = [
+  const points = [
     [cx - w / 2, cy - h],
     [cx + w / 2, cy - h],
     [cx + w, cy],
@@ -241,7 +290,7 @@ function HexEmblem({ cx, cy, r, uid }) {
   return (
     <g>
       <polygon
-        points={pts}
+        points={points}
         fill={`url(#${uid}-emblem)`}
         stroke={`url(#${uid}-ring)`}
         strokeWidth="3"
