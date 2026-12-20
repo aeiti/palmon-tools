@@ -65,7 +65,7 @@ export default function PalmiteAuras() {
     <div className="flex flex-col gap-6">
       <ToolPageHeader
         title="Palmite Auras"
-        subtitle="The Palmite Aura building: five gem colours across seven levels, four element Auras of 24 colour-locked slots each, and the linked + central skills they unlock. Fusion costs, level bonuses and every skill ladder."
+        subtitle="The Palmite Aura building: five gem colours across seven levels, four element Auras of 24 colour-locked slots each, and the linked + central effects they unlock. Fusion costs, level bonuses and every effect ladder."
       />
 
       {/* Overview */}
@@ -264,10 +264,10 @@ export default function PalmiteAuras() {
           <h2 className="h-section">The four Auras</h2>
           <p className="text-subtle">
             Each tree below shows its {SLOTS_PER_AURA} colour-locked slots in the
-            in-game shape. The numbered nodes are the three linked skills; the
-            ★ hexagon is the central active skill they power. Linked skills
-            scale with the level every linked Palmite reaches; the central skill
-            scales with the level every linked skill reaches. {CENTRAL_SKILL_ACTIVATION}
+            in-game shape. The numbered nodes are the three linked effects; the
+            ★ hexagon is the central active effect they power. Linked effects
+            scale with the level every linked Palmite reaches; the central effect
+            scales with the level every linked effect reaches. {CENTRAL_SKILL_ACTIVATION}
           </p>
         </div>
 
@@ -284,7 +284,7 @@ export default function PalmiteAuras() {
               <div className="flex min-w-0 flex-1 flex-col gap-3">
                 <div>
                   <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
-                    Linked skills
+                    Linked effects
                   </h4>
                   <ul className="flex flex-col gap-2">
                     {aura.linkedSkills.map((s) => (
@@ -298,7 +298,7 @@ export default function PalmiteAuras() {
                 </div>
                 <div>
                   <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
-                    Central skill
+                    Central effect
                   </h4>
                   <ul>
                     <SkillCard skill={aura.central} levelLabel="Linked Lvl" />
@@ -311,8 +311,8 @@ export default function PalmiteAuras() {
       </section>
 
       <p className="text-xs text-muted">
-        Source: {PALMITE_META.source}, plus in-game skill tooltips. Skill
-        ladders and the central-skill duration are from the live Water, Fire,
+        Source: {PALMITE_META.source}, plus in-game effect tooltips. Effect
+        ladders and the central-effect duration are from the live Water, Fire,
         Earth and Electric trees.
       </p>
     </div>
