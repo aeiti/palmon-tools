@@ -106,9 +106,6 @@ export default function PalmiteAuras() {
             >
               <GemDot colour={c.key} />
               <span className="font-medium text-fg">{c.label}</span>
-              {!c.official && (
-                <span className="text-xs text-muted">(descriptive)</span>
-              )}
             </li>
           ))}
         </ul>
@@ -223,7 +220,7 @@ export default function PalmiteAuras() {
               <ElementBadge element={aura.element} />
             </div>
             <div className="flex flex-col gap-4 lg:flex-row">
-              <div className="mx-auto w-full max-w-[260px] shrink-0 lg:mx-0">
+              <div className="mx-auto w-full max-w-[300px] shrink-0 lg:mx-0">
                 <AuraTree auraKey={aura.key} className="h-auto w-full" />
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-3">
