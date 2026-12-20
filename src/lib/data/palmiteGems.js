@@ -27,7 +27,7 @@ export const GEM_PALETTE = {
   },
 };
 
-// Level → cut name. Level 7 is provisional (no in-game capture yet).
+// Level → cut name.
 export const GEM_CUT_LABELS = {
   1: 'Raw crystal',
   2: 'Kite',
@@ -35,5 +35,28 @@ export const GEM_CUT_LABELS = {
   4: 'Round brilliant',
   5: 'Trillion',
   6: 'Princess',
-  7: 'Step cut',
+  7: 'Octagon brilliant',
 };
+
+// Octagonal brilliant (level 7): a radiant eight-point star cut, as the game
+// draws a maxed Palmite. Pure geometry so PalmiteGem and the AuraTree render the
+// identical shape. Returns the outer girdle + table octagons and the alternating
+// crown facets, each tagged with a palette shade key (light / mid / dark).
+export function octagonBrilliant(cx, cy, R) {
+  const outer = [];
+  const table = [];
+  for (let i = 0; i < 8; i += 1) {
+    const a = ((-90 + i * 45) * Math.PI) / 180;
+    outer.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]);
+    table.push([cx + 0.4 * R * Math.cos(a), cy + 0.4 * R * Math.sin(a)]);
+  }
+  const facets = [];
+  for (let i = 0; i < 8; i += 1) {
+    const j = (i + 1) % 8;
+    // Each sector splits into a bezel wedge and a star wedge; alternating the
+    // shades around the stone gives the pinwheel sparkle.
+    facets.push({ pts: [outer[i], outer[j], table[i]], shade: i % 2 === 0 ? 'light' : 'mid' });
+    facets.push({ pts: [outer[j], table[j], table[i]], shade: i % 2 === 0 ? 'mid' : 'dark' });
+  }
+  return { outer, table, facets };
+}

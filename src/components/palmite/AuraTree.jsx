@@ -1,4 +1,5 @@
 import { AURA_LAYOUTS } from './auraLayouts.js';
+import { octagonBrilliant } from '../../lib/data/palmiteGems.js';
 
 // Per-colour facet shades: table (top), light + mid (alternating crown facets),
 // dark (deepest facet / rim shadow), rim (bright girdle), glow (outer bloom).
@@ -25,13 +26,6 @@ const GEM = {
   },
 };
 
-// red/blue/green are cushion (round brilliant) gems; purple/amber are kite
-// (marquise) gems — matching how the game draws them.
-const CUT = {
-  red: 'cushion', blue: 'cushion', green: 'cushion',
-  amber: 'kite', purple: 'kite',
-};
-
 const ELEMENT = {
   water: { tint: '#3b9af0' },
   fire: { tint: '#ef5a3a' },
@@ -39,13 +33,12 @@ const ELEMENT = {
   electric: { tint: '#f5c23a' },
 };
 
-const R = 12; // cushion radius
-const KW = 10; // kite half-width
-const KH = 15; // kite half-height
+const R = 12; // gem radius
 
-// An SVG schematic of one Aura's slot tree: a faint element silhouette, branch
-// connector lines, the 24 faceted gems, three linked-skill nodes and the closed
-// central-skill emblem.
+// An SVG schematic of one Aura's slot tree, shown fully upgraded: a faint
+// element silhouette, branch connector lines, the 24 colour-locked gems (every
+// slot a maxed level-7 octagon brilliant), three linked-skill nodes and the
+// closed central-skill emblem.
 export default function AuraTree({ auraKey, className }) {
   const layout = AURA_LAYOUTS[auraKey];
   if (!layout) return null;
@@ -59,7 +52,7 @@ export default function AuraTree({ auraKey, className }) {
       viewBox={layout.viewBox}
       className={className}
       role="img"
-      aria-label={`${auraKey} Aura slot layout: 24 colour-locked gem slots along branches feeding three linked effects and a closed central effect emblem`}
+      aria-label={`${auraKey} Aura slot layout, fully upgraded: 24 colour-locked level-7 gem slots along branches feeding three linked effects and a closed central effect emblem`}
     >
       <defs>
         <filter id={`${uid}-glow`} x="-60%" y="-60%" width="220%" height="220%">
@@ -130,9 +123,9 @@ export default function AuraTree({ auraKey, className }) {
         />
       ))}
 
-      {/* 24 colour-locked faceted gems */}
+      {/* 24 colour-locked gems, every slot a maxed level-7 octagon brilliant */}
       {layout.slots.map(([x, y, colour], i) => (
-        <Gem key={`slot-${i}`} x={x} y={y} colour={colour} uid={uid} />
+        <StarGem key={`slot-${i}`} x={x} y={y} colour={colour} uid={uid} />
       ))}
 
       {/* three linked-skill nodes */}
@@ -168,34 +161,12 @@ export default function AuraTree({ auraKey, className }) {
 
 const pts = (arr) => arr.map((p) => p.map((n) => n.toFixed(2)).join(',')).join(' ');
 
-function Gem({ x, y, colour, uid }) {
+// A maxed level-7 gem: a radiant octagon brilliant tinted by the slot's locked
+// colour, with an outer glow, a girdle rim, a specular streak and a sparkle.
+// Geometry is shared with PalmiteGem so the tree and the cut ladder match.
+function StarGem({ x, y, colour, uid }) {
   const c = GEM[colour] ?? GEM.blue;
-  const cut = CUT[colour] ?? 'cushion';
-  return cut === 'kite' ? (
-    <KiteGem x={x} y={y} c={c} uid={uid} />
-  ) : (
-    <CushionGem x={x} y={y} c={c} uid={uid} />
-  );
-}
-
-// Round-brilliant cushion: octagonal girdle, 8 crown facets alternating two
-// shades, an octagonal table on top, a specular streak, and an outer glow.
-function CushionGem({ x, y, c, uid }) {
-  const outer = [];
-  const table = [];
-  for (let i = 0; i < 8; i += 1) {
-    const a = ((-90 + i * 45) * Math.PI) / 180;
-    outer.push([x + R * Math.cos(a), y + R * Math.sin(a)]);
-    table.push([x + 0.46 * R * Math.cos(a), y + 0.46 * R * Math.sin(a)]);
-  }
-  const crown = [];
-  for (let i = 0; i < 8; i += 1) {
-    const j = (i + 1) % 8;
-    crown.push({
-      points: pts([table[i], table[j], outer[j], outer[i]]),
-      fill: i % 2 === 0 ? c.light : c.mid,
-    });
-  }
+  const { outer, table, facets } = octagonBrilliant(x, y, R);
   return (
     <g>
       <circle
@@ -206,8 +177,8 @@ function CushionGem({ x, y, c, uid }) {
         opacity="0.5"
         filter={`url(#${uid}-glow)`}
       />
-      {crown.map((f, i) => (
-        <polygon key={i} points={f.points} fill={f.fill} />
+      {facets.map((f, i) => (
+        <polygon key={i} points={pts(f.pts)} fill={c[f.shade]} />
       ))}
       <polygon points={pts(table)} fill={c.table} />
       {/* girdle rim */}
@@ -225,49 +196,6 @@ function CushionGem({ x, y, c, uid }) {
         opacity="0.5"
       />
       <circle cx={x - 3} cy={y - 4} r="1.8" fill="#ffffff" opacity="0.85" />
-    </g>
-  );
-}
-
-// Marquise (kite) gem: a pointed four-sided stone split into four facets around
-// a small table, with a highlight and an outer glow.
-function KiteGem({ x, y, c, uid }) {
-  const top = [x, y - KH];
-  const right = [x + KW, y];
-  const bottom = [x, y + KH];
-  const left = [x - KW, y];
-  const ctr = [x, y];
-  const table = [
-    [x, y - KH * 0.4],
-    [x + KW * 0.4, y],
-    [x, y + KH * 0.4],
-    [x - KW * 0.4, y],
-  ];
-  return (
-    <g>
-      <ellipse
-        cx={x}
-        cy={y}
-        rx={KW + 1.5}
-        ry={KH + 1.5}
-        fill={c.glow}
-        opacity="0.45"
-        filter={`url(#${uid}-glow)`}
-      />
-      <polygon points={pts([top, right, ctr])} fill={c.mid} />
-      <polygon points={pts([top, left, ctr])} fill={c.light} />
-      <polygon points={pts([bottom, right, ctr])} fill={c.dark} />
-      <polygon points={pts([bottom, left, ctr])} fill={c.mid} />
-      <polygon points={pts(table)} fill={c.table} />
-      <polygon
-        points={pts([top, right, bottom, left])}
-        fill="none"
-        stroke={c.dark}
-        strokeWidth="1.3"
-        strokeLinejoin="round"
-      />
-      {/* highlight on the upper-left facet */}
-      <polygon points={pts([top, left, ctr])} fill="#ffffff" opacity="0.28" />
     </g>
   );
 }

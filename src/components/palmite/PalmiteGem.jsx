@@ -1,10 +1,10 @@
 import { useId } from 'react';
-import { GEM_PALETTE } from '../../lib/data/palmiteGems.js';
+import { GEM_PALETTE, octagonBrilliant } from '../../lib/data/palmiteGems.js';
 
 // A gem's cut is set by its level (1–7); its colour only tints it, exactly as
 // the in-game Fuse tray draws them:
 //   1 raw crystal shard · 2 kite · 3 rough nugget · 4 round brilliant ·
-//   5 trillion · 6 princess square · 7 step cut (provisional — no lv7 capture).
+//   5 trillion · 6 princess square · 7 octagon brilliant (radiant star).
 
 const P = (arr) => arr.map((p) => p.map((n) => n.toFixed(2)).join(',')).join(' ');
 
@@ -162,39 +162,20 @@ function Princess({ c }) {
   );
 }
 
-function StepCut({ c, R = 15 }) {
-  // Provisional lv7: a flat-top hexagonal step cut with two concentric steps.
-  const cx = 20;
-  const cy = 20;
-  const hex = (r) => {
-    const pts = [];
-    for (let i = 0; i < 6; i += 1) {
-      const a = ((-60 + i * 60) * Math.PI) / 180;
-      pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
-    }
-    return pts;
-  };
-  const o = hex(R);
-  const m = hex(R * 0.68);
-  const t = hex(R * 0.36);
-  const ringFacets = (a, b) =>
-    a.map((_, i) => {
-      const j = (i + 1) % a.length;
-      return P([a[i], a[j], b[j], b[i]]);
-    });
+function OctagonBrilliant({ c, R = 15 }) {
+  // lv7: a radiant octagonal brilliant — eight sectors of alternating facets
+  // around a bright octagonal table. Geometry is shared with the AuraTree.
+  const { outer, table, facets } = octagonBrilliant(20, 20, R);
   return (
     <g>
-      <polygon points={P(o)} fill={c.mid} />
-      {ringFacets(o, m).map((pts, i) => (
-        <polygon key={`r1-${i}`} points={pts} fill={i % 2 === 0 ? c.light : c.mid} />
+      <polygon points={P(outer)} fill={c.mid} />
+      {facets.map((f, i) => (
+        <polygon key={i} points={P(f.pts)} fill={c[f.shade]} />
       ))}
-      {ringFacets(m, t).map((pts, i) => (
-        <polygon key={`r2-${i}`} points={pts} fill={i % 2 === 0 ? c.mid : c.dark} />
-      ))}
-      <polygon points={P(t)} fill={c.table} />
-      <polygon points={P(o)} fill="none" stroke={c.dark} strokeWidth="1.1" strokeLinejoin="round" />
-      <polygon points={P([o[4], o[5], m[5], m[4]])} fill="#fff" opacity="0.4" />
-      <circle cx={cx - 3} cy={cy - 4} r="1.6" fill="#fff" opacity="0.85" />
+      <polygon points={P(table)} fill={c.table} />
+      <polygon points={P(outer)} fill="none" stroke={c.dark} strokeWidth="1.1" strokeLinejoin="round" />
+      <polygon points={P([outer[7], outer[0], table[0], table[7]])} fill="#fff" opacity="0.4" />
+      <circle cx="16" cy="15" r="1.8" fill="#fff" opacity="0.85" />
     </g>
   );
 }
@@ -206,7 +187,7 @@ const CUTS = {
   4: RoundBrilliant,
   5: Trillion,
   6: Princess,
-  7: StepCut,
+  7: OctagonBrilliant,
 };
 
 // A single Palmite gem: its cut is set by `level` (1–7), its tint by `colour`
