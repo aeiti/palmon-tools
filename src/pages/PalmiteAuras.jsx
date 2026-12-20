@@ -1,6 +1,9 @@
+import { Fragment } from 'react';
 import ToolPageHeader from '../components/ui/ToolPageHeader.jsx';
 import { ElementBadge } from '../components/palmon/Badges.jsx';
 import AuraTree from '../components/palmite/AuraTree.jsx';
+import PalmiteGem from '../components/palmite/PalmiteGem.jsx';
+import { GEM_CUT_LABELS } from '../lib/data/palmiteGems.js';
 import {
   AURAS,
   CENTRAL_SKILL_ACTIVATION,
@@ -9,6 +12,7 @@ import {
   LEVEL_ROWS,
   PALMITE_COLOURS,
   PALMITE_LEVEL,
+  PALMITE_LEVELS,
   PALMITE_META,
   RECYCLE,
   SLOT_ATTRIBUTES,
@@ -110,6 +114,43 @@ export default function PalmiteAuras() {
             </li>
           ))}
         </ul>
+
+        {/* Every gem: five colours × seven levels. The cut is set by level, the
+            tint by colour — exactly as the in-game Fuse tray shows them. */}
+        <section className="panel panel-body overflow-x-auto">
+          <div className="grid min-w-[560px] grid-cols-[auto_repeat(7,1fr)] items-center gap-x-1 gap-y-1.5 text-center">
+            <div aria-hidden="true" />
+            {PALMITE_LEVELS.map((lvl) => (
+              <div key={lvl} className="leading-tight">
+                <div className="text-xs font-semibold text-subtle">Lv{lvl}</div>
+                <div className="text-[10px] text-muted">
+                  {GEM_CUT_LABELS[lvl]}
+                  {lvl === 7 ? '*' : ''}
+                </div>
+              </div>
+            ))}
+            {PALMITE_COLOURS.map((c) => (
+              <Fragment key={c.key}>
+                <div className="pr-2 text-right text-xs font-medium text-fg">
+                  {c.label}
+                </div>
+                {PALMITE_LEVELS.map((lvl) => (
+                  <div key={lvl} className="flex items-center justify-center">
+                    <PalmiteGem
+                      level={lvl}
+                      colour={c.key}
+                      size={40}
+                      title={`Level ${lvl} ${c.label} Palmite`}
+                    />
+                  </div>
+                ))}
+              </Fragment>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-muted">
+            * Level 7 cut is a best guess — no in-game capture yet.
+          </p>
+        </section>
 
         <section className="panel overflow-x-auto">
           <table className="w-full text-sm">
