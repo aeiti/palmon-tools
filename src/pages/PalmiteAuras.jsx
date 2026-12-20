@@ -1,0 +1,265 @@
+import ToolPageHeader from '../components/ui/ToolPageHeader.jsx';
+import { ElementBadge } from '../components/palmon/Badges.jsx';
+import AuraTree from '../components/palmite/AuraTree.jsx';
+import {
+  AURAS,
+  CENTRAL_SKILL_ACTIVATION,
+  COLOUR_BY_KEY,
+  CONFIRMED_SLOT_ATTRIBUTES,
+  FUSION_RATIO,
+  LEVEL_ROWS,
+  PALMITE_COLOURS,
+  PALMITE_LEVEL,
+  PALMITE_META,
+  RECYCLE,
+  SLOTS_BY_COLOUR,
+  SLOTS_PER_AURA,
+  SYSTEM_RULES,
+} from '../lib/data/palmiteAuras.js';
+
+const fmt = (n) => n.toLocaleString();
+
+function GemDot({ colour, size = 14 }) {
+  const meta = COLOUR_BY_KEY[colour];
+  return (
+    <span
+      className="inline-block shrink-0 rounded-full ring-1 ring-black/40"
+      style={{ width: size, height: size, backgroundColor: meta?.hex }}
+      aria-hidden="true"
+    />
+  );
+}
+
+// One linked or central skill: flavour, effect, and the level→value ladder.
+function SkillCard({ skill, levelLabel }) {
+  const levels = Object.keys(skill.byLevel).map(Number);
+  return (
+    <li className="panel p-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <h4 className="font-semibold text-fg">{skill.name}</h4>
+        <span className="text-xs italic text-muted">{skill.flavour}</span>
+      </div>
+      <p className="mt-1 text-sm text-subtle">{skill.effect}</p>
+      <div className="mt-2 flex flex-wrap gap-1.5">
+        {levels.map((lvl) => (
+          <span
+            key={lvl}
+            className="rounded bg-line px-2 py-0.5 text-xs tabular-nums text-fg/90"
+          >
+            {levelLabel} {lvl}:{' '}
+            <span className="font-semibold">{skill.byLevel[lvl]}%</span>
+          </span>
+        ))}
+      </div>
+    </li>
+  );
+}
+
+export default function PalmiteAuras() {
+  return (
+    <div className="flex flex-col gap-6">
+      <ToolPageHeader
+        title="Palmite Auras"
+        subtitle="The Palmite Aura building: five gem colours across seven levels, four element Auras of 24 colour-locked slots each, and the linked + central skills they unlock. Fusion costs, level bonuses and every skill ladder."
+      />
+
+      {/* Overview */}
+      <section className="flex flex-col gap-3">
+        <div>
+          <h2 className="h-section">How it works</h2>
+          <p className="text-subtle">
+            Introduced in {PALMITE_META.introducedSeason}. Three tabs —{' '}
+            {PALMITE_META.tabs.join(', ')} — manage socketing, fusing and
+            dismantling. The building door holds the four element Auras below,
+            plus two padlocked positions with no shown unlock.
+          </p>
+        </div>
+        <section className="panel">
+          <ol className="panel-body list-decimal divide-y divide-line pl-5 marker:text-muted">
+            {SYSTEM_RULES.map((rule, i) => (
+              <li key={i} className="py-2 pl-1 text-sm text-subtle">
+                {rule}
+              </li>
+            ))}
+          </ol>
+        </section>
+      </section>
+
+      {/* Colours + levels + fusion */}
+      <section className="flex flex-col gap-3">
+        <div>
+          <h2 className="h-section">Palmites: colours, levels &amp; fusion</h2>
+          <p className="text-subtle">
+            Five colours, seven levels. Fuse {FUSION_RATIO} Palmites of one
+            colour and level into one of the next level — so a Lvl-n gem costs{' '}
+            {FUSION_RATIO}
+            <sup>n−1</sup> Lvl-1 gems of its colour. Every colour costs the
+            same. {RECYCLE.direction}
+          </p>
+        </div>
+
+        <ul className="flex flex-wrap gap-2">
+          {PALMITE_COLOURS.map((c) => (
+            <li
+              key={c.key}
+              className="flex items-center gap-2 rounded-card border border-line bg-surface px-3 py-1.5 text-sm"
+            >
+              <GemDot colour={c.key} />
+              <span className="font-medium text-fg">{c.label}</span>
+              {!c.official && (
+                <span className="text-xs text-muted">(descriptive)</span>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <section className="panel overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-line text-left text-muted">
+                <th className="px-3 py-2 font-medium">Level</th>
+                <th className="px-3 py-2 text-right font-medium">
+                  Attribute bonus
+                </th>
+                <th className="px-3 py-2 text-right font-medium">
+                  Cost in Lvl-1 gems
+                </th>
+                <th className="px-3 py-2 text-right font-medium">
+                  Gems of this level → Lvl 7
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {LEVEL_ROWS.map((r) => (
+                <tr key={r.level}>
+                  <td className="px-3 py-2 font-semibold text-fg">
+                    Lvl {r.level}
+                  </td>
+                  <td className="px-3 py-2 text-right tabular-nums text-fg">
+                    +{r.bonusPct}%
+                  </td>
+                  <td className="px-3 py-2 text-right tabular-nums text-subtle">
+                    {fmt(r.lvl1Cost)}
+                  </td>
+                  <td className="px-3 py-2 text-right tabular-nums text-subtle">
+                    {r.directToMax == null ? '—' : fmt(r.directToMax)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+        <p className="text-xs text-muted">
+          A full tree of 24 Lvl-7 gems is Palmite Level {PALMITE_LEVEL.max} (
+          {SLOTS_PER_AURA} slots × 7).
+        </p>
+      </section>
+
+      {/* Slots */}
+      <section className="flex flex-col gap-3">
+        <div>
+          <h2 className="h-section">Slots &amp; attributes</h2>
+          <p className="text-subtle">
+            Each Aura has the same {SLOTS_PER_AURA} slots, one colour per slot.
+            A slot sets the attribute type; the socketed gem&apos;s level sets
+            the value. Each attribute line names the Aura&apos;s element, e.g.
+            &ldquo;Water Palmon&apos;s Attack&rdquo;.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-4">
+          <div className="panel flex-1 p-3">
+            <h3 className="mb-2 text-sm font-semibold text-fg">
+              Slots by colour
+            </h3>
+            <ul className="flex flex-col gap-1.5 text-sm">
+              {Object.entries(SLOTS_BY_COLOUR).map(([colour, n]) => (
+                <li key={colour} className="flex items-center gap-2">
+                  <GemDot colour={colour} />
+                  <span className="text-fg">{COLOUR_BY_KEY[colour]?.label}</span>
+                  <span className="ml-auto tabular-nums text-subtle">
+                    ×{n}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="panel flex-1 p-3">
+            <h3 className="mb-2 text-sm font-semibold text-fg">
+              Confirmed slot attributes
+            </h3>
+            <ul className="flex flex-col gap-1.5 text-sm">
+              {CONFIRMED_SLOT_ATTRIBUTES.map((s) => (
+                <li key={s.colour} className="flex items-center gap-2">
+                  <GemDot colour={s.colour} />
+                  <span className="text-subtle">{s.attribute}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-muted">
+              Only three slots were opened in-game, so the full colour →
+              attribute map isn&apos;t settled.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* The four auras */}
+      <section className="flex flex-col gap-4">
+        <div>
+          <h2 className="h-section">The four Auras</h2>
+          <p className="text-subtle">
+            Each tree below shows its {SLOTS_PER_AURA} colour-locked slots in the
+            in-game shape. The numbered nodes are the three linked skills; the
+            ★ hexagon is the central active skill they power. Linked skills
+            scale with the level every linked Palmite reaches; the central skill
+            scales with the level every linked skill reaches. {CENTRAL_SKILL_ACTIVATION}
+          </p>
+        </div>
+
+        {AURAS.map((aura) => (
+          <article key={aura.key} className="panel p-4">
+            <div className="mb-3 flex items-center gap-2">
+              <h3 className="text-lg font-semibold text-fg">{aura.name}</h3>
+              <ElementBadge element={aura.element} />
+            </div>
+            <div className="flex flex-col gap-4 lg:flex-row">
+              <div className="mx-auto w-full max-w-[260px] shrink-0 lg:mx-0">
+                <AuraTree auraKey={aura.key} className="h-auto w-full" />
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col gap-3">
+                <div>
+                  <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
+                    Linked skills
+                  </h4>
+                  <ul className="flex flex-col gap-2">
+                    {aura.linkedSkills.map((s) => (
+                      <SkillCard
+                        key={s.name}
+                        skill={s}
+                        levelLabel="Palmite Lvl"
+                      />
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
+                    Central skill
+                  </h4>
+                  <ul>
+                    <SkillCard skill={aura.central} levelLabel="Linked Lvl" />
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <p className="text-xs text-muted">
+        Source: {PALMITE_META.source}, plus in-game skill tooltips. Skill
+        ladders and the central-skill duration are from the live Water, Fire,
+        Earth and Electric trees.
+      </p>
+    </div>
+  );
+}

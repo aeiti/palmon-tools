@@ -120,6 +120,15 @@ export const TOOLS = [
     page: lazy(() => import('./pages/Evolutions.jsx')),
   },
   {
+    key: 'palmiteAuras',
+    path: ROUTES.palmiteAuras,
+    label: 'Palmite Auras',
+    description:
+      'The Palmite Aura building: gem colours and levels, fusion costs, the 24-slot element trees, and every linked and central skill ladder.',
+    section: SECTIONS.REFERENCE,
+    page: lazy(() => import('./pages/PalmiteAuras.jsx')),
+  },
+  {
     key: 'skills',
     path: ROUTES.skills,
     label: 'Skills',
