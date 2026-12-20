@@ -1,216 +1,16 @@
-// Slot geometry for each Aura's tree, transcribed from the in-game screens so
-// the reference diagram reads like the real thing: a flame, a triangle, a
-// lightning trident in a ring, and Water's three stacked swirls. Each slot is
-// [x, y, colour] in a 320×520 viewBox. Counts per Aura are 6 purple, 6 amber,
-// 4 red, 4 blue, 4 green = 24.
+// Slot geometry for an Aura's tree. Every Aura has the same gem counts — 6
+// purple, 6 amber, 4 red, 4 blue, 4 green = 24 — so for now all four share the
+// Water layout (three stacked swirls) for a clean, consistent look; the
+// per-element branch layouts (flame, triangle, lightning trident) need more
+// work before they're restored, and their history is in git.
 //
 // `silhouette` is the faint element glyph behind the slots; `rings` are faint
-// concentric circles (the flame's swirl, the trident's ring). `connectors` are
+// concentric circles; `glyphs` are stroke-only spiral guides. `connectors` are
 // the branch lines drawn behind the gems — each a polyline of [x, y] points —
 // that tie the slots along a branch down to the three linked-skill nodes. The
 // nodes feed the closed central-skill emblem. `colour` keys match the gem
-// palette in AuraTree.jsx.
-
-const electric = {
-  key: 'electric',
-  viewBox: '0 0 320 510',
-  silhouette:
-    'M160 56 L190 150 L152 150 L176 252 L132 252 L160 362 L150 262 L188 262 L160 150 L198 150 Z',
-  rings: [[160, 214, 142]],
-  slots: [
-    [140, 70, 'blue'],
-    [180, 70, 'blue'],
-    [160, 112, 'blue'],
-    [160, 154, 'blue'],
-    [160, 210, 'purple'],
-    [160, 264, 'amber'],
-    [160, 318, 'purple'],
-    [160, 372, 'amber'],
-    [96, 120, 'red'],
-    [60, 150, 'red'],
-    [100, 178, 'red'],
-    [134, 150, 'red'],
-    [224, 120, 'green'],
-    [260, 150, 'green'],
-    [220, 178, 'green'],
-    [186, 150, 'green'],
-    [74, 230, 'purple'],
-    [86, 292, 'amber'],
-    [100, 352, 'purple'],
-    [116, 404, 'amber'],
-    [246, 230, 'purple'],
-    [234, 292, 'amber'],
-    [220, 352, 'purple'],
-    [204, 404, 'amber'],
-  ],
-  connectors: [
-    [[140, 70], [160, 112]],
-    [[180, 70], [160, 112]],
-    [[160, 112], [160, 154], [160, 210], [160, 264], [160, 318], [160, 372], [160, 428]],
-    [[60, 150], [96, 120]],
-    [[96, 120], [134, 150]],
-    [[134, 150], [100, 178]],
-    [[134, 150], [160, 154]],
-    [[100, 178], [74, 230]],
-    [[74, 230], [86, 292]],
-    [[86, 292], [100, 352]],
-    [[100, 352], [116, 404]],
-    [[116, 404], [116, 428]],
-    [[260, 150], [224, 120]],
-    [[224, 120], [186, 150]],
-    [[186, 150], [220, 178]],
-    [[186, 150], [160, 154]],
-    [[220, 178], [246, 230]],
-    [[246, 230], [234, 292]],
-    [[234, 292], [220, 352]],
-    [[220, 352], [204, 404]],
-    [[204, 404], [204, 428]],
-    [[116, 428], [160, 484]],
-    [[160, 428], [160, 484]],
-    [[204, 428], [160, 484]],
-  ],
-  skills: {
-    links: [
-      [116, 428],
-      [160, 428],
-      [204, 428],
-    ],
-    central: [160, 484],
-  },
-};
-
-const fire = {
-  key: 'fire',
-  viewBox: '0 0 320 550',
-  silhouette:
-    'M160 46 C110 118 84 172 108 244 C122 292 150 324 160 366 C170 324 198 292 212 244 C236 172 210 118 160 46 Z',
-  rings: [
-    [160, 300, 22],
-    [160, 300, 38],
-    [160, 300, 54],
-  ],
-  slots: [
-    [160, 46, 'blue'],
-    [160, 94, 'blue'],
-    [160, 142, 'blue'],
-    [160, 190, 'blue'],
-    [160, 246, 'purple'],
-    [160, 302, 'amber'],
-    [160, 358, 'purple'],
-    [160, 414, 'amber'],
-    [108, 116, 'red'],
-    [144, 152, 'red'],
-    [108, 188, 'red'],
-    [72, 152, 'red'],
-    [212, 116, 'green'],
-    [176, 152, 'green'],
-    [212, 188, 'green'],
-    [248, 152, 'green'],
-    [78, 250, 'purple'],
-    [74, 318, 'amber'],
-    [100, 384, 'purple'],
-    [122, 430, 'amber'],
-    [242, 250, 'purple'],
-    [246, 318, 'amber'],
-    [220, 384, 'purple'],
-    [198, 430, 'amber'],
-  ],
-  connectors: [
-    [[160, 46], [160, 94], [160, 142], [160, 190], [160, 246], [160, 302], [160, 358], [160, 414], [160, 470]],
-    [[108, 116], [144, 152]],
-    [[144, 152], [108, 188]],
-    [[108, 188], [72, 152]],
-    [[72, 152], [108, 116]],
-    [[144, 152], [160, 142]],
-    [[108, 188], [78, 250]],
-    [[78, 250], [74, 318]],
-    [[74, 318], [100, 384]],
-    [[100, 384], [122, 430]],
-    [[122, 430], [118, 470]],
-    [[212, 116], [176, 152]],
-    [[176, 152], [212, 188]],
-    [[212, 188], [248, 152]],
-    [[248, 152], [212, 116]],
-    [[248, 152], [160, 142]],
-    [[212, 188], [242, 250]],
-    [[242, 250], [246, 318]],
-    [[246, 318], [220, 384]],
-    [[220, 384], [198, 430]],
-    [[198, 430], [202, 470]],
-    [[118, 470], [160, 520]],
-    [[160, 470], [160, 520]],
-    [[202, 470], [160, 520]],
-  ],
-  skills: {
-    links: [
-      [118, 470],
-      [160, 470],
-      [202, 470],
-    ],
-    central: [160, 520],
-  },
-};
-
-const earth = {
-  key: 'earth',
-  viewBox: '0 0 330 470',
-  silhouette:
-    'M165 66 L286 436 L44 436 Z M165 128 L252 418 L78 418 Z',
-  rings: [],
-  slots: [
-    [165, 64, 'blue'],
-    [138, 120, 'blue'],
-    [116, 178, 'blue'],
-    [94, 236, 'blue'],
-    [165, 144, 'amber'],
-    [214, 178, 'amber'],
-    [238, 248, 'amber'],
-    [76, 298, 'amber'],
-    [112, 356, 'amber'],
-    [218, 356, 'amber'],
-    [192, 120, 'purple'],
-    [262, 330, 'purple'],
-    [58, 358, 'purple'],
-    [250, 386, 'purple'],
-    [46, 432, 'purple'],
-    [284, 432, 'purple'],
-    [104, 378, 'red'],
-    [86, 432, 'red'],
-    [122, 432, 'red'],
-    [158, 432, 'red'],
-    [226, 378, 'green'],
-    [172, 432, 'green'],
-    [208, 432, 'green'],
-    [244, 432, 'green'],
-  ],
-  connectors: [
-    [[165, 64], [138, 120], [116, 178], [94, 236], [76, 298], [58, 358], [46, 432]],
-    [[165, 64], [192, 120], [214, 178], [238, 248], [262, 330], [284, 432]],
-    [[46, 432], [86, 432], [122, 432], [158, 432]],
-    [[172, 432], [208, 432], [244, 432], [284, 432]],
-    [[165, 64], [165, 144]],
-    [[165, 144], [165, 218]],
-    [[165, 218], [165, 298]],
-    [[104, 378], [86, 432]],
-    [[104, 378], [112, 356]],
-    [[112, 356], [118, 306]],
-    [[118, 306], [165, 298]],
-    [[226, 378], [244, 432]],
-    [[226, 378], [218, 356]],
-    [[218, 356], [212, 306]],
-    [[212, 306], [165, 298]],
-    [[262, 330], [250, 386]],
-    [[250, 386], [244, 432]],
-  ],
-  skills: {
-    links: [
-      [118, 306],
-      [165, 218],
-      [212, 306],
-    ],
-    central: [165, 298],
-  },
-};
+// palette in AuraTree.jsx. The element tint comes from AuraTree's own per-key
+// map, so each Aura keeps its own colour over the shared geometry.
 
 // Water: three ring-clusters (top → middle → bottom), each eight gems around a
 // spiral glyph — four of the cluster's signature colour plus two purple and two
@@ -291,4 +91,10 @@ const water = {
   },
 };
 
-export const AURA_LAYOUTS = { water, fire, earth, electric };
+// All four Auras default to the Water layout for now (see the file header).
+export const AURA_LAYOUTS = {
+  water,
+  fire: water,
+  earth: water,
+  electric: water,
+};
