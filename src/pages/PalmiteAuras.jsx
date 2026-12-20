@@ -5,13 +5,14 @@ import {
   AURAS,
   CENTRAL_SKILL_ACTIVATION,
   COLOUR_BY_KEY,
-  CONFIRMED_SLOT_ATTRIBUTES,
   FUSION_RATIO,
   LEVEL_ROWS,
   PALMITE_COLOURS,
   PALMITE_LEVEL,
   PALMITE_META,
   RECYCLE,
+  SLOT_ATTRIBUTES,
+  SLOT_STAT_BY_COLOUR,
   SLOTS_BY_COLOUR,
   SLOTS_PER_AURA,
   SYSTEM_RULES,
@@ -106,9 +107,6 @@ export default function PalmiteAuras() {
             >
               <GemDot colour={c.key} />
               <span className="font-medium text-fg">{c.label}</span>
-              {!c.official && (
-                <span className="text-xs text-muted">(descriptive)</span>
-              )}
             </li>
           ))}
         </ul>
@@ -160,45 +158,61 @@ export default function PalmiteAuras() {
         <div>
           <h2 className="h-section">Slots &amp; attributes</h2>
           <p className="text-subtle">
-            Each Aura has the same {SLOTS_PER_AURA} slots, one colour per slot.
-            A slot sets the attribute type; the socketed gem&apos;s level sets
-            the value. Each attribute line names the Aura&apos;s element, e.g.
+            Each Aura has the same {SLOTS_PER_AURA} slots. A slot fixes both a
+            gem colour and an attribute; the socketed gem&apos;s level sets the
+            value. There are nine attributes in all — each of Attack, Defense
+            and HP flat, plus the same three while attacking Camps and while
+            defending your Camp. Every line names the Aura&apos;s element, e.g.
             &ldquo;Water Palmon&apos;s Attack&rdquo;.
           </p>
         </div>
         <div className="flex flex-wrap gap-4">
           <div className="panel flex-1 p-3">
             <h3 className="mb-2 text-sm font-semibold text-fg">
-              Slots by colour
+              Colours &amp; their stat
             </h3>
             <ul className="flex flex-col gap-1.5 text-sm">
-              {Object.entries(SLOTS_BY_COLOUR).map(([colour, n]) => (
+              {SLOT_STAT_BY_COLOUR.map(({ colour, stat, kind }) => (
                 <li key={colour} className="flex items-center gap-2">
                   <GemDot colour={colour} />
                   <span className="text-fg">{COLOUR_BY_KEY[colour]?.label}</span>
-                  <span className="ml-auto tabular-nums text-subtle">
-                    ×{n}
+                  <span className="text-subtle">— {stat}</span>
+                  <span className="ml-auto flex items-center gap-2 text-subtle">
+                    <span className="text-xs text-muted">
+                      {kind === 'flat' ? 'flat' : 'conditional'}
+                    </span>
+                    <span className="tabular-nums">×{SLOTS_BY_COLOUR[colour]}</span>
                   </span>
                 </li>
               ))}
             </ul>
+            <p className="mt-2 text-xs text-muted">
+              Red, blue and green are always conditional; purple and amber carry
+              the flat stats.
+            </p>
           </div>
           <div className="panel flex-1 p-3">
             <h3 className="mb-2 text-sm font-semibold text-fg">
-              Confirmed slot attributes
+              The nine attributes
             </h3>
-            <ul className="flex flex-col gap-1.5 text-sm">
-              {CONFIRMED_SLOT_ATTRIBUTES.map((s) => (
-                <li key={s.colour} className="flex items-center gap-2">
-                  <GemDot colour={s.colour} />
-                  <span className="text-subtle">{s.attribute}</span>
+            <ul className="flex flex-col gap-2 text-sm">
+              {SLOT_ATTRIBUTES.map((g) => (
+                <li key={g.group}>
+                  <div className="font-medium text-fg">{g.group}</div>
+                  <div className="mt-0.5 flex flex-wrap gap-1.5">
+                    {g.stats.map((s) => (
+                      <span
+                        key={s}
+                        className="rounded bg-line px-2 py-0.5 text-xs text-fg/90"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-0.5 text-xs text-muted">{g.note}</div>
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-xs text-muted">
-              Only three slots were opened in-game, so the full colour →
-              attribute map isn&apos;t settled.
-            </p>
           </div>
         </div>
       </section>
@@ -223,7 +237,7 @@ export default function PalmiteAuras() {
               <ElementBadge element={aura.element} />
             </div>
             <div className="flex flex-col gap-4 lg:flex-row">
-              <div className="mx-auto w-full max-w-[260px] shrink-0 lg:mx-0">
+              <div className="mx-auto w-full max-w-[300px] shrink-0 lg:mx-0">
                 <AuraTree auraKey={aura.key} className="h-auto w-full" />
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-3">

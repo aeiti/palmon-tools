@@ -80,14 +80,38 @@ export const SLOTS_BY_COLOUR = {
 };
 export const SLOTS_PER_AURA = 24;
 
-// Confirmed slot→attribute pairings (from the three opened slot popups). The
-// attribute line names the Aura's element, e.g. "Water Palmon's Attack". Only
-// three of the colours were opened, so the full colour→attribute map is not
-// settled.
-export const CONFIRMED_SLOT_ATTRIBUTES = [
-  { colour: 'purple', attribute: 'Attack' },
-  { colour: 'amber', attribute: 'HP' },
-  { colour: 'blue', attribute: 'Defense (when attacking a Camp)' },
+// Each slot carries both a gem-colour requirement and a fixed attribute. The
+// attribute is per-slot, not per-colour, but across a tree the colours line up
+// with stats: red = Attack, blue = Defense, green = HP — all conditional ("while
+// attacking Camps" / "while defending your Camp") — while purple and amber carry
+// the three flat (always-on) stats. Every attribute line names the Aura's
+// element, e.g. "Water Palmon's Attack". Read from the slot popups (2026-12-19).
+export const SLOT_STAT_BY_COLOUR = [
+  { colour: 'red', stat: 'Attack', kind: 'conditional' },
+  { colour: 'blue', stat: 'Defense', kind: 'conditional' },
+  { colour: 'green', stat: 'HP', kind: 'conditional' },
+  { colour: 'purple', stat: 'Attack / Defense / HP', kind: 'flat' },
+  { colour: 'amber', stat: 'Attack / Defense / HP', kind: 'flat' },
+];
+
+// The nine distinct slot attributes, grouped by condition. Each of the three
+// stats (Attack, Defense, HP) appears flat and in both Camp conditions.
+export const SLOT_ATTRIBUTES = [
+  {
+    group: 'Flat (always on)',
+    note: 'The twelve purple + amber slots, split across the three stats.',
+    stats: ['Attack', 'Defense', 'HP'],
+  },
+  {
+    group: 'While attacking Camps',
+    note: 'Red = Attack, blue = Defense, green = HP.',
+    stats: ['Attack', 'Defense', 'HP'],
+  },
+  {
+    group: 'While defending your Camp',
+    note: 'Red = Attack, blue = Defense, green = HP.',
+    stats: ['Attack', 'Defense', 'HP'],
+  },
 ];
 
 // Palmite Level = the sum of the levels of every Palmite socketed in an Aura;
