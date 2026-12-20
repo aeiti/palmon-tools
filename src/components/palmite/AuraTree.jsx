@@ -59,7 +59,7 @@ export default function AuraTree({ auraKey, className }) {
       viewBox={layout.viewBox}
       className={className}
       role="img"
-      aria-label={`${auraKey} Aura slot layout: 24 colour-locked gem slots along branches feeding three linked skills and a closed central skill emblem`}
+      aria-label={`${auraKey} Aura slot layout: 24 colour-locked gem slots along branches feeding three linked effects and a closed central effect emblem`}
     >
       <defs>
         <filter id={`${uid}-glow`} x="-60%" y="-60%" width="220%" height="220%">
