@@ -33,6 +33,9 @@ export function palmonSpeciesUrl(speciesKey) {
 // Old top-level URLs we keep redirecting from. Add new aliases here as the
 // site grows so bookmarks don't break.
 export const LEGACY_REDIRECTS = [
+  // Planner is unregistered for now (not ready for others); keep its state
+  // and engine, just send the old URL home so bookmarks don't 404.
+  { from: ROUTES.planner, to: ROUTES.home },
   { from: '/palmon', to: ROUTES.roster },
   { from: '/resources', to: ROUTES.inventoryResources },
   { from: '/speedups', to: ROUTES.inventorySpeedups },
