@@ -125,7 +125,6 @@ export default function PalmiteAuras() {
                 <div className="text-xs font-semibold text-subtle">Lv{lvl}</div>
                 <div className="text-[10px] text-muted">
                   {GEM_CUT_LABELS[lvl]}
-                  {lvl === 7 ? '*' : ''}
                 </div>
               </div>
             ))}
@@ -147,9 +146,6 @@ export default function PalmiteAuras() {
               </Fragment>
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted">
-            * Level 7 cut is a best guess — no in-game capture yet.
-          </p>
         </section>
 
         <section className="panel overflow-x-auto">
