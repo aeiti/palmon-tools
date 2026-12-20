@@ -1,4 +1,5 @@
 import { ElementBadge } from '../components/palmon/Badges.jsx';
+import CounterWheel from '../components/palmon/CounterWheel.jsx';
 import ToolPageHeader from '../components/ui/ToolPageHeader.jsx';
 import { ELEMENTS } from '../lib/data/palmon.js';
 import {
@@ -27,6 +28,13 @@ export default function TypeChart() {
             Countering deals {COUNTER_BONUS.damageDealtPct > 0 ? '+' : ''}
             {COUNTER_BONUS.damageDealtPct}% damage and takes{' '}
             {COUNTER_BONUS.damageTakenPct}% damage against the element it beats.
+          </p>
+        </div>
+
+        <div className="panel p-4 sm:px-6">
+          <CounterWheel />
+          <p className="mt-2 text-center text-xs text-muted">
+            Each arrow points from the element to the one it beats.
           </p>
         </div>
 
