@@ -15,6 +15,7 @@ export const ROUTES = {
   inventoryResources: '/inventory/resources',
   inventorySpeedups: '/inventory/speedups',
   mounts: '/mounts',
+  mountTracker: '/mount-tracker',
   notes: '/notes',
   palmiteAuras: '/palmite-auras',
   palmonSpecies: '/palmon/species/:speciesKey',

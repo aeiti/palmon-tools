@@ -17,6 +17,12 @@
 export const MOUNT_LEVEL_INPUT_MAX = 999;
 export const MAX_MOUNT_SKILL_LEVEL = 5;
 
+// The highest mount level the game displays, read off two orange mounts'
+// Stable banners (confirmed in palmon-data, read 2026-11-01). Each level has
+// five sub-steps, shown in-game as "Lvl 100-5". Display-only — not a clamp;
+// MOUNT_LEVEL_INPUT_MAX above is the (generous) input bound.
+export const MAX_MOUNT_LEVEL_DISPLAY = 'Lvl 100-5';
+
 // Mount level at which each successive skill level becomes active. Index 0
 // is the threshold for skill level 1, index 4 for skill level 5.
 export const MOUNT_SKILL_LEVEL_THRESHOLDS = [10, 30, 50, 70, 100];
