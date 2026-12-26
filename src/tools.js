@@ -66,13 +66,13 @@ export const TOOLS = [
     page: lazy(() => import('./pages/Inventory.jsx')),
   },
   {
-    key: 'mounts',
-    path: ROUTES.mounts,
-    label: 'Mounts',
+    key: 'mountTracker',
+    path: ROUTES.mountTracker,
+    label: 'Mount Tracker',
     description:
-      'Track each mount’s level and see its skill effects at every tier.',
+      'Track each mount’s level and power per profile, and see which skill tier it has reached.',
     section: SECTIONS.PROFILE,
-    page: lazy(() => import('./pages/Mounts.jsx')),
+    page: lazy(() => import('./pages/MountTracker.jsx')),
   },
   {
     key: 'notes',
@@ -120,13 +120,13 @@ export const TOOLS = [
     page: lazy(() => import('./pages/PalmiteAuras.jsx')),
   },
   {
-    key: 'mountReference',
-    path: ROUTES.mountReference,
-    label: 'Mount Reference',
+    key: 'mounts',
+    path: ROUTES.mounts,
+    label: 'Mounts',
     description:
       'Every mount in the Stable and its skill effects at all five tiers, with the mount levels each tier unlocks at.',
     section: SECTIONS.REFERENCE,
-    page: lazy(() => import('./pages/MountReference.jsx')),
+    page: lazy(() => import('./pages/Mounts.jsx')),
   },
   {
     key: 'skills',

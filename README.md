@@ -20,8 +20,8 @@ Everything you enter is saved to your browser's `localStorage`. Nothing is sent 
   - **Other Inventory** — miscellaneous items.
   - **Resource Inventory** — resource chests and on-hand resources.
   - **Speedup Inventory** — speedups by category (Universal, Construction, Research, Training, Healing) with a target-time checker.
-- **Mount Reference** — every mount in the Stable and its skill effects at all five tiers, with the mount levels (10 / 30 / 50 / 70 / 100) each tier unlocks at.
-- **Mounts** — track each mount's level and power per profile, and see which skill tier it has reached.
+- **Mount Tracker** — track each mount's level and power per profile, and see which skill tier it has reached.
+- **Mounts** — every mount in the Stable and its skill effects at all five tiers, with the mount levels (10 / 30 / 50 / 70 / 100) each tier unlocks at.
 - **Notes** — per-profile free-form journal entries, categorized (player / event / item / palmon / building / other) with an optional link to a Palmon species or building.
 - **Planner** — schedule queue starts, speedup burns, and cooldown pops around the Guild Duel week and the Front of the Pack rotation, surfacing double-dip windows where both systems score at once.
 - **Roster** — your Palmon roster: level, stars, squad, equipment, skills, traits.
