@@ -120,6 +120,15 @@ export const TOOLS = [
     page: lazy(() => import('./pages/PalmiteAuras.jsx')),
   },
   {
+    key: 'mountReference',
+    path: ROUTES.mountReference,
+    label: 'Mount Reference',
+    description:
+      'Every mount in the Stable and its skill effects at all five tiers, with the mount levels each tier unlocks at.',
+    section: SECTIONS.REFERENCE,
+    page: lazy(() => import('./pages/MountReference.jsx')),
+  },
+  {
     key: 'skills',
     path: ROUTES.skills,
     label: 'Skills',

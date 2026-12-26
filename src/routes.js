@@ -14,6 +14,7 @@ export const ROUTES = {
   inventoryOther: '/inventory/other',
   inventoryResources: '/inventory/resources',
   inventorySpeedups: '/inventory/speedups',
+  mountReference: '/mount-reference',
   mounts: '/mounts',
   notes: '/notes',
   palmiteAuras: '/palmite-auras',
