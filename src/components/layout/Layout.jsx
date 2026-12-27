@@ -47,14 +47,15 @@ const navItems = [
   ...trailingTopLinks.map((t) => ({ type: 'link', ...t })),
 ];
 
-// Footer is a single flat row of every routable destination, alphabetical.
-const footerLinks = [
-  ...topTools,
-  ...toolsInSection(SECTIONS.PROFILE),
-  ...toolsInSection(SECTIONS.REFERENCE),
-]
-  .map(toLink)
-  .sort((a, b) => a.label.localeCompare(b.label));
+// Footer mirrors the IA rather than flattening it: the same two groups the
+// nav menus use, then the handful of links that aren't tools. A flat row of
+// every destination was alphabetical but unscannable — "Buildings" sat next
+// to "Catalog" with nothing to say they belong to different halves of the
+// site.
+const footerGroups = [
+  { heading: 'Trackers', links: profileTools },
+  { heading: 'Reference', links: referenceTools },
+];
 
 // aeiti.dev nav: muted links, the current page in full text colour.
 function linkClass({ isActive }) {
@@ -181,8 +182,107 @@ function NavMenu({ label, tools }) {
   );
 }
 
+// Below `lg` the inline nav wrapped onto three rows — brand, links, then the
+// support badge stranded on a line of its own — eating a fifth of a phone
+// screen before any content. There it collapses into this panel instead.
+function MobileNav({ open, onNavigate }) {
+  if (!open) return null;
+  return (
+    <div id="mobile-nav" className="border-t border-line bg-page lg:hidden">
+      <nav aria-label="Main" className={`${WRAP} flex flex-col gap-4 py-4`}>
+        <div className="flex flex-col">
+          {[...(indexTool ? [toLink(indexTool)] : []), ...trailingTopLinks].map(
+            (t) => (
+              <NavLink
+                key={t.to}
+                to={t.to}
+                end={t.end}
+                onClick={onNavigate}
+                className={({ isActive }) =>
+                  [
+                    'rounded-md px-2 py-2 text-sm transition-colors focus-ring',
+                    isActive ? 'text-accent' : 'text-fg hover:bg-surface',
+                  ].join(' ')
+                }
+              >
+                {t.label}
+              </NavLink>
+            ),
+          )}
+        </div>
+        {[
+          { heading: 'Tools', links: profileTools },
+          { heading: 'Reference', links: referenceTools },
+        ].map((group) => (
+          <div key={group.heading}>
+            <p className="h-eyebrow px-2 pb-1">{group.heading}</p>
+            <div className="flex flex-col">
+              {group.links.map((t) => (
+                <div key={t.to}>
+                  <NavLink
+                    to={t.to}
+                    end={t.end}
+                    onClick={onNavigate}
+                    className={({ isActive }) =>
+                      [
+                        'block rounded-md px-2 py-2 text-sm transition-colors focus-ring',
+                        isActive ? 'text-accent' : 'text-fg hover:bg-surface',
+                      ].join(' ')
+                    }
+                  >
+                    {t.label}
+                  </NavLink>
+                  {t.children.map((c) => (
+                    <NavLink
+                      key={c.to}
+                      to={c.to}
+                      end={c.end}
+                      onClick={onNavigate}
+                      className={({ isActive }) =>
+                        [
+                          'block rounded-md py-1.5 pl-6 pr-2 text-xs transition-colors focus-ring',
+                          isActive
+                            ? 'text-accent'
+                            : 'text-muted hover:bg-surface hover:text-fg',
+                        ].join(' ')
+                      }
+                    >
+                      {c.label}
+                    </NavLink>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
 export default function Layout() {
   const { pathname } = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Route changes close the panel. Adjusting state during render rather than
+  // in an effect, as React recommends for state derived from a prop — an
+  // effect here would cascade a second render on every navigation.
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setMenuOpen(false);
+  }
+
+  // Escape closes it too, as it does the desktop dropdowns.
+  useEffect(() => {
+    if (!menuOpen) return;
+    function onKey(e) {
+      if (e.key === 'Escape') setMenuOpen(false);
+    }
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
   return (
     <div className="min-h-screen text-fg">
       <MovedBanner />
@@ -204,7 +304,10 @@ export default function Layout() {
             palmon<span className="text-accent">.</span>aeiti
             <span className="text-accent">.</span>dev
           </NavLink>
-          <nav aria-label="Main" className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <nav
+            aria-label="Main"
+            className="hidden flex-wrap items-center gap-x-2 gap-y-1 lg:flex"
+          >
             {navItems.map((item) =>
               item.type === 'menu' ? (
                 <NavMenu key={item.label} label={item.label} tools={item.tools} />
@@ -219,12 +322,17 @@ export default function Layout() {
                 </NavLink>
               ),
             )}
+          </nav>
+
+          {/* Support badge and menu button stay on the brand's row at every
+              width, so the header is one line on a phone. */}
+          <div className="flex items-center gap-2">
             <a
               href={SUPPORT_URL}
               target="_blank"
               rel="noopener"
               aria-label="Buy me a coffee"
-              className="ml-1 inline-flex items-center rounded-lg bg-white p-1 transition-transform hover:scale-105 focus-ring"
+              className="inline-flex items-center rounded-lg bg-white p-1 transition-transform hover:scale-105 focus-ring"
             >
               <img
                 src={COFFEE_SRC}
@@ -234,8 +342,33 @@ export default function Layout() {
                 className="block h-9 w-auto"
               />
             </a>
-          </nav>
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              className="inline-flex items-center justify-center rounded-md p-2 text-fg ring-1 ring-line transition-colors hover:bg-surface focus-ring lg:hidden"
+            >
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                className="h-5 w-5"
+              >
+                {menuOpen ? (
+                  <path d="M5 5l10 10M15 5L5 15" />
+                ) : (
+                  <path d="M3 6h14M3 10h14M3 14h14" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
+        <MobileNav open={menuOpen} onNavigate={() => setMenuOpen(false)} />
       </header>
 
       <main className="mx-auto max-w-3xl px-4 py-6">
@@ -248,63 +381,100 @@ export default function Layout() {
         <div className={`${WRAP} py-6`}>
           <nav
             aria-label="Footer"
-            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
           >
-            {footerLinks.map((item, i) => (
-              <div key={item.to} className="flex items-center gap-x-4">
-                {i > 0 && (
-                  <span aria-hidden className="text-line">
-                    ·
-                  </span>
-                )}
-                <NavLink
-                  to={item.to}
-                  end={item.end}
-                  className={({ isActive }) =>
-                    [
-                      'text-xs transition-colors',
-                      isActive ? 'text-accent' : 'text-muted hover:text-fg',
-                    ].join(' ')
-                  }
+            <div className="lg:col-span-1">
+              <h2 className="h-eyebrow mb-3">palmon.aeiti.dev</h2>
+              <p className="text-xs leading-relaxed text-muted">
+                Fan-made tools for Palmon: Survival by{' '}
+                <a
+                  href={HOME_URL}
+                  className="underline underline-offset-2 hover:text-fg"
                 >
-                  {item.label}
-                </NavLink>
+                  Aeiti
+                </a>
+                . Not affiliated with the game&apos;s publisher. Your tracker
+                data is stored in this browser and never sent to a server.
+              </p>
+            </div>
+            {footerGroups.map((group) => (
+              <div key={group.heading}>
+                <h2 className="h-eyebrow mb-3">{group.heading}</h2>
+                <ul className="flex flex-col gap-2">
+                  {group.links.map((item) => (
+                    <li key={item.to}>
+                      <NavLink
+                        to={item.to}
+                        end={item.end}
+                        className={({ isActive }) =>
+                          [
+                            'text-xs transition-colors',
+                            isActive
+                              ? 'text-accent'
+                              : 'text-muted hover:text-fg',
+                          ].join(' ')
+                        }
+                      >
+                        {item.label}
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
+            <div>
+              <h2 className="h-eyebrow mb-3">Elsewhere</h2>
+              <ul className="flex flex-col gap-2">
+                {trailingTopLinks.map((item) => (
+                  <li key={item.to}>
+                    <NavLink
+                      to={item.to}
+                      end={item.end}
+                      className={({ isActive }) =>
+                        [
+                          'text-xs transition-colors',
+                          isActive ? 'text-accent' : 'text-muted hover:text-fg',
+                        ].join(' ')
+                      }
+                    >
+                      {item.label}
+                    </NavLink>
+                  </li>
+                ))}
+                <li>
+                  <a href={HOME_URL} className="text-xs text-muted hover:text-fg">
+                    aeiti.dev
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={PRIVACY_URL}
+                    className="text-xs text-muted hover:text-fg"
+                  >
+                    Privacy
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={SUPPORT_URL}
+                    target="_blank"
+                    rel="noopener"
+                    className="text-xs text-muted hover:text-fg"
+                  >
+                    Buy me a coffee
+                  </a>
+                </li>
+              </ul>
+            </div>
           </nav>
-          <div className="mt-6 flex flex-wrap justify-between gap-4 border-t border-line pt-6">
+          <div className="mt-8 flex flex-wrap justify-between gap-4 border-t border-line pt-6 font-mono text-xs text-muted">
             <span>
-              Made by{' '}
-              <a href={HOME_URL} className="text-muted underline underline-offset-2 hover:text-fg">
-                Aeiti
-              </a>
-              . Fan-made tools for Palmon: Survival, not affiliated with the
-              game&apos;s publisher.
+              &copy; 2026 Aeiti
+              {import.meta.env.VITE_APP_VERSION && (
+                <> · v{import.meta.env.VITE_APP_VERSION}</>
+              )}
             </span>
-            <span>
-              Free to use. If it saved you time,{' '}
-              <a
-                href={SUPPORT_URL}
-                target="_blank"
-                rel="noopener"
-                className="text-muted underline underline-offset-2 hover:text-fg"
-              >
-                buy me a coffee
-              </a>
-              .{' · '}
-              <a
-                href={PRIVACY_URL}
-                className="text-muted underline underline-offset-2 hover:text-fg"
-              >
-                Privacy
-              </a>
-            </span>
-          </div>
-          <div className="mt-4 font-mono text-xs text-muted">
-            &copy; 2026 Aeiti
-            {import.meta.env.VITE_APP_VERSION && (
-              <> · v{import.meta.env.VITE_APP_VERSION}</>
-            )}
+            <span>Free to use · Unofficial fan project</span>
           </div>
         </div>
       </footer>

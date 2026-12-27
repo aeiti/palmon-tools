@@ -104,6 +104,8 @@ user.
 | Storage envelope + backup | `src/lib/storage.js` |
 | Tests | `src/lib/__tests__/` |
 | Reusable Tailwind utilities | `src/index.css` |
+| Shared + sub-site design tokens | `src/styles/aeiti-tokens.css` + `src/styles/palmon-tokens.css` |
+| palmon.aeiti.dev landing page | `root-static/index.html` (served unbuilt) |
 
 ## Architectural invariants
 
@@ -139,6 +141,21 @@ that's expensive to fix later.
 - **No tests on components, hooks, or pages.** This is deliberate
   — see `add-lib-tests`. Test the pure lib functions those layers
   call instead.
+- **`root-static/` is served without the build.** The build script
+  copies it into `dist/` verbatim, so `root-static/index.html` — the
+  landing page at the site root — cannot import `src/tools.js`. Its
+  links, labels and tool counts are hand-written, and they drift every
+  time a tool is added, renamed or unregistered. After any change to
+  the registry, update that page too;
+  `src/lib/__tests__/landingLinks.test.js` fails if you don't. It also
+  inlines a copy of the `:root` block from
+  `src/styles/palmon-tokens.css` for the same reason — change both.
+- **Identity lives in `palmon-tokens.css`, not `aeiti-tokens.css`.**
+  The latter is a verbatim copy of aeiti.dev's `:root` and is changed
+  in that repo first. The former loads after it and overrides only what
+  makes this sub-site its own: the verdant accent, the green-cast
+  neutrals, and the type/space/radius scales. `--accent-2` is reserved
+  for game-data reference surfaces — never for actions.
 
 ## Common starting points
 
