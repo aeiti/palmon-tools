@@ -26,22 +26,33 @@
 const APP_BASE = '/tools/';
 const APP_SHELL = '/tools/index.html';
 
-// A navigation is a request the browser makes for a page, and it is the only
-// kind that should fall back to the app shell. Testing `Accept` rather than
-// guessing at file extensions keeps two cases right that an extension test
-// gets wrong: a route whose last segment happens to contain a dot is still a
-// page, and a missing `.js` or `.css` must stay a 404 rather than become a
-// 200 of HTML that the browser then fails to parse.
-function isNavigation(request) {
+// Does this request want the app shell, or is it a genuine miss?
+//
+// The test is the path alone, never a request header: a URL that
+// sitemap.xml advertises must answer the same status to a browser, a
+// crawler, a link-preview bot and curl. An earlier version keyed on
+// `Accept: text/html`, which meant `/tools/type-chart` returned 200 to a
+// browser and 404 to everything else — the very bug this Worker exists to
+// fix, just narrowed.
+//
+// A route never carries a file extension and an asset always does, so the
+// last segment decides. `src/lib/__tests__/appShellPaths.test.js` holds
+// that assumption to account: it fails if any route or species key ever
+// gains a dot, which would make this Worker 404 a real page.
+function wantsAppShell(request, pathname) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return false;
-  return (request.headers.get('Accept') || '').includes('text/html');
+  const lastSegment = pathname.split('/').pop();
+  return !/\.[a-z0-9]+$/i.test(lastSegment);
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    if (url.pathname.startsWith(APP_BASE) && isNavigation(request)) {
+    if (
+      url.pathname.startsWith(APP_BASE) &&
+      wantsAppShell(request, url.pathname)
+    ) {
       const shell = await env.ASSETS.fetch(new URL(APP_SHELL, url));
       // The shell is a real file, so this is already a 200; rebuild the
       // response anyway so a future change to the assets config cannot
