@@ -188,7 +188,13 @@ function NavMenu({ label, tools }) {
 function MobileNav({ open, onNavigate }) {
   if (!open) return null;
   return (
-    <div id="mobile-nav" className="border-t border-line bg-page lg:hidden">
+    // min-h-0 lets this shrink below its content inside the flex column
+    // above; overscroll-contain stops a scroll that reaches the end of the
+    // menu from carrying on into the page behind it.
+    <div
+      id="mobile-nav"
+      className="min-h-0 overflow-y-auto overscroll-contain border-t border-line bg-page lg:hidden"
+    >
       <nav aria-label="Main" className={`${WRAP} flex flex-col gap-4 py-4`}>
         <div className="flex flex-col">
           {[...(indexTool ? [toLink(indexTool)] : []), ...trailingTopLinks].map(
@@ -286,7 +292,15 @@ export default function Layout() {
   return (
     <div className="min-h-screen text-fg">
       <MovedBanner />
-      <header className="sticky top-0 z-20 border-b border-line bg-page">
+      {/* `max-h-svh` + a flex column is what lets MobileNav scroll. The
+          header is sticky, so once it grows taller than the viewport its
+          overflow is pinned off-screen and no amount of page scrolling can
+          reach it — the last nav links were simply unreachable on a phone.
+          Capping the header at the small-viewport height makes the panel,
+          as a shrinkable flex child, scroll its own overflow instead.
+          `svh` rather than `dvh` so the cap does not change as a mobile
+          browser's toolbars retract. */}
+      <header className="sticky top-0 z-20 flex max-h-svh flex-col border-b border-line bg-page">
         <div
           className={`${WRAP} flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3.5`}
         >
