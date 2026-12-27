@@ -3,41 +3,35 @@
 // Layout mirrors the game screen — Water top-left, Electric top-right, Fire
 // bottom-left, Earth bottom-right, arrows running clockwise. The cycle is
 // fixed (see ELEMENT_MATCHUPS), so the positions are hardcoded rather than
-// derived; the per-node color/icon come from the maps below.
+// derived.
+//
+// The icons themselves live in lib/data/elementIcons.js, drawn on one shared
+// design box so they render at matching sizes; that file explains why.
 
-// Centers on a 400x400 viewBox, one element per corner of an inset square.
-// Colors mirror the ElementBadge palette: translucent element fill, element
-// ring, and the 300-shade "ink" for the icon so the wheel reads as the same
-// system as the badges below it.
+import { DESIGN_BOX, ELEMENT_ICONS } from '../../lib/data/elementIcons.js';
+
+// Per-node colour, as the channel triplet so fill, ring, gradient and glow can
+// all be derived from one value. These mirror the ElementBadge palette —
+// sky-500, amber-500, red-500, emerald-500 — with the 300 shade as the icon
+// "ink", so the wheel reads as the same system as the badges below it.
 // labelAbove keeps the two top labels out of the column the vertical arrows
 // run through; the bottom two sit below their nodes.
 const NODES = {
-  water: { x: 128, y: 128, label: 'Water', labelAbove: true, fill: 'rgb(14 165 233 / 0.15)', ring: 'rgb(14 165 233 / 0.5)', ink: '#7dd3fc' },
-  electric: { x: 272, y: 128, label: 'Electric', labelAbove: true, fill: 'rgb(245 158 11 / 0.15)', ring: 'rgb(245 158 11 / 0.5)', ink: '#fcd34d' },
-  fire: { x: 128, y: 272, label: 'Fire', labelAbove: false, fill: 'rgb(239 68 68 / 0.15)', ring: 'rgb(239 68 68 / 0.5)', ink: '#fca5a5' },
-  earth: { x: 272, y: 272, label: 'Earth', labelAbove: false, fill: 'rgb(16 185 129 / 0.15)', ring: 'rgb(16 185 129 / 0.5)', ink: '#6ee7b7' },
+  water: { x: 128, y: 128, label: 'Water', labelAbove: true, rgb: '14 165 233', ink: '#7dd3fc' },
+  electric: { x: 272, y: 128, label: 'Electric', labelAbove: true, rgb: '245 158 11', ink: '#fcd34d' },
+  fire: { x: 128, y: 272, label: 'Fire', labelAbove: false, rgb: '239 68 68', ink: '#fca5a5' },
+  earth: { x: 272, y: 272, label: 'Earth', labelAbove: false, rgb: '16 185 129', ink: '#6ee7b7' },
 };
 
 const R = 42; // node radius
 const GAP = 10; // space between a node edge and an arrow
 
-// Element icons, drawn white and centered on (0,0) so each can be translated
-// onto its node. Kept simple — recognizable at wheel scale, not literal game
-// art.
-const ICONS = {
-  water: <path d="M0 -20 C 11 -3 16 5 16 12 A 16 16 0 1 1 -16 12 C -16 5 -11 -3 0 -20 Z" fill="currentColor" />,
-  fire: (
-    <path
-      d="M1 -20 C 4 -10 12 -8 12 2 C 12 12 4 18 -1 18 C -9 18 -13 11 -13 4 C -13 -1 -10 -4 -7 -7 C -6 -3 -4 -1 -2 -2 C -4 -8 -2 -14 1 -20 Z"
-      fill="currentColor"
-    />
-  ),
-  earth: <path d="M0 -17 L 18 15 L -18 15 Z" fill="currentColor" />,
-  electric: <path d="M3 -20 L -12 4 L -1 4 L -4 20 L 13 -5 L 1 -5 Z" fill="currentColor" />,
-};
+// Icons are authored in a DESIGN_BOX-unit square; this takes them to wheel
+// scale. Chosen so the tallest icon stands a little under half the node's
+// diameter, which leaves the ring reading as a container rather than a collar.
+const ICON_SCALE = (R * 0.84) / DESIGN_BOX;
 
-// One arrow per edge, in cycle order. dir picks which node coordinate stays
-// fixed and which end carries the arrowhead.
+// One arrow per edge, in cycle order.
 const ARROWS = [
   { from: 'water', to: 'fire' }, // left edge, down
   { from: 'fire', to: 'earth' }, // bottom edge, right
@@ -76,8 +70,8 @@ export default function CounterWheel() {
 
   return (
     <svg
-      viewBox="52 52 296 296"
-      className="mx-auto h-auto w-full max-w-[260px]"
+      viewBox="46 46 308 308"
+      className="mx-auto h-auto w-full max-w-[280px]"
       role="img"
       aria-label={`Element counter cycle: ${srText}.`}
     >
@@ -92,6 +86,42 @@ export default function CounterWheel() {
         >
           <path d="M0 0 L 6 3 L 0 6 Z" fill="#fb923c" />
         </marker>
+
+        {order.map((key) => {
+          const n = NODES[key];
+          return (
+            <g key={key}>
+              {/* Lit from the top left, so the disc reads as a surface
+                  rather than a flat swatch. */}
+              <radialGradient id={`node-fill-${key}`} cx="34%" cy="28%" r="78%">
+                <stop offset="0%" stopColor={`rgb(${n.rgb})`} stopOpacity="0.34" />
+                <stop offset="60%" stopColor={`rgb(${n.rgb})`} stopOpacity="0.15" />
+                <stop offset="100%" stopColor={`rgb(${n.rgb})`} stopOpacity="0.08" />
+              </radialGradient>
+              {/* Halo: fades out past the ring, so each node sits on the
+                  background instead of being cut out of it. */}
+              <radialGradient id={`node-halo-${key}`} cx="50%" cy="50%" r="50%">
+                <stop offset="70%" stopColor={`rgb(${n.rgb})`} stopOpacity="0.14" />
+                <stop offset="100%" stopColor={`rgb(${n.rgb})`} stopOpacity="0" />
+              </radialGradient>
+              <filter
+                id={`icon-glow-${key}`}
+                x="-60%"
+                y="-60%"
+                width="220%"
+                height="220%"
+              >
+                <feDropShadow
+                  dx="0"
+                  dy="0"
+                  stdDeviation="2.5"
+                  floodColor={n.ink}
+                  floodOpacity="0.5"
+                />
+              </filter>
+            </g>
+          );
+        })}
       </defs>
 
       {ARROWS.map(({ from, to }) => {
@@ -113,12 +143,38 @@ export default function CounterWheel() {
 
       {order.map((key) => {
         const n = NODES[key];
+        const icon = ELEMENT_ICONS[key];
         return (
           <g key={key} transform={`translate(${n.x} ${n.y})`}>
-            <circle r={R} fill={n.fill} stroke={n.ring} strokeWidth="2" />
-            <g style={{ color: n.ink }}>{ICONS[key]}</g>
+            <circle r={R + 9} fill={`url(#node-halo-${key})`} />
+            <circle
+              r={R}
+              fill={`url(#node-fill-${key})`}
+              stroke={`rgb(${n.rgb} / 0.5)`}
+              strokeWidth="2"
+            />
+            {/* A brighter sliver along the top edge of the ring. */}
+            <path
+              d={`M${-R * 0.72} ${-R * 0.69}A${R} ${R} 0 0 1 ${R * 0.72} ${-R * 0.69}`}
+              fill="none"
+              stroke={`rgb(${n.rgb} / 0.55)`}
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            {icon && (
+              <g
+                fill={n.ink}
+                transform={`scale(${ICON_SCALE * icon.scale})`}
+                filter={`url(#icon-glow-${key})`}
+              >
+                <path d={icon.path} />
+                {icon.highlight && (
+                  <path d={icon.highlight} fill="#fff" fillOpacity="0.32" />
+                )}
+              </g>
+            )}
             <text
-              y={n.labelAbove ? -(R + 12) : R + 24}
+              y={n.labelAbove ? -(R + 14) : R + 26}
               textAnchor="middle"
               className="fill-fg text-[15px] font-semibold"
             >
