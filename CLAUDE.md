@@ -106,6 +106,7 @@ user.
 | Reusable Tailwind utilities | `src/index.css` |
 | Shared + sub-site design tokens | `src/styles/aeiti-tokens.css` + `src/styles/palmon-tokens.css` |
 | palmon.aeiti.dev landing page | `root-static/index.html` (served unbuilt) |
+| Cloudflare request routing | `wrangler.jsonc` + `worker/index.js` |
 
 ## Architectural invariants
 
@@ -156,6 +157,24 @@ that's expensive to fix later.
   makes this sub-site its own: the verdant accent, the green-cast
   neutrals, and the type/space/radius scales. `--accent-2` is reserved
   for game-data reference surfaces — never for actions.
+
+- **Deep links are served by `worker/index.js`, not by
+  `not_found_handling`.** The site serves a static landing page at `/` and
+  the SPA at `/tools/` from one assets directory, so neither built-in mode
+  fits: `"404-page"` answers 404 (which is what it used to do, bouncing
+  every deep link through the GitHub Pages shim first), and
+  `"single-page-application"` would serve the landing page for app routes,
+  because it uses the *root* `index.html`. `not_found_handling` must stay
+  `"none"` so unmatched requests reach the Worker. The Worker falls back to
+  the app shell only for navigation requests (`Accept: text/html`) under
+  `/tools/`, so a missing `.js` stays a 404 instead of becoming a 200 of
+  HTML. Changing any of this needs `npx wrangler dev` and a check that
+  `/tools/<route>` returns 200 while `/tools/assets/missing.js` returns 404.
+- **`public/404.html` and the unwrap script in `index.html` are for the
+  legacy origin only.** They are the rafgraph/spa-github-pages shim, still
+  required by `build:legacy` for `aeiti.github.io/palmon-tools/`, which
+  `release.yml` deploys on every release. Cloudflare no longer consults
+  them. Remove them only when that origin is retired.
 
 ## Common starting points
 

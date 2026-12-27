@@ -6,9 +6,11 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
   // `dist/` (and `dist-legacy/`, the old-origin Pages build) are production
-  // build output; `.vite/` is Vite's dev-time dependency pre-bundle cache. All
-  // contain transpiled vendor code we don't own and shouldn't lint.
-  globalIgnores(['dist', 'dist-legacy', '.vite']),
+  // build output; `.vite/` is Vite's dev-time dependency pre-bundle cache;
+  // `.wrangler/` is what `wrangler dev` writes while running the Worker
+  // locally. All contain transpiled vendor code we don't own and shouldn't
+  // lint.
+  globalIgnores(['dist', 'dist-legacy', '.vite', '.wrangler']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
