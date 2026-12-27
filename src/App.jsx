@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
 import Layout from './components/layout/Layout.jsx';
+import ScrollToTop from './components/layout/ScrollToTop.jsx';
 import { LEGACY_REDIRECTS, ROUTES } from './routes.js';
 import { TOOLS } from './tools.js';
 
@@ -15,6 +16,7 @@ function RouteSuspenseFallback() {
 export default function App() {
   return (
     <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ScrollToTop />
       <Routes>
         <Route element={<Layout />}>
           {TOOLS.map(({ key, path, index, page: Page }) => {
