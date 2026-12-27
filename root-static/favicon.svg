@@ -1,4 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#4f46e5"/>
-  <path fill="#f1f5f9" fill-rule="evenodd" d="M9 7h4a6 6 0 0 1 0 12h-4v6h-4V7zm4 4a2 2 0 0 1 0 4h-4v-4h4z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" rx="220" fill="#0c0f0e"/>
+  <g fill="#5fd08a">
+    <rect x="443" y="205" width="138" height="30" fill="#e7eae7"/>
+    <rect x="417" y="263" width="190" height="30"/>
+    <rect x="391" y="322" width="242" height="30"/>
+    <rect x="365" y="380" width="125" height="30"/>
+    <rect x="534" y="380" width="125" height="30"/>
+    <rect x="338" y="439" width="129" height="30"/>
+    <rect x="557" y="439" width="129" height="30"/>
+    <rect x="312" y="497" width="133" height="30"/>
+    <rect x="579" y="497" width="133" height="30"/>
+    <rect x="286" y="555" width="137" height="30"/>
+    <rect x="601" y="555" width="137" height="30"/>
+    <rect x="260" y="614" width="504" height="30"/>
+    <rect x="234" y="672" width="151" height="30"/>
+    <rect x="639" y="672" width="151" height="30"/>
+    <rect x="208" y="731" width="155" height="30"/>
+    <rect x="661" y="731" width="155" height="30"/>
+    <rect x="181" y="789" width="159" height="30"/>
+    <rect x="684" y="789" width="159" height="30"/>
+  </g>
 </svg>
