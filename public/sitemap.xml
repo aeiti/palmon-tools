@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Static sitemap listing every non-hidden route in src/tools.js. Update by
-  hand when adding a new top-level tool — the list is small enough that a
-  generator isn't worth the complexity yet.
+  Static sitemap listing every non-hidden route in src/tools.js.
+  `appShellPaths.test.js`'s sibling, `sitemapRoutes.test.js`, fails if this
+  list and the registry disagree, so add a new top-level tool here too.
+
+  Vite puts this at /tools/sitemap.xml, but a sitemap may only list URLs at
+  or below its own directory, and the first entry is the landing page at /.
+  So the build also copies it to /sitemap.xml, which is the copy robots.txt
+  advertises and the one to submit to Search Console. The /tools/ copy stays
+  for anything that already references it.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://palmon.aeiti.dev/</loc></url>
