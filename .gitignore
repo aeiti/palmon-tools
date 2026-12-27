@@ -11,6 +11,9 @@ node_modules
 dist
 dist-legacy
 dist-ssr
+
+# Local state from `wrangler dev`.
+.wrangler
 .vite
 *.local
 

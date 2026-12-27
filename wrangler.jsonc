@@ -1,8 +1,14 @@
 {
   "name": "palmon-tools",
   "compatibility_date": "2026-12-01",
+  // The Worker only handles requests that match no file in ./dist — see
+  // worker/index.js for why the built-in not_found_handling modes cannot do
+  // this site's job. "none" is required: it keeps every unmatched request
+  // flowing to the Worker instead of being answered by the assets runtime.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "none"
   }
 }
